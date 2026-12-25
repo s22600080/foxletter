@@ -1,6 +1,7 @@
 {
   "title.brand": "어두운 동화 메트로브레이니아",
   "title.name": "여우와 잊힌 글자",
+  "title.name.portrait": "여우와\n잊힌 글자",
   "title.subtitle": "언니가 부르던 자장가가 끊어진 밤.\n너는 처음부터 전부 할 수 있다. 아직 모를 뿐이다.",
   "title.play": "모험 시작",
   "title.continue": "이어서 하기",
@@ -147,6 +148,7 @@
   "night.walk": "양쪽 화살표를 꾹 누르면 걸어요",
   "night.play": "숨바꼭질 하자.",
   "night.count_hint": "눈을 감고, 눌러서 열까지 세자",
+  "night.tap_to_count": "눌러서 세기",
   "night.n1": "하나",
   "night.n2": "둘",
   "night.n3": "셋",

@@ -3,7 +3,7 @@
   "engineVersion": "4.7.2.stable.official.ed1daf0bf",
   "inputs": {
     "objectFormat": "sha1",
-    "tree": "4ea5f8cdcd00be6cd5eba1e4076d634560be1296",
+    "tree": "b5c27f570353adeb2f2ae68af39b9c1ef751a57e",
     "entries": [
       {
         "path": ".gitignore",
@@ -1549,7 +1549,7 @@
         "path": "localization/ko.json",
         "type": "file",
         "mode": "100644",
-        "object": "6adf6c140df4ea07250a1cf30e5fbb5f514c7d0c"
+        "object": "5728fd8a552a6ea26924a4d781dcb13a9421fe6d"
       },
       {
         "path": "package.json",
@@ -1819,7 +1819,7 @@
         "path": "scripts/mv/mv_book.gd",
         "type": "file",
         "mode": "100644",
-        "object": "93cca03c7d98dfa9bb6f86b3484d15e334e2bfc9"
+        "object": "ca43664a8038df265859b26ef95a7a0295a9b95f"
       },
       {
         "path": "scripts/mv/mv_book.gd.uid",
@@ -1927,7 +1927,7 @@
         "path": "scripts/mv/mv_map.gd",
         "type": "file",
         "mode": "100644",
-        "object": "ab0417ae2c0d6afe49061b55b3435e098c6a1422"
+        "object": "c67c488788769e2785ed707f0689221ec08cd456"
       },
       {
         "path": "scripts/mv/mv_map.gd.uid",
@@ -1951,7 +1951,7 @@
         "path": "scripts/mv/mv_nights.gd",
         "type": "file",
         "mode": "100644",
-        "object": "836caafe773220b03c7f81e45b847beb08166764"
+        "object": "f199207290c27bbd052cbfe34e5fb4ee8bdd1ad8"
       },
       {
         "path": "scripts/mv/mv_nights.gd.uid",
@@ -1975,7 +1975,7 @@
         "path": "scripts/mv/mv_title.gd",
         "type": "file",
         "mode": "100644",
-        "object": "89f4e514bfe57b0d15e18991247881282fe7092e"
+        "object": "f4c51927c42fd6ac740d3ce1bf90e4f600ba9d94"
       },
       {
         "path": "scripts/mv/mv_title.gd.uid",
@@ -2712,7 +2712,7 @@
     ]
   },
   "build": {
-    "snapshotId": "sha256:9516106990aa2a8573a0ad6801da8da7f2831ab1be3cf022019f45436a65dcfe",
+    "snapshotId": "sha256:f09a531dcb542df204ae8fcd42272574f143b53b696c23936cf36b21c23ef216",
     "toolchain": {
       "engineVersion": "4.7.2.stable.official.ed1daf0bf",
       "engineDigest": "sha256:3fcb80f4fe794e3859360eb641d8c41d8ffe2c2e54ba1981e55a76851d5ed1f4",
@@ -2725,21 +2725,21 @@
     "profile": "release",
     "export": {
       "profile": "release",
-      "snapshotId": "sha256:9516106990aa2a8573a0ad6801da8da7f2831ab1be3cf022019f45436a65dcfe",
+      "snapshotId": "sha256:f09a531dcb542df204ae8fcd42272574f143b53b696c23936cf36b21c23ef216",
       "files": {
         "THIRD_PARTY_NOTICES.txt": "sha256:b6983b971a23bd6d489939ec9c4d346e47f21f38d4437cac16ac666386716234",
         "index.apple-touch-icon.png": "sha256:73e75f8f559e218bf0037209ab5392bdf85565a101995a0a17757fb1a94029ad",
         "index.audio.position.worklet.js": "sha256:be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
         "index.audio.worklet.js": "sha256:5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-        "index.html": "sha256:456c426a8c97282e877ec9b0b4148178258159f1fe0e56a43964c75475223f6b",
+        "index.html": "sha256:851978376feccc274106dc85d0198fe7ac1d017a8b1e2049d475246aade0aec2",
         "index.icon.png": "sha256:29e828d9e930c1686e2663696018d386c0b6ef88756ff1f20109d825aa1b1d5b",
         "index.js": "sha256:cb28c2d8ffd8981888823f1b6d98cdec4e3e11adf209ad556c22878e6d51c63a",
-        "index.pck": "sha256:cce4dd27c98f01d3be2e3b73caa4a8b8567e32212aa42cdc73df7f82bc8c7962",
+        "index.pck": "sha256:a0de06590252c38b909fba598d39a769b8bcb8de0e300a3466a941cec290a673",
         "index.png": "sha256:3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e",
         "index.wasm": "sha256:fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
         "open-source-licenses.html": "sha256:cfa9124b9dc0d0fe573f34e748cc933055624cfdc386d787f0f6b01a4a812649"
       },
-      "digest": "sha256:f8e6826547d6003a540d1600a9b733c5ee9b8d8d1acdce91f4742c154ee938ea"
+      "digest": "sha256:342380e1de51e088021f6575fbefa18cde0527b968cae13833e7c7af072ead6a"
     }
   },
   "artifacts": {
@@ -2748,8 +2748,8 @@
       "sha256": "sha256:fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0"
     },
     "pck": {
-      "path": "/manus-storage/public/game/sha256/cce4dd27c98f01d3be2e3b73caa4a8b8567e32212aa42cdc73df7f82bc8c7962.pck",
-      "sha256": "sha256:cce4dd27c98f01d3be2e3b73caa4a8b8567e32212aa42cdc73df7f82bc8c7962"
+      "path": "/manus-storage/public/game/sha256/a0de06590252c38b909fba598d39a769b8bcb8de0e300a3466a941cec290a673.pck",
+      "sha256": "sha256:a0de06590252c38b909fba598d39a769b8bcb8de0e300a3466a941cec290a673"
     }
   },
   "files": {
@@ -2758,7 +2758,7 @@
     "index.apple-touch-icon.png": "sha256:73e75f8f559e218bf0037209ab5392bdf85565a101995a0a17757fb1a94029ad",
     "index.audio.position.worklet.js": "sha256:be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
     "index.audio.worklet.js": "sha256:5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-    "index.html": "sha256:b7e74a28885ecef781b6a7112ac370d0a1a53e45e5aacc11234e5625eb26f541",
+    "index.html": "sha256:9ada41d5e891df7bf3b86b7f1fa03c93e8652276618e4376b963b77e4061770d",
     "index.icon.png": "sha256:29e828d9e930c1686e2663696018d386c0b6ef88756ff1f20109d825aa1b1d5b",
     "index.js": "sha256:cb28c2d8ffd8981888823f1b6d98cdec4e3e11adf209ad556c22878e6d51c63a",
     "index.png": "sha256:3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e",

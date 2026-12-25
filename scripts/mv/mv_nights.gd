@@ -67,6 +67,15 @@ var _listening := true
 var _nine_id := 0
 var _leaving := false
 var _touch_id := -1
+var _count_idle := 0.0
+var _seek_wrong := 0
+var _seek_time := 0.0
+var _seek_hint := 0
+var _seek_hint_t := 0.0
+var _seek_hint_wrong := 0
+var _seek_hint_cd := 0.0
+var _seek_wobble := 0.0
+var _hint_eye_t := 0.0
 
 var _stage: Control
 var _world: Node2D
@@ -325,6 +334,7 @@ func _start_count() -> void:
 	busy = true
 	_move = 0
 	_count = 0
+	_count_idle = 0.0
 	target = 0.0
 	_says.clear()
 	_say("night.play", 500, 200, 48, Color("#ffd9a0"), 2.6)
@@ -332,12 +342,14 @@ func _start_count() -> void:
 	if not _alive():
 		return
 	_show("night.count_hint", 470, 28, DIM)
+	_count_idle = 0.0
 	busy = false
 
 
 func _count_tap() -> void:
 	if busy or _count >= 10:
 		return
+	_count_idle = 0.0
 	_count += 1
 	_show("night.n%d" % _count, 320, 90 + _count * 5)
 	_hum(196.0 + _count * 9.0, 0.4, 0.4)
@@ -353,6 +365,7 @@ func _count_tap() -> void:
 		if not _alive():
 			return
 		_show("night.not_me", 320, 34, DIM)
+		_count_idle = 0.0
 		busy = false
 	elif _count == 10:
 		busy = true
@@ -366,9 +379,69 @@ func _count_tap() -> void:
 			return
 		scene = "seek"
 		step = 0
+		_reset_seek_hints()
 		_next_step = 0.6
 		target = 240.0
 		busy = false
+
+
+func _reset_seek_hints() -> void:
+	_seek_wrong = 0
+	_seek_time = 0.0
+	_seek_hint = 0
+	_seek_hint_t = 0.0
+	_seek_hint_wrong = 0
+	_seek_hint_cd = 0.0
+	_seek_wobble = 0.0
+	_hint_eye_t = 0.0
+
+
+func _trigger_seek_hint_cue() -> void:
+	if scene != "seek" or step < 0 or step >= SPOT.size():
+		return
+	var dx: float = SPOT[step] - (cam + 500.0)
+	var pan := clampf(dx / 520.0, -1.0, 1.0)
+	# Soft sound from the direction of the correct hiding spot (rustle + faint breathy chime)
+	_rustle(0.24, 0.48, 920.0 if step == 0 else (1500.0 if step == 1 else 540.0), pan)
+	_hum(523.0 if step == 0 else (587.0 if step == 1 else 440.0), 0.28, 0.16, pan)
+	_hint_eye_t = 3.2
+	if _seek_hint >= 2:
+		_seek_wobble = 1.0
+
+
+func _register_seek_miss() -> void:
+	if scene != "seek" or busy:
+		return
+	_seek_wrong += 1
+	if _seek_hint == 0 and _seek_wrong >= 3:
+		_seek_hint = 1
+		_seek_hint_t = 0.0
+		_seek_hint_wrong = 0
+		_seek_hint_cd = 5.5
+		_trigger_seek_hint_cue()
+	elif _seek_hint == 1:
+		_seek_hint_wrong += 1
+		if _seek_hint_wrong >= 2:
+			_seek_hint = 2
+			_seek_hint_cd = 4.2
+			_trigger_seek_hint_cue()
+		else:
+			_trigger_seek_hint_cue()
+	elif _seek_hint >= 2:
+		_seek_hint_cd = 4.2
+		_trigger_seek_hint_cue()
+
+
+func _hint_eye_pos() -> Vector2:
+	if step < 0 or step >= SPOT.size():
+		return Vector2.INF
+	var sx: float = SPOT[step] - cam
+	var ty := 268.0 if step == 0 else (448.0 if step == 1 else 296.0)
+	if sx > 920.0:
+		return Vector2(894.0, ty)
+	if sx < 80.0:
+		return Vector2(80.0, ty)
+	return Vector2(clampf(sx - 12.0, 80.0, 900.0), ty)
 
 
 func _grow(prop: String, seconds: float) -> void:
@@ -388,12 +461,15 @@ func _touch_thing(id: String) -> void:
 	if id == "cups":
 		_rustle(0.12, 0.7, 2400.0)
 		_say("night.cups_one" if _changed else "night.cups_two", 500, 560, 28)
+		if scene == "seek":
+			_register_seek_miss()
 		return
 	if scene != "seek":
 		_rustle(0.1, 0.4, 300.0)
 		return
 	if id == "curtain" and step == 0:
 		busy = true
+		_reset_seek_hints()
 		_rustle(0.7, 0.7, 700.0)
 		await _grow("_curtain", 0.45)
 		if not _alive():
@@ -403,10 +479,12 @@ func _touch_thing(id: String) -> void:
 			return
 		_say("night.giggle", 800 if cam < 900.0 else 520, 240, 40, GOLD, 1.8)
 		step = 1
+		_reset_seek_hints()
 		_next_step = 1.5
 		busy = false
 	elif id == "table" and step == 1:
 		busy = true
+		_reset_seek_hints()
 		await _grow("_cloth", 0.4)
 		if not _alive():
 			return
@@ -416,6 +494,7 @@ func _touch_thing(id: String) -> void:
 		if not _alive():
 			return
 		step = 2
+		_reset_seek_hints()
 		_next_step = 0.9
 		busy = false
 	elif id == "wardrobe" and step == 2:
@@ -423,15 +502,17 @@ func _touch_thing(id: String) -> void:
 	else:
 		_rustle(0.15, 0.7, 260.0)
 		_say("night.no%d" % randi_range(1, 3), 500, 560, 28)
+		_register_seek_miss()
 
 
-func _pull(dist: float) -> void:
-	_door = maxf(_door, clampf(dist / 220.0, 0.0, 1.0))
+func _pull(dist: float, door0: float = 0.0) -> void:
+	_door = maxf(_door, clampf(door0 + dist / 220.0, 0.0, 1.0))
 	if _door - _creak > 0.07:
 		_creak = _door
 		_rustle(0.2, 0.5, 420.0, 0.5)
 		_hum(98.0 + 12.0 * randi_range(0, 3), 0.16, 0.3, 0.5)
 	if _door >= 1.0:
+		_reset_seek_hints()
 		_shoe_found()
 
 
@@ -761,6 +842,7 @@ func _hidden() -> void:
 	_big.clear()
 	busy = false
 	waiting_nine = true
+	_count_idle = 0.0
 	_nine_id += 1
 	_ask_nine(_nine_id)
 
@@ -784,6 +866,7 @@ func _say_nine() -> void:
 	if not waiting_nine:
 		return
 	waiting_nine = false
+	_count_idle = 0.0
 	busy = true
 	_show("night.n9", 320, 96, Color("#bfe3ff"))
 	_hum(523.0, 1.1, 0.45)
@@ -878,7 +961,7 @@ func _press(p: Vector2) -> void:
 			if p.distance_to(Vector2(46.0 if d < 0 else 954.0, 330.0)) < 46.0:
 				_move = d
 				return
-		_drag = {"kind": "look", "x": p.x, "id": _thing_at(p), "moved": false}
+		_drag = {"kind": "look", "x": p.x, "id": _thing_at(p), "moved": false, "door0": _door}
 		return
 	match scene:
 		"match":
@@ -931,7 +1014,7 @@ func _motion(p: Vector2) -> void:
 			if absf(p.x - _drag.x) > 8.0:
 				_drag.moved = true
 			if scene == "seek" and step == 2 and _drag.id == "wardrobe" and not busy:
-				_pull(absf(p.x - _drag.x))
+				_pull(absf(p.x - _drag.x), float(_drag.get("door0", 0.0)))
 		"item":
 			_drag.it.pos = p
 		"pen":
@@ -1003,6 +1086,32 @@ func _process(delta: float) -> void:
 		if _next_step < 0.0:
 			_next_step = 2.6
 			_footsteps()
+		_seek_time += delta
+		if _seek_hint == 0 and _seek_time >= 30.0:
+			_seek_hint = 1
+			_seek_hint_t = 0.0
+			_seek_hint_wrong = 0
+			_seek_hint_cd = 5.5
+			_trigger_seek_hint_cue()
+		elif _seek_hint == 1:
+			_seek_hint_t += delta
+			if _seek_hint_t >= 15.0:
+				_seek_hint = 2
+				_seek_hint_cd = 4.2
+				_trigger_seek_hint_cue()
+		if _seek_hint >= 1:
+			_seek_hint_cd -= delta
+			if _seek_hint_cd <= 0.0:
+				_seek_hint_cd = 5.5 if _seek_hint == 1 else 4.0
+				_trigger_seek_hint_cue()
+	if _hint_eye_t > 0.0:
+		_hint_eye_t = maxf(0.0, _hint_eye_t - delta)
+	if _seek_wobble > 0.0:
+		_seek_wobble = maxf(0.0, _seek_wobble - delta * 0.72)
+	if (scene == "count" and not busy and _count < 10) or (scene == "count2" and waiting_nine and not busy):
+		_count_idle += delta
+	else:
+		_count_idle = 0.0
 	if scene == "follow":
 		_follow(delta)
 	radius += (target - radius) * minf(1.0, delta / 0.26)
@@ -1185,15 +1294,23 @@ func _draw_house(ci: CanvasItem) -> void:
 	MvInk.box(ci, 880, 70, 34, 380, Color("#4f2f22"))
 	_frame(ci, base, 960, 160, 1 if _changed else 2)
 	MvInk.box(ci, 1120, 110, 190, 320, Color("#2a1a26"))
+	var calm_hint := TuningStore.get_value("reduced_motion") > 0.5
+	var wob_amp := (0.35 if calm_hint else 1.0) * _seek_wobble
 	if not _changed:
-		ci.draw_set_transform_matrix(base * _sway(108.0) * Transform2D(0.0, Vector2(1.0 - _curtain * 0.8, 1.0), 0.0, Vector2(1110.0 + _curtain * 165.0, 0.0)))
+		var cw := sin(_t * 26.0) * 7.0 * wob_amp if (scene == "seek" and step == 0 and _seek_hint >= 2 and wob_amp > 0.01) else 0.0
+		var c_shear := sin(_t * 22.0) * 0.055 * wob_amp if (scene == "seek" and step == 0 and _seek_hint >= 2 and wob_amp > 0.01) else 0.0
+		var c_wob := Transform2D(Vector2(1.0, 0.0), Vector2(c_shear, 1.0), Vector2(cw - c_shear * 108.0, 0.0))
+		ci.draw_set_transform_matrix(base * _sway(108.0) * c_wob * Transform2D(0.0, Vector2(1.0 - _curtain * 0.8, 1.0), 0.0, Vector2(1110.0 + _curtain * 165.0, 0.0)))
 		MvInk.path(ci, "M0 108q30 160 0 324h210q-26-170 0-324Z", Color("#8e3d45"))
 		MvInk.path(ci, "M50 112q18 160 0 316M105 112q-18 160 0 316M160 112q18 160 0 316", MvInk.NONE, 3.0, Color(MvInk.INK, 0.5))
 		ci.draw_set_transform_matrix(base)
 	MvInk.path(ci, "M1096 108h238", MvInk.NONE, 10.0)
+	var tw := sin(_t * 30.0) * 5.0 * wob_amp if (scene == "seek" and step == 1 and _seek_hint >= 2 and wob_amp > 0.01) else 0.0
+	if absf(tw) > 0.01:
+		ci.draw_set_transform_matrix(base * Transform2D(0.0, Vector2(tw, 0.0)))
 	MvInk.box(ci, 1420, 385, 220, 22, WOOD)
 	MvInk.path(ci, "M1440 407v80M1620 407v80", MvInk.NONE, 13.0)
-	var hang := 92.0 - _cloth * 78.0
+	var hang := 92.0 - _cloth * 78.0 + (sin(_t * 24.0) * 4.0 * wob_amp if (scene == "seek" and step == 1 and _seek_hint >= 2) else 0.0)
 	var scal := 14.0 - _cloth * 8.0
 	ci.draw_colored_polygon(_cloth_shape(hang, scal), Color("#e9ddc4"))
 	var edge := _cloth_shape(hang, scal)
@@ -1201,15 +1318,20 @@ func _draw_house(ci: CanvasItem) -> void:
 	ci.draw_polyline(edge, MvInk.INK, 3.0, true)
 	if _cloth > 0.6:
 		MvInk.oval(ci, 1585, 500, 20, 12, PAPER)
+	if absf(tw) > 0.01:
+		ci.draw_set_transform_matrix(base)
 	# Far room
 	MvInk.box(ci, 1700, 70, 34, 380, Color("#4f2f22"))
 	_window(ci, base, 1820.0)
 	MvInk.box(ci, 1760, 420, 130, 90, Color("#b98752"))
 	MvInk.path(ci, "M1760 420l65 34l65-34M1825 454v56")
+	var ww := sin(_t * 28.0) * 4.8 * wob_amp if (scene == "seek" and step == 2 and _seek_hint >= 2 and wob_amp > 0.01) else 0.0
+	if absf(ww) > 0.01:
+		ci.draw_set_transform_matrix(base * Transform2D(0.0, Vector2(ww, 0.0)))
 	MvInk.box(ci, 2080, 110, 250, 390, Color("#5b3324"))
 	MvInk.box(ci, 2100, 130, 210, 350, Color("#140b10"))
 	if _door > 0.5:
-		_shoe(ci, base, 2180, 462)
+		_shoe(ci, base * Transform2D(0.0, Vector2(ww, 0.0)), 2180, 462)
 	var dx := _door * 75.0
 	var dy := _door * 26.0
 	MvInk.path(ci, "M2100 130L%d %dV%dL2100 480Z" % [2205 - dx, 130 + dy, 480 - dy], WOOD)
@@ -1217,6 +1339,8 @@ func _draw_house(ci: CanvasItem) -> void:
 	ci.draw_circle(Vector2(2190 - dx, 310), 7.0, Color("#e8c25a"))
 	ci.draw_circle(Vector2(2220 + dx, 310), 7.0, Color("#e8c25a"))
 	MvInk.path(ci, "M2070 110h270", MvInk.NONE, 12.0)
+	if absf(ww) > 0.01:
+		ci.draw_set_transform_matrix(base)
 	if scene == "follow":
 		ci.draw_set_transform_matrix(Transform2D.IDENTITY)
 		var hop := absf(sin(_t * 11.0)) * 18.0 if _kid_x < 1920.0 and _kid_x - cam < 640.0 else 0.0
@@ -1304,6 +1428,14 @@ func _draw_top() -> void:
 		var ry := 0.5 if fmod(_t, 3.1) < 0.15 else 4.5
 		for dx: float in [0.0, 24.0]:
 			MvInk.oval(ci, _eye.x + dx, _eye.y, 5.0, ry, Color("#ffd66b"), 0.0)
+	if scene == "seek" and _seek_hint >= 1 and _hint_eye_t > 0.0:
+		var he := _hint_eye_pos()
+		if he != Vector2.INF:
+			var ea := clampf(minf((3.2 - _hint_eye_t) / 0.25, _hint_eye_t / 0.45), 0.0, 1.0)
+			var hry := 0.6 if fmod(_t * 1.4, 1.6) < 0.16 else 4.8
+			for edx: float in [0.0, 24.0]:
+				ci.draw_circle(Vector2(he.x + edx, he.y), 9.0, Color(1.0, 0.84, 0.42, 0.18 * ea))
+				MvInk.oval(ci, he.x + edx, he.y, 5.2, hry, Color(1.0, 0.84, 0.42, 0.95 * ea), 0.0)
 	match scene:
 		"match":
 			# Striker strip on matchbox
@@ -1358,6 +1490,9 @@ func _draw_top() -> void:
 			ci.draw_polyline(PackedVector2Array([c + Vector2(-9 * d, -20), c + Vector2(13 * d, 0), c + Vector2(-9 * d, 20)]), CREAM, 6.0, true)
 	for b: Dictionary in _big:
 		_text(ci, b.text, b.x, b.y, b.sz, b.col)
+	if _count_idle >= 3.0 and ((scene == "count" and not busy and _count < 10) or (scene == "count2" and waiting_nine and not busy)):
+		var ca := clampf((_count_idle - 3.0) / 0.45, 0.0, 0.78) * (0.85 + 0.15 * sin(_t * 2.8))
+		_text(ci, I18n.t("night.tap_to_count"), 500.0, 540.0, 20, Color("#b9a590", ca))
 	for arr: Array in [_marks, _says]:
 		for s: Dictionary in arr:
 			var u: float = s.t / s.dur

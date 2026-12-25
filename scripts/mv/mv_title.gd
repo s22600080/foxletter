@@ -14,8 +14,17 @@ var _bg: TextureRect
 var _scrim: ColorRect
 var _fx: Control
 var _content_box: VBoxContainer
+var _brand_pill: PanelContainer
+var _brand_lbl: Label
+var _title_lbl: Label
+var _sub_lbl: Label
+var _prog_lbl: Label
+var _spacer: Control
+var _btn_col: VBoxContainer
+var _menu_btns: Array[Dictionary] = []
+var _footer_box: BoxContainer
 var _controls_lbl: Label
-var _footer_bar: HBoxContainer
+var _lic_btn: Button
 var _primary_btn: Button
 var _settings: CanvasLayer
 var _starting := false
@@ -33,6 +42,7 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_layout)
 	_refresh_controls()
 	_layout()
+	_layout.call_deferred()
 	if is_instance_valid(_primary_btn):
 		_primary_btn.grab_focus()
 
@@ -74,14 +84,14 @@ void fragment() {
 	_fx.draw.connect(_draw_motes)
 	add_child(_fx)
 
-	# 4. Left-aligned title lockup & menu buttons
+	# 4. Title lockup & menu buttons
 	_content_box = VBoxContainer.new()
 	_content_box.name = "TitleContent"
-	_content_box.add_theme_constant_override("separation", 14)
+	_content_box.add_theme_constant_override("separation", 10)
 	add_child(_content_box)
 
-	var brand_pill := PanelContainer.new()
-	brand_pill.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	_brand_pill = PanelContainer.new()
+	_brand_pill.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	var bp_sb := StyleBoxFlat.new()
 	bp_sb.bg_color = Color(0.18, 0.11, 0.24, 0.82)
 	bp_sb.border_color = Color("#d8b074")
@@ -91,66 +101,70 @@ void fragment() {
 	bp_sb.content_margin_right = 14
 	bp_sb.content_margin_top = 4
 	bp_sb.content_margin_bottom = 4
-	brand_pill.add_theme_stylebox_override("panel", bp_sb)
-	brand_pill.add_child(_lbl(I18n.t("title.brand"), 14, Color("#f2cf94"), true))
-	_content_box.add_child(brand_pill)
+	_brand_pill.add_theme_stylebox_override("panel", bp_sb)
+	_brand_lbl = _lbl(I18n.t("title.brand"), 14, Color("#f2cf94"), true)
+	_brand_pill.add_child(_brand_lbl)
+	_content_box.add_child(_brand_pill)
 
-	var title_lbl := Label.new()
-	title_lbl.name = "GameTitle"
-	title_lbl.text = I18n.t("title.name")
-	title_lbl.add_theme_font_override("font", STYLE.DISPLAY)
-	title_lbl.add_theme_font_size_override("font_size", 58)
-	title_lbl.add_theme_color_override("font_color", Color("#fff2d6"))
-	title_lbl.add_theme_color_override("font_outline_color", Color("#251228"))
-	title_lbl.add_theme_constant_override("outline_size", 10)
-	title_lbl.add_theme_color_override("font_shadow_color", Color(0.05, 0.02, 0.08, 0.65))
-	title_lbl.add_theme_constant_override("shadow_offset_y", 4)
-	_content_box.add_child(title_lbl)
+	_title_lbl = Label.new()
+	_title_lbl.name = "GameTitle"
+	_title_lbl.text = I18n.t("title.name")
+	_title_lbl.add_theme_font_override("font", STYLE.DISPLAY)
+	_title_lbl.add_theme_font_size_override("font_size", 54)
+	_title_lbl.add_theme_color_override("font_color", Color("#fff2d6"))
+	_title_lbl.add_theme_color_override("font_outline_color", Color("#251228"))
+	_title_lbl.add_theme_constant_override("outline_size", 9)
+	_title_lbl.add_theme_color_override("font_shadow_color", Color(0.05, 0.02, 0.08, 0.65))
+	_title_lbl.add_theme_constant_override("shadow_offset_y", 4)
+	_title_lbl.add_theme_constant_override("line_spacing", -2)
+	_content_box.add_child(_title_lbl)
 
-	var sub_lbl := _lbl(I18n.t("title.subtitle"), 18, Color("#e4d5c6"), false)
-	sub_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	sub_lbl.custom_minimum_size = Vector2(440, 0)
-	_content_box.add_child(sub_lbl)
+	_sub_lbl = _lbl(I18n.t("title.subtitle"), 17, Color("#e4d5c6"), false)
+	_sub_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_content_box.add_child(_sub_lbl)
 
 	var has_save := Progress.has_save()
 	if has_save:
-		var prog_lbl := _lbl(I18n.t("title.progress", {
+		_prog_lbl = _lbl(I18n.t("title.progress", {
 			"rooms": Progress.visited_count(),
 			"total_rooms": MvCatalog.total_rooms(),
 			"letters": Progress.letter_count(),
-		}), 15, Color("#f5d494"), true)
-		_content_box.add_child(prog_lbl)
+		}), 14, Color("#f5d494"), true)
+		_prog_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_content_box.add_child(_prog_lbl)
 
-	var spacer := Control.new()
-	spacer.custom_minimum_size = Vector2(0, 8)
-	_content_box.add_child(spacer)
+	_spacer = Control.new()
+	_spacer.custom_minimum_size = Vector2(0, 6)
+	_content_box.add_child(_spacer)
 
-	var btn_col := VBoxContainer.new()
-	btn_col.add_theme_constant_override("separation", 10)
-	btn_col.custom_minimum_size = Vector2(310, 0)
-	btn_col.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	_content_box.add_child(btn_col)
+	_btn_col = VBoxContainer.new()
+	_btn_col.add_theme_constant_override("separation", 8)
+	_btn_col.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	_content_box.add_child(_btn_col)
 
 	if has_save:
 		_primary_btn = _menu_btn(I18n.t("title.continue"), true)
 		_primary_btn.name = "ContinueButton"
 		_primary_btn.pressed.connect(_start_continue)
-		btn_col.add_child(_primary_btn)
+		_btn_col.add_child(_primary_btn)
+		_menu_btns.append({"btn": _primary_btn, "primary": true, "in_row": false})
 
 		var new_btn := _menu_btn(I18n.t("title.new_game"), false)
 		new_btn.name = "NewGameButton"
 		new_btn.pressed.connect(_start_new)
-		btn_col.add_child(new_btn)
+		_btn_col.add_child(new_btn)
+		_menu_btns.append({"btn": new_btn, "primary": false, "in_row": false})
 	else:
 		_primary_btn = _menu_btn(I18n.t("title.play"), true)
 		_primary_btn.name = "PlayButton"
 		_primary_btn.pressed.connect(_start_new)
-		btn_col.add_child(_primary_btn)
+		_btn_col.add_child(_primary_btn)
+		_menu_btns.append({"btn": _primary_btn, "primary": true, "in_row": false})
 
 	if has_save:
 		var nights := HBoxContainer.new()
-		nights.add_theme_constant_override("separation", 10)
-		btn_col.add_child(nights)
+		nights.add_theme_constant_override("separation", 8)
+		_btn_col.add_child(nights)
 		var tales := ["first", "second"] if Progress.true_ending else ["first"]
 		for which: String in tales:
 			var nb := _menu_btn(I18n.t("title.%s_night" % which), false)
@@ -159,32 +173,32 @@ void fragment() {
 			nb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			nb.pressed.connect(_open_night.bind(which, TITLE_SCENE))
 			nights.add_child(nb)
+			_menu_btns.append({"btn": nb, "primary": false, "in_row": true})
 
 	var settings_btn := _menu_btn(I18n.t("settings.title"), false)
 	settings_btn.name = "SettingsButton"
 	settings_btn.pressed.connect(_open_settings)
-	btn_col.add_child(settings_btn)
+	_btn_col.add_child(settings_btn)
+	_menu_btns.append({"btn": settings_btn, "primary": false, "in_row": false})
 
-	# 5. Footer: controls hint + Open Source Licenses
-	_footer_bar = HBoxContainer.new()
-	_footer_bar.name = "FooterBar"
-	_footer_bar.add_theme_constant_override("separation", 16)
-	_footer_bar.alignment = BoxContainer.ALIGNMENT_CENTER
-	add_child(_footer_bar)
+	# 5. Footer: controls hint + Open Source Licenses (switches H/V orientation by viewport width)
+	_footer_box = BoxContainer.new()
+	_footer_box.name = "FooterBar"
+	_footer_box.add_theme_constant_override("separation", 12)
+	_footer_box.alignment = BoxContainer.ALIGNMENT_CENTER
+	add_child(_footer_box)
 
 	_controls_lbl = _lbl("", 14, Color("#d4c3d8"), false)
-	_controls_lbl.autowrap_mode = TextServer.AUTOWRAP_OFF
-	_controls_lbl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_controls_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_controls_lbl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_controls_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_footer_bar.add_child(_controls_lbl)
+	_footer_box.add_child(_controls_lbl)
 
-	var lic_btn := _footer_btn(I18n.t("ui.open_source_licenses"))
-	lic_btn.name = "OpenSourceLicensesButton"
-	lic_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	lic_btn.pressed.connect(func(): LICENSES.open(self))
-	_footer_bar.add_child(lic_btn)
+	_lic_btn = _footer_btn(I18n.t("ui.open_source_licenses"))
+	_lic_btn.name = "OpenSourceLicensesButton"
+	_lic_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_lic_btn.pressed.connect(func(): LICENSES.open(self))
+	_footer_box.add_child(_lic_btn)
 
 
 func _start_continue() -> void:
@@ -220,19 +234,135 @@ func _open_settings() -> void:
 func _refresh_controls() -> void:
 	if is_instance_valid(_controls_lbl):
 		_controls_lbl.text = I18n.t("title.controls.touch" if ViewportPolicy.touch_mode else "title.controls")
+		_layout()
 
 
 func _layout() -> void:
+	if not is_instance_valid(_content_box) or not is_instance_valid(_footer_box):
+		return
 	var vp := get_viewport().get_visible_rect().size
+	if vp.x <= 0.0 or vp.y <= 0.0:
+		return
 	var s := ViewportPolicy.safe_insets
-	var left_pad := maxf(48.0, vp.x * 0.065) + s.x
-	var max_w := minf(520.0, vp.x - left_pad - 32.0 - s.z)
-	_content_box.size.x = max_w
-	var c_h := _content_box.get_combined_minimum_size().y
-	_content_box.position = Vector2(left_pad, clampf((vp.y - c_h) * 0.44, 36.0 + s.y, maxf(36.0, vp.y - c_h - 90.0)))
+	var portrait := vp.x < 560.0
 
-	_footer_bar.position = Vector2(28.0 + s.x, vp.y - 60.0 - s.w)
-	_footer_bar.size = Vector2(maxf(200.0, vp.x - 56.0 - s.x - s.z), 46.0)
+	# 1. Lay out footer first so content_box always stays strictly above it.
+	var footer_pad_x := 16.0 if portrait else 28.0
+	var footer_w := maxf(200.0, vp.x - footer_pad_x * 2.0 - s.x - s.z)
+	_footer_box.vertical = portrait
+	if portrait:
+		_footer_box.add_theme_constant_override("separation", 8)
+		_controls_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_controls_lbl.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
+		_controls_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_controls_lbl.add_theme_font_size_override("font_size", 12)
+		_controls_lbl.custom_minimum_size = Vector2(footer_w, 0.0)
+		_lic_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		_lic_btn.custom_minimum_size = Vector2(0.0, 32.0)
+		_lic_btn.add_theme_font_size_override("font_size", 13)
+	else:
+		_footer_box.add_theme_constant_override("separation", 16)
+		_controls_lbl.autowrap_mode = TextServer.AUTOWRAP_OFF
+		_controls_lbl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		_controls_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		_controls_lbl.add_theme_font_size_override("font_size", 13 if vp.y < 580.0 else 14)
+		_controls_lbl.custom_minimum_size = Vector2.ZERO
+		_lic_btn.size_flags_horizontal = Control.SIZE_SHRINK_END
+		_lic_btn.custom_minimum_size = Vector2(0.0, 32.0 if vp.y < 580.0 else 36.0)
+		_lic_btn.add_theme_font_size_override("font_size", 13 if vp.y < 580.0 else 14)
+
+	_footer_box.size = Vector2(footer_w, 0.0)
+	_footer_box.reset_size()
+	var footer_h := maxf(36.0, _footer_box.get_combined_minimum_size().y)
+	var footer_bottom_pad := (12.0 if portrait else 10.0) + s.w
+	var footer_top := vp.y - footer_h - footer_bottom_pad
+	_footer_box.position = Vector2(footer_pad_x + s.x, footer_top)
+	_footer_box.size = Vector2(footer_w, footer_h)
+
+	# 2. Compute safe bounds for title lockup & buttons above the footer.
+	var top_pad := clampf(vp.y * 0.035, 14.0, 32.0) + s.y
+	var gap_above_footer := 12.0 if vp.y < 580.0 else 18.0
+	var avail_h := maxf(140.0, footer_top - top_pad - gap_above_footer)
+	var left_pad := (20.0 if portrait else maxf(36.0, vp.x * 0.06)) + s.x
+	var right_pad := (20.0 if portrait else 28.0) + s.z
+	var avail_w := maxf(220.0, vp.x - left_pad - right_pad) if portrait else minf(520.0, maxf(260.0, vp.x - left_pad - right_pad))
+
+	# 3. Adapt vertical density for shorter landscape viewports (e.g. 890x501 / 890x700 with 4 buttons).
+	var compact := avail_h < 460.0
+	var tight := avail_h < 360.0
+	var vbox_sep := 4 if tight else (6 if compact else 10)
+	var btn_sep := 5 if tight else (6 if compact else 8)
+	_content_box.add_theme_constant_override("separation", vbox_sep)
+	_btn_col.add_theme_constant_override("separation", btn_sep)
+	_spacer.custom_minimum_size = Vector2(0.0, 2.0 if compact else 6.0)
+
+	# Brand pill & subtitle / progress typography
+	_brand_lbl.add_theme_font_size_override("font_size", 11 if tight else (12 if compact or portrait else 14))
+	var bp_sb := _brand_pill.get_theme_stylebox("panel") as StyleBoxFlat
+	if bp_sb != null:
+		bp_sb.content_margin_top = 2 if compact else 4
+		bp_sb.content_margin_bottom = 2 if compact else 4
+
+	_sub_lbl.add_theme_font_size_override("font_size", 13 if tight else (14 if compact else (15 if portrait else 17)))
+	_sub_lbl.custom_minimum_size = Vector2(minf(440.0, avail_w), 0.0)
+	if is_instance_valid(_prog_lbl):
+		_prog_lbl.add_theme_font_size_override("font_size", 12 if tight else (13 if compact or portrait else 14))
+		_prog_lbl.custom_minimum_size = Vector2(minf(440.0, avail_w), 0.0)
+
+	# 4. Title text: wrap into two clean lines on narrow portrait screens and guarantee width fit.
+	var single_title := I18n.t("title.name")
+	var two_line_title := I18n.t("title.name.portrait")
+	var target_title_sz := 34 if tight else (42 if compact else (44 if portrait else 54))
+	var use_two_lines := portrait
+	if not use_two_lines:
+		var w1 := STYLE.DISPLAY.get_string_size(single_title, HORIZONTAL_ALIGNMENT_LEFT, -1, target_title_sz).x
+		if w1 > avail_w - 8.0 and avail_w < 430.0:
+			use_two_lines = true
+	_title_lbl.text = two_line_title if use_two_lines else single_title
+	var lines := _title_lbl.text.split("\n")
+	while target_title_sz > 22:
+		var max_lw := 0.0
+		for ln: String in lines:
+			max_lw = maxf(max_lw, STYLE.DISPLAY.get_string_size(ln, HORIZONTAL_ALIGNMENT_LEFT, -1, target_title_sz).x)
+		if max_lw <= avail_w - 8.0:
+			break
+		target_title_sz -= 2
+	_title_lbl.add_theme_font_size_override("font_size", target_title_sz)
+	_title_lbl.add_theme_constant_override("outline_size", clampi(int(roundf(target_title_sz * 0.16)), 4, 9))
+
+	# 5. Menu buttons responsive sizing so all 4 rows (including Settings) fit comfortably.
+	var btn_w := minf(310.0, avail_w)
+	_btn_col.custom_minimum_size = Vector2(btn_w, 0.0)
+	var pri_h := 36.0 if tight else (40.0 if compact else 48.0)
+	var sec_h := 31.0 if tight else (35.0 if compact else 42.0)
+	var pri_fs := 16 if tight else (18 if compact else 20)
+	var sec_fs := 14 if tight else (15 if compact else 17)
+	var pad_v := 4 if compact else 7
+	for entry: Dictionary in _menu_btns:
+		var b: Button = entry.btn
+		var is_pri: bool = entry.primary
+		var in_row: bool = entry.in_row
+		b.custom_minimum_size = Vector2(0.0 if in_row else btn_w, pri_h if is_pri else sec_h)
+		b.add_theme_font_size_override("font_size", pri_fs if is_pri else sec_fs)
+		for st: String in ["normal", "hover", "pressed", "focus"]:
+			var sb := b.get_theme_stylebox(st) as StyleBoxFlat
+			if sb != null:
+				sb.content_margin_top = pad_v
+				sb.content_margin_bottom = pad_v
+
+	# 6. Position & final safety scale guarantee so content never clips or overlaps footer.
+	_content_box.scale = Vector2.ONE
+	_content_box.size = Vector2(avail_w, 0.0)
+	_content_box.reset_size()
+	var c_size := _content_box.get_combined_minimum_size()
+	var sc := 1.0
+	if c_size.x > avail_w or c_size.y > avail_h:
+		sc = minf(1.0, minf(avail_w / maxf(c_size.x, 1.0), avail_h / maxf(c_size.y, 1.0)))
+		_content_box.scale = Vector2(sc, sc)
+	var drawn_h := c_size.y * sc
+	var max_y := maxf(top_pad, footer_top - gap_above_footer - drawn_h)
+	var target_y := clampf(top_pad + (avail_h - drawn_h) * (0.36 if portrait else 0.44), top_pad, max_y)
+	_content_box.position = Vector2(left_pad, target_y)
 
 
 func _init_motes() -> void:
@@ -281,9 +411,9 @@ func _lbl(text: String, sz: int, col: Color, bold: bool) -> Label:
 func _menu_btn(text: String, primary: bool) -> Button:
 	var b := Button.new()
 	b.text = text
-	b.custom_minimum_size = Vector2(310, 54 if primary else 46)
+	b.custom_minimum_size = Vector2(310, 48 if primary else 42)
 	b.add_theme_font_override("font", STYLE.BOLD if primary else STYLE.MEDIUM)
-	b.add_theme_font_size_override("font_size", 21 if primary else 18)
+	b.add_theme_font_size_override("font_size", 20 if primary else 17)
 	for st: String in ["normal", "hover", "pressed", "focus"]:
 		var sb := StyleBoxFlat.new()
 		var base := Color("#9d3a46") if primary else Color(0.14, 0.10, 0.20, 0.86)
@@ -295,10 +425,10 @@ func _menu_btn(text: String, primary: bool) -> Button:
 		sb.border_color = Color("#f3ce8a") if primary else Color(0.74, 0.62, 0.78, 0.55)
 		sb.set_border_width_all(2 if primary else 1)
 		sb.set_corner_radius_all(14)
-		sb.content_margin_left = 22
-		sb.content_margin_right = 22
-		sb.content_margin_top = 8
-		sb.content_margin_bottom = 8
+		sb.content_margin_left = 20
+		sb.content_margin_right = 20
+		sb.content_margin_top = 7
+		sb.content_margin_bottom = 7
 		b.add_theme_stylebox_override(st, sb)
 	for c: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
 		b.add_theme_color_override(c, Color("#fff6e4"))
@@ -319,8 +449,8 @@ func _footer_btn(text: String) -> Button:
 		sb.set_corner_radius_all(10)
 		sb.content_margin_left = 14
 		sb.content_margin_right = 14
-		sb.content_margin_top = 6
-		sb.content_margin_bottom = 6
+		sb.content_margin_top = 5
+		sb.content_margin_bottom = 5
 		b.add_theme_stylebox_override(st, sb)
 	for c: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
 		b.add_theme_color_override(c, Color("#eee1f2"))

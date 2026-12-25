@@ -5,20 +5,32 @@ class_name MvBook
 ## and never gates any door or rule).
 
 const STYLE := preload("res://scripts/menu_style.gd")
+const ART_W := 640.0
+const ART_H := 210.0
 
 var is_open := false
 var current_index := 0
 var _prior_pause := false
 
 var _overlay: ColorRect
+var _panel: PanelContainer
+var _panel_sb: StyleBoxFlat
+var _vbox: VBoxContainer
+var _card: PanelContainer
+var _card_sb: StyleBoxFlat
+var _card_vbox: VBoxContainer
 var _title_lbl: Label
 var _sub_lbl: Label
 var _page_title_lbl: Label
 var _rhyme_lbl: Label
 var _art: Control
 var _tabs_box: HBoxContainer
+var _lrow: BoxContainer
+var _ltitle: Label
 var _letters_box: HBoxContainer
+var _nav_box: HBoxContainer
 var _prev_btn: Button
+var _close_btn: Button
 var _next_btn: Button
 var _pulse := 0.0
 
@@ -27,6 +39,9 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	layer = 36
 	_build_ui()
+	get_viewport().size_changed.connect(_layout)
+	ViewportPolicy.safe_area_changed.connect(_layout)
+	_layout()
 
 
 func _build_ui() -> void:
@@ -35,106 +50,209 @@ func _build_ui() -> void:
 	_overlay.color = Color(0.05, 0.03, 0.08, 0.86)
 	add_child(_overlay)
 
-	var center := CenterContainer.new()
-	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_overlay.add_child(center)
+	_panel = PanelContainer.new()
+	_panel_sb = StyleBoxFlat.new()
+	_panel_sb.bg_color = Color(0.14, 0.10, 0.18, 0.97)
+	_panel_sb.border_color = Color("#cfa87e")
+	_panel_sb.set_border_width_all(2)
+	_panel_sb.set_corner_radius_all(20)
+	_panel_sb.content_margin_left = 26
+	_panel_sb.content_margin_right = 26
+	_panel_sb.content_margin_top = 18
+	_panel_sb.content_margin_bottom = 18
+	_panel.add_theme_stylebox_override("panel", _panel_sb)
+	_overlay.add_child(_panel)
 
-	var panel := PanelContainer.new()
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.14, 0.10, 0.18, 0.97)
-	sb.border_color = Color("#cfa87e")
-	sb.set_border_width_all(2)
-	sb.set_corner_radius_all(20)
-	sb.content_margin_left = 28
-	sb.content_margin_right = 28
-	sb.content_margin_top = 20
-	sb.content_margin_bottom = 20
-	panel.add_theme_stylebox_override("panel", sb)
-	center.add_child(panel)
-
-	var vbox := VBoxContainer.new()
-	vbox.add_theme_constant_override("separation", 10)
-	panel.add_child(vbox)
+	_vbox = VBoxContainer.new()
+	_vbox.add_theme_constant_override("separation", 10)
+	_panel.add_child(_vbox)
 
 	_title_lbl = _lbl(I18n.t("book.title"), 26, Color("#ffe8c2"), true)
 	_title_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	vbox.add_child(_title_lbl)
+	_vbox.add_child(_title_lbl)
 
 	_sub_lbl = _lbl("", 14, Color("#c9b5cc"), false)
 	_sub_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	vbox.add_child(_sub_lbl)
+	_sub_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_vbox.add_child(_sub_lbl)
 
 	# 6 page tabs
 	_tabs_box = HBoxContainer.new()
 	_tabs_box.alignment = BoxContainer.ALIGNMENT_CENTER
 	_tabs_box.add_theme_constant_override("separation", 8)
-	vbox.add_child(_tabs_box)
+	_vbox.add_child(_tabs_box)
 
 	# Parchment page card
-	var card := PanelContainer.new()
-	var csb := StyleBoxFlat.new()
-	csb.bg_color = Color("#f4e8cd")
-	csb.border_color = Color("#8f6c4e")
-	csb.set_border_width_all(2)
-	csb.set_corner_radius_all(12)
-	csb.content_margin_left = 24
-	csb.content_margin_right = 24
-	csb.content_margin_top = 16
-	csb.content_margin_bottom = 16
-	card.add_theme_stylebox_override("panel", csb)
-	vbox.add_child(card)
+	_card = PanelContainer.new()
+	_card_sb = StyleBoxFlat.new()
+	_card_sb.bg_color = Color("#f4e8cd")
+	_card_sb.border_color = Color("#8f6c4e")
+	_card_sb.set_border_width_all(2)
+	_card_sb.set_corner_radius_all(12)
+	_card_sb.content_margin_left = 22
+	_card_sb.content_margin_right = 22
+	_card_sb.content_margin_top = 14
+	_card_sb.content_margin_bottom = 14
+	_card.add_theme_stylebox_override("panel", _card_sb)
+	_vbox.add_child(_card)
 
-	var cv := VBoxContainer.new()
-	cv.add_theme_constant_override("separation", 10)
-	card.add_child(cv)
+	_card_vbox = VBoxContainer.new()
+	_card_vbox.add_theme_constant_override("separation", 10)
+	_card.add_child(_card_vbox)
 
 	_page_title_lbl = _lbl("", 21, Color("#2c1b20"), true)
 	_page_title_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	cv.add_child(_page_title_lbl)
+	_page_title_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_card_vbox.add_child(_page_title_lbl)
 
 	_art = Control.new()
-	_art.custom_minimum_size = Vector2(640, 210)
+	_art.custom_minimum_size = Vector2(ART_W, ART_H)
+	_art.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	_art.draw.connect(_draw_art)
-	cv.add_child(_art)
+	_card_vbox.add_child(_art)
 
 	_rhyme_lbl = _lbl("", 18, Color("#3a242a"), false)
 	_rhyme_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_rhyme_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_rhyme_lbl.custom_minimum_size = Vector2(620, 56)
-	cv.add_child(_rhyme_lbl)
+	_card_vbox.add_child(_rhyme_lbl)
 
 	# Bottom heard letters & moons summary strip
-	var lrow := HBoxContainer.new()
-	lrow.alignment = BoxContainer.ALIGNMENT_CENTER
-	lrow.add_theme_constant_override("separation", 12)
-	vbox.add_child(lrow)
+	_lrow = BoxContainer.new()
+	_lrow.alignment = BoxContainer.ALIGNMENT_CENTER
+	_lrow.add_theme_constant_override("separation", 10)
+	_vbox.add_child(_lrow)
 
-	var ltitle := _lbl(I18n.t("book.letters_title") + ":", 15, Color("#e4d2be"), false)
-	lrow.add_child(ltitle)
+	_ltitle = _lbl(I18n.t("book.letters_title") + ":", 15, Color("#e4d2be"), false)
+	_ltitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_lrow.add_child(_ltitle)
 
 	_letters_box = HBoxContainer.new()
+	_letters_box.alignment = BoxContainer.ALIGNMENT_CENTER
 	_letters_box.add_theme_constant_override("separation", 6)
-	lrow.add_child(_letters_box)
+	_lrow.add_child(_letters_box)
 
 	# Navigation buttons
-	var nav := HBoxContainer.new()
-	nav.alignment = BoxContainer.ALIGNMENT_CENTER
-	nav.add_theme_constant_override("separation", 14)
-	vbox.add_child(nav)
+	_nav_box = HBoxContainer.new()
+	_nav_box.alignment = BoxContainer.ALIGNMENT_CENTER
+	_nav_box.add_theme_constant_override("separation", 14)
+	_vbox.add_child(_nav_box)
 
 	_prev_btn = _btn(I18n.t("book.prev"))
 	_prev_btn.pressed.connect(func(): _step_page(-1))
-	nav.add_child(_prev_btn)
+	_nav_box.add_child(_prev_btn)
 
-	var close_btn := _btn(I18n.t("menu.close"))
-	close_btn.pressed.connect(close_book)
-	nav.add_child(close_btn)
+	_close_btn = _btn(I18n.t("menu.close"))
+	_close_btn.pressed.connect(close_book)
+	_nav_box.add_child(_close_btn)
 
 	_next_btn = _btn(I18n.t("book.next"))
 	_next_btn.pressed.connect(func(): _step_page(1))
-	nav.add_child(_next_btn)
+	_nav_box.add_child(_next_btn)
 
 	_overlay.hide()
+
+
+func _layout() -> void:
+	if not is_instance_valid(_panel):
+		return
+	var vp := get_viewport().get_visible_rect().size
+	if vp.x <= 0.0 or vp.y <= 0.0:
+		return
+	var s := ViewportPolicy.safe_insets
+	var margin_x := clampf(vp.x * 0.035, 10.0, 28.0)
+	var margin_y := clampf(vp.y * 0.03, 10.0, 22.0)
+	var safe_pos := Vector2(s.x + margin_x, s.y + margin_y)
+	var max_w := maxf(240.0, vp.x - s.x - s.z - margin_x * 2.0)
+	var max_h := maxf(200.0, vp.y - s.y - s.w - margin_y * 2.0)
+
+	var narrow := max_w < 520.0
+	var compact := max_h < 540.0
+	var pad_x := 14.0 if narrow else (20.0 if compact else 26.0)
+	var pad_y := 12.0 if compact or narrow else 18.0
+	_panel_sb.content_margin_left = pad_x
+	_panel_sb.content_margin_right = pad_x
+	_panel_sb.content_margin_top = pad_y
+	_panel_sb.content_margin_bottom = pad_y
+	_panel_sb.set_corner_radius_all(14 if narrow else 20)
+
+	var cpad_x := 12.0 if narrow else (16.0 if compact else 22.0)
+	var cpad_y := 10.0 if compact or narrow else 14.0
+	_card_sb.content_margin_left = cpad_x
+	_card_sb.content_margin_right = cpad_x
+	_card_sb.content_margin_top = cpad_y
+	_card_sb.content_margin_bottom = cpad_y
+
+	var sep := 6 if compact or narrow else 10
+	_vbox.add_theme_constant_override("separation", sep)
+	_card_vbox.add_theme_constant_override("separation", 6 if compact or narrow else 10)
+
+	var title_sz := 20 if narrow else (22 if compact else 26)
+	var sub_sz := 12 if narrow or compact else 14
+	var page_title_sz := 17 if narrow else (18 if compact else 21)
+	var rhyme_sz := 14 if narrow else (15 if compact else 18)
+	var ltitle_sz := 13 if narrow or compact else 15
+	_title_lbl.add_theme_font_size_override("font_size", title_sz)
+	_sub_lbl.add_theme_font_size_override("font_size", sub_sz)
+	_page_title_lbl.add_theme_font_size_override("font_size", page_title_sz)
+	_rhyme_lbl.add_theme_font_size_override("font_size", rhyme_sz)
+	_ltitle.add_theme_font_size_override("font_size", ltitle_sz)
+
+	var target_panel_w := minf(740.0, max_w)
+	var inner_w := maxf(210.0, target_panel_w - pad_x * 2.0)
+	var card_inner_w := maxf(186.0, inner_w - cpad_x * 2.0 - 4.0)
+
+	_sub_lbl.custom_minimum_size = Vector2(inner_w, 0.0)
+	_page_title_lbl.custom_minimum_size = Vector2(card_inner_w, 0.0)
+	_rhyme_lbl.custom_minimum_size = Vector2(card_inner_w, 0.0)
+
+	# Page tabs sizing so all 6 tabs fit on one row even at 375px portrait width.
+	var tab_sep := 5 if narrow else 8
+	_tabs_box.add_theme_constant_override("separation", tab_sep)
+	var tab_w := clampf((inner_w - float(tab_sep) * 5.0) / 6.0, 32.0, 44.0)
+	var tab_h := 28.0 if compact or narrow else 32.0
+	for child in _tabs_box.get_children():
+		if child is Button:
+			var tb := child as Button
+			tb.custom_minimum_size = Vector2(tab_w, tab_h)
+			tb.add_theme_font_size_override("font_size", 13 if compact or narrow else 15)
+
+	# Stack letters summary vertically on narrow portrait screens so slots never clip.
+	_lrow.vertical = inner_w < 430.0
+	_lrow.add_theme_constant_override("separation", 5 if _lrow.vertical else 10)
+	_letters_box.add_theme_constant_override("separation", 4 if narrow else 6)
+
+	# Navigation buttons sizing so 3 buttons fit comfortably within inner_w.
+	var nav_sep := 8 if narrow else 14
+	_nav_box.add_theme_constant_override("separation", nav_sep)
+	var btn_w := clampf((inner_w - float(nav_sep) * 2.0) / 3.0, 76.0, 128.0)
+	var btn_h := 32.0 if compact or narrow else 38.0
+	var btn_fs := 13 if narrow else (14 if compact else 15)
+	for b: Button in [_prev_btn, _close_btn, _next_btn]:
+		b.custom_minimum_size = Vector2(btn_w, btn_h)
+		b.add_theme_font_size_override("font_size", btn_fs)
+
+	# Size parchment art canvas cleanly inside remaining height.
+	var chrome_est := pad_y * 2.0 + cpad_y * 2.0 + float(title_sz) * 1.45 + float(sub_sz) * (2.6 if narrow else 1.5) + tab_h + float(page_title_sz) * 1.55 + float(rhyme_sz) * (3.8 if narrow else 2.8) + (56.0 if _lrow.vertical else 34.0) + btn_h + float(sep) * 7.0 + 20.0
+	var art_w := clampf(card_inner_w, 186.0, ART_W)
+	var aspect_h := art_w * (ART_H / ART_W)
+	var avail_art_h := maxf(88.0, max_h - chrome_est)
+	var art_h := clampf(minf(aspect_h, avail_art_h), 88.0, ART_H)
+	_art.custom_minimum_size = Vector2(art_w, art_h)
+
+	_panel.scale = Vector2.ONE
+	_panel.custom_minimum_size = Vector2(target_panel_w, 0.0)
+	_panel.size = Vector2(target_panel_w, 0.0)
+	_panel.reset_size()
+	var p_sz := _panel.get_combined_minimum_size()
+	p_sz.x = maxf(p_sz.x, target_panel_w)
+	_panel.size = p_sz
+
+	var sc := 1.0
+	if p_sz.x > max_w or p_sz.y > max_h:
+		sc = minf(1.0, minf(max_w / maxf(p_sz.x, 1.0), max_h / maxf(p_sz.y, 1.0)))
+		_panel.scale = Vector2(sc, sc)
+	_panel.position = safe_pos + (Vector2(max_w, max_h) - p_sz * sc) * 0.5
+	_art.queue_redraw()
 
 
 func toggle_book() -> void:
@@ -160,6 +278,8 @@ func open_book(page_id: String = "") -> void:
 		get_tree().paused = true
 	_refresh()
 	_overlay.show()
+	_layout()
+	_layout.call_deferred()
 
 
 func close_book() -> void:
@@ -221,6 +341,8 @@ func _refresh() -> void:
 	for c in _letters_box.get_children():
 		_letters_box.remove_child(c)
 		c.queue_free()
+	var vp_w := get_viewport().get_visible_rect().size.x if is_inside_tree() else 1280.0
+	var compact_slot := vp_w < 540.0
 	for i in Progress.LETTER_ORDER.size():
 		var got: bool = i < Progress.heard.size()
 		var lid: String = Progress.heard[i] if got else ""
@@ -230,21 +352,24 @@ func _refresh() -> void:
 		lsb.border_color = Color("#e8c37c") if got else Color(0.42, 0.34, 0.48, 0.5)
 		lsb.set_border_width_all(1)
 		lsb.set_corner_radius_all(6)
-		lsb.set_content_margin_all(5)
+		lsb.set_content_margin_all(4 if compact_slot else 5)
 		slot.add_theme_stylebox_override("panel", lsb)
 		var h := HBoxContainer.new()
-		h.add_theme_constant_override("separation", 5)
-		var gl := _lbl(Progress.glyph_for(lid) if got else "?", 15, Color("#fff0c4") if got else Color(0.55, 0.48, 0.62, 0.65), true)
+		h.add_theme_constant_override("separation", 3 if compact_slot else 5)
+		var gl := _lbl(Progress.glyph_for(lid) if got else "?", 13 if compact_slot else 15, Color("#fff0c4") if got else Color(0.55, 0.48, 0.62, 0.65), true)
 		h.add_child(gl)
 		if got:
 			var m := Control.new()
-			m.custom_minimum_size = Vector2(18, 18)
+			var msz := 15.0 if compact_slot else 18.0
+			m.custom_minimum_size = Vector2(msz, msz)
 			var ph := Progress.letter_phase(lid)
-			m.draw.connect(func(): MvMoon.draw(m, Vector2(9, 9), 7.5, ph, Color("#fff0c4")))
+			var rad := 6.2 if compact_slot else 7.5
+			m.draw.connect(func(): MvMoon.draw(m, Vector2(msz * 0.5, msz * 0.5), rad, ph, Color("#fff0c4")))
 			h.add_child(m)
 		slot.add_child(h)
 		_letters_box.add_child(slot)
 
+	_layout()
 	_art.queue_redraw()
 
 
@@ -273,37 +398,40 @@ func _unhandled_input(event: InputEvent) -> void:
 func _draw_art() -> void:
 	var ci := _art
 	var sz := ci.size
+	if sz.x <= 1.0 or sz.y <= 1.0:
+		return
+	var k := minf(sz.x / ART_W, sz.y / ART_H)
+	var off := (sz - Vector2(ART_W, ART_H) * k) * 0.5
+	var base := Transform2D(0.0, Vector2(k, k), 0.0, off)
+	ci.draw_set_transform_matrix(base)
+
 	var pid: String = str(Progress.PAGE_ORDER[current_index])
 	var ink := Color("#2a1a22")
 	var moon_col := Color("#3d6a9c")
 	var gold := Color("#c68634")
 
-	# Delicate parchment frame border
-	ci.draw_rect(Rect2(Vector2(6, 4), sz - Vector2(12, 8)), Color("#ead9b8"))
-	ci.draw_rect(Rect2(Vector2(6, 4), sz - Vector2(12, 8)), Color("#b79772"), false, 2.0)
+	# Delicate parchment frame border (in authored 640x210 space)
+	ci.draw_rect(Rect2(Vector2(6, 4), Vector2(ART_W - 12.0, ART_H - 8.0)), Color("#ead9b8"))
+	ci.draw_rect(Rect2(Vector2(6, 4), Vector2(ART_W - 12.0, ART_H - 8.0)), Color("#b79772"), false, 2.0)
 
 	if not Progress.has_page(pid):
-		# Torn empty silhouette
-		var cx := sz.x * 0.5
-		var cy := sz.y * 0.5
+		var cx := ART_W * 0.5
+		var cy := ART_H * 0.5
 		ci.draw_dashed_line(Vector2(cx - 110, cy - 48), Vector2(cx + 110, cy - 48), Color("#9d8366"), 2.0, 8.0)
 		ci.draw_dashed_line(Vector2(cx - 110, cy + 48), Vector2(cx + 110, cy + 48), Color("#9d8366"), 2.0, 8.0)
 		MvMoon.draw(ci, Vector2(cx, cy), 22.0, current_index % 5, Color(0.55, 0.45, 0.36, 0.45))
+		ci.draw_set_transform_matrix(Transform2D.IDENTITY)
 		return
 
 	match pid:
 		"p1":
-			# Extinguished candle -> floating silver steps -> arch door in the dark
 			_draw_candle_off(ci, Vector2(115, 118), ink)
 			_draw_arrow(ci, Vector2(168, 114), Vector2(228, 114), ink)
-			# Floating moonlight steps
 			for i in 3:
 				var r := Rect2(265.0 + i * 64.0, 154.0 - i * 34.0, 56.0, 12.0)
 				ci.draw_rect(r, Color("#5686b8"))
 				ci.draw_rect(r, ink, false, 2.2)
-			# Little fox hopping up
-			MvInk.fox(ci, Transform2D.IDENTITY, 355.0, 96.0, 0.9, Color("#b95432"))
-			# Hidden arch door at top right
+			MvInk.fox(ci, base, 355.0, 96.0, 0.9, Color("#b95432"))
 			var dc := Vector2(510, 92)
 			ci.draw_arc(dc + Vector2(0, -10), 26.0, PI, TAU, 20, moon_col, 3.5, true)
 			ci.draw_line(dc + Vector2(-26, -10), dc + Vector2(-26, 46), moon_col, 3.5)
@@ -311,15 +439,12 @@ func _draw_art() -> void:
 			MvMoon.draw(ci, dc + Vector2(0, 6), 12.0, 1, moon_col)
 
 		"p2":
-			# Hide-and-Seek mirror: candle off + still fox inside calm ring -> mirror eye closes
 			_draw_candle_off(ci, Vector2(105, 118), ink)
-			# Still fox inside concentric moonlight rings
 			var fc := Vector2(255, 112)
 			ci.draw_arc(fc, 44.0 + sin(_pulse) * 2.0, 0.0, TAU, 28, moon_col, 2.2, true)
 			ci.draw_arc(fc, 34.0, 0.0, TAU, 24, Color(0.24, 0.42, 0.62, 0.45), 1.6, true)
-			MvInk.fox(ci, Transform2D.IDENTITY, fc.x, fc.y + 4.0, 1.05, Color("#b95432"))
+			MvInk.fox(ci, base, fc.x, fc.y + 4.0, 1.05, Color("#b95432"))
 			_draw_arrow(ci, Vector2(325, 112), Vector2(385, 112), ink)
-			# Mirror before & after (open eye -> closed sleeping lid)
 			var m1 := Rect2(414, 52, 66, 114)
 			ci.draw_rect(m1, Color("#d4c5b2"))
 			ci.draw_rect(m1, ink, false, 3.0)
@@ -332,15 +457,11 @@ func _draw_art() -> void:
 			ci.draw_arc(Vector2(567, 90), 16.0, 0.2, PI - 0.2, 16, Color("#fff9ea"), 3.2, true)
 
 		"p3":
-			# Teacup Lady rules: deflecting teacup back + striking cracked upside-down teapot in dark
-			# Left half: flying teacup deflected back
 			MvInk.box(ci, 84, 96, 36, 30, Color("#f7ecd2"))
 			ci.draw_arc(Vector2(180, 112), 46.0, -PI * 0.72, PI * 0.25, 22, gold, 3.4, true)
 			ci.draw_polyline(PackedVector2Array([Vector2(142, 74), Vector2(146, 90), Vector2(162, 86)]), gold, 3.4)
-			MvInk.fox(ci, Transform2D.IDENTITY, 244, 130, 1.0, Color("#b95432"))
-			# Divider
+			MvInk.fox(ci, base, 244, 130, 1.0, Color("#b95432"))
 			ci.draw_dashed_line(Vector2(330, 26), Vector2(330, 184), Color("#b79772"), 2.0, 6.0)
-			# Right half: candle off + ceiling upside-down teapot with glowing crack
 			_draw_candle_off(ci, Vector2(396, 122), ink)
 			var tp := Vector2(516, 110)
 			ci.draw_line(Vector2(tp.x, 16), tp + Vector2(0, -24), ink, 3.0)
@@ -352,33 +473,25 @@ func _draw_art() -> void:
 			ci.draw_line(tp + Vector2(-26, 0), tp + Vector2(-42, -14), ink, 3.5)
 
 		"p4":
-			# Pendulum Knight rule: pillar + lingering golden flame + charging knight crashing into it
 			var pil := Rect2(118, 42, 46, 132)
 			ci.draw_rect(pil, Color("#6b7482"))
 			ci.draw_rect(pil, ink, false, 3.0)
 			ci.draw_polyline(PackedVector2Array([Vector2(126, 62), Vector2(148, 96), Vector2(132, 126), Vector2(154, 158)]), Color("#fff3b8"), 3.0)
-			# Last warm light left near the pillar
 			ci.draw_circle(Vector2(196, 126), 16.0, Color(0.95, 0.72, 0.28, 0.35))
 			ci.draw_circle(Vector2(196, 126), 8.0, gold)
-			# Charging arrow from right knight silhouette toward the flame & pillar
 			_draw_arrow(ci, Vector2(368, 126), Vector2(222, 126), ink)
-			# Pendulum silhouette
 			ci.draw_circle(Vector2(416, 84), 22.0, Color("#4b5868"))
 			ci.draw_rect(Rect2(396, 104, 40, 66), Color("#4b5868"))
 			ci.draw_rect(Rect2(396, 104, 40, 66), ink, false, 2.5)
-			# Hidden unlit fox safely behind
 			_draw_candle_off(ci, Vector2(534, 126), ink)
-			MvInk.fox(ci, Transform2D.IDENTITY, 578, 136, 0.85, Color("#647c96"))
+			MvInk.fox(ci, base, 578, 136, 0.85, Color("#647c96"))
 
 		"p5":
-			# Attic two-moon chime in the dark: candle off + Half Moon (2) -> Full Moon (4) -> arch
 			_draw_candle_off(ci, Vector2(108, 118), ink)
-			# Two little attic bells with moon phases 2 and 4
 			_draw_small_bell(ci, Vector2(246, 108), 2, ink, moon_col)
 			_draw_arrow(ci, Vector2(292, 114), Vector2(342, 114), ink)
 			_draw_small_bell(ci, Vector2(388, 108), 4, ink, moon_col)
 			_draw_arrow(ci, Vector2(434, 114), Vector2(484, 114), ink)
-			# Open roof arch
 			var ac := Vector2(544, 108)
 			ci.draw_arc(ac + Vector2(0, -12), 28.0, PI, TAU, 20, moon_col, 3.5, true)
 			ci.draw_line(ac + Vector2(-28, -12), ac + Vector2(-28, 46), moon_col, 3.5)
@@ -386,7 +499,6 @@ func _draw_art() -> void:
 			ci.draw_circle(ac + Vector2(0, 8), 16.0, Color(0.45, 0.72, 0.96, 0.45))
 
 		"p6":
-			# Five forest bells in the dark + sleeping moonlit witch / open moon gate
 			_draw_candle_off(ci, Vector2(96, 118), ink)
 			ci.draw_line(Vector2(162, 52), Vector2(422, 52), ink, 4.0)
 			for i in 5:
@@ -397,18 +509,18 @@ func _draw_art() -> void:
 				pts.append(pts[0])
 				ci.draw_polyline(pts, ink, 2.0, true)
 				MvMoon.draw(ci, Vector2(bx, 106), 8.5, i, Color("#fff7de"))
-			# Open moon portal circle on right
 			var gc := Vector2(534, 106)
 			ci.draw_circle(gc, 36.0, Color(0.55, 0.78, 0.96, 0.35))
 			ci.draw_arc(gc, 36.0, 0.0, TAU, 32, moon_col, 4.0, true)
 			MvMoon.draw(ci, gc, 16.0, 1, Color("#304d7a"))
+
+	ci.draw_set_transform_matrix(Transform2D.IDENTITY)
 
 
 func _draw_candle_off(ci: CanvasItem, c: Vector2, ink: Color) -> void:
 	ci.draw_rect(Rect2(c + Vector2(-10, -14), Vector2(20, 40)), Color("#f8f0dc"))
 	ci.draw_rect(Rect2(c + Vector2(-10, -14), Vector2(20, 40)), ink, false, 2.4)
 	ci.draw_line(c + Vector2(0, -24), c + Vector2(0, -14), ink, 2.4)
-	# Cross-out slash showing extinguished candle (no text needed)
 	ci.draw_line(c + Vector2(-18, -32), c + Vector2(18, -10), Color("#a83c48"), 3.2)
 
 

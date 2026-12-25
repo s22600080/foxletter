@@ -274,8 +274,8 @@ func _show(key: String, y: float, sz: int, col: Color = CREAM) -> void:
 	_big = [{"text": I18n.t(key), "x": 500.0, "y": y, "sz": sz, "col": col}]
 
 
-func _mark(text: String, x: float, y: float, sz: int, col: Color, dur: float) -> void:
-	_marks.append({"text": text, "x": x, "y": y, "sz": sz, "col": col, "t": 0.0, "dur": dur})
+func _mark(text: String, x: float, y: float, sz: int, col: Color, dur: float, on_floor: bool = false) -> void:
+	_marks.append({"text": text, "x": x, "y": y, "sz": sz, "col": col, "t": 0.0, "dur": dur, "floor": on_floor})
 
 
 # ---------------------------------------------------------------- first night
@@ -365,8 +365,11 @@ func _count_tap() -> void:
 		if not _alive():
 			return
 		_show("night.not_me", 320, 34, DIM)
-		_count_idle = 0.0
 		busy = false
+		# No tap prompt here: the line is the scare. A tap still works, otherwise it moves on by itself.
+		await _wait(3.0)
+		if _alive() and scene == "count" and _count == 9 and not busy:
+			_count_tap()
 	elif _count == 10:
 		busy = true
 		await _wait(1.3)
@@ -1127,15 +1130,24 @@ func _process(delta: float) -> void:
 func _footsteps() -> void:
 	var dx: float = SPOT[step] - (cam + 500.0)
 	var pan := clampf(dx / 520.0, -1.0, 1.0)
-	var side := signf(dx) if absf(dx) > 330.0 else 0.0
-	for i in 3:
-		var x: float = 500.0 + side * (300.0 + i * 55.0) if side != 0.0 else SPOT[step] - cam - 60.0 + i * 55.0
-		_mark("· ·", x, 545 + (i % 2) * 14, 44, Color("#cfa77a"), 1.4)
-	for i in 4:
-		if not _alive() or scene != "seek":
+	# Prints stay on the floor (world x) and walk from the viewer to the hiding place,
+	# so a trail that leaves the screen never points at whatever stands by the edge.
+	var goal: float = SPOT[step]
+	var dir := signf(dx) if absf(dx) > 1.0 else 1.0
+	var x := cam + 500.0 + dir * 120.0
+	if absf(goal - cam - 500.0) < 300.0:
+		x = goal - dir * 180.0
+	var at_step := step
+	for i in 7:
+		if not _alive() or scene != "seek" or step != at_step or busy:
 			return
-		_rustle(0.08, 0.9, 520.0 if i % 2 else 430.0, pan)
-		await _wait(0.17)
+		if (goal - x) * dir < -1.0:
+			break
+		_mark("· ·", x, 545 + (i % 2) * 14, 44, Color("#cfa77a"), 1.9, true)
+		if i < 4:
+			_rustle(0.08, 0.9, 520.0 if i % 2 else 430.0, pan)
+		x += dir * 60.0
+		await _wait(0.15)
 
 
 func _follow(delta: float) -> void:
@@ -1490,11 +1502,13 @@ func _draw_top() -> void:
 			ci.draw_polyline(PackedVector2Array([c + Vector2(-9 * d, -20), c + Vector2(13 * d, 0), c + Vector2(-9 * d, 20)]), CREAM, 6.0, true)
 	for b: Dictionary in _big:
 		_text(ci, b.text, b.x, b.y, b.sz, b.col)
-	if _count_idle >= 3.0 and ((scene == "count" and not busy and _count < 10) or (scene == "count2" and waiting_nine and not busy)):
+	if _count_idle >= 3.0 and ((scene == "count" and not busy and _count < 9) or (scene == "count2" and waiting_nine and not busy)):
 		var ca := clampf((_count_idle - 3.0) / 0.45, 0.0, 0.78) * (0.85 + 0.15 * sin(_t * 2.8))
 		_text(ci, I18n.t("night.tap_to_count"), 500.0, 540.0, 20, Color("#b9a590", ca))
 	for arr: Array in [_marks, _says]:
 		for s: Dictionary in arr:
 			var u: float = s.t / s.dur
 			var a := clampf(minf(u / 0.2, (1.0 - u) / 0.25), 0.0, 1.0)
-			_text(ci, s.text, s.x, s.y - 24.0 * maxf(0.0, u - 0.75) * 4.0, s.sz, Color(s.col, a))
+			var on_floor: bool = s.get("floor", false)
+			var lift := 0.0 if on_floor else 24.0 * maxf(0.0, u - 0.75) * 4.0
+			_text(ci, s.text, s.x - (cam if on_floor else 0.0), s.y - lift, s.sz, Color(s.col, a))

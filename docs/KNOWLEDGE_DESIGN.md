@@ -34,3 +34,5 @@
 
 검사: `test/mv_verify.gd`(규칙), `test/knowledge_route.gd`(첫 방에서 진엔딩까지 실제 조작), `test/two_nights.gd`(두 밤 전체).
 검사: `test/mv_verify.gd`(핵심 규칙), `test/knowledge_route.gd`(첫 방에서 진엔딩까지 실제 조작), `test/two_nights.gd`(두 밤 전체), `test/metroidbrainia_verify.gd`(3개 비선형 지름길·보스 3체 규칙·수첩·안전성).
+
+첫 밤의 단서는 `test/night_clues.gd`가 지킨다: 발자국은 실제 바닥에 찍혀 정답 앞에서 끝나고, “…내가 센 게 아닌데.”에는 누르라는 안내가 없으며, 종은 위쪽 버튼에 가려지지 않는다.

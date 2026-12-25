@@ -495,7 +495,7 @@ func _update_camera(delta: float, snap: bool = false) -> void:
 	if half.y * 2.0 >= MvCatalog.ROOM_PIXEL_H:
 		target.y = MvCatalog.ROOM_PIXEL_H * 0.5
 	else:
-		target.y = clampf(target.y, half.y, MvCatalog.ROOM_PIXEL_H - half.y)
+		target.y = clampf(_bell_view_y(target.y, half.y, zoom_v), half.y, MvCatalog.ROOM_PIXEL_H - half.y)
 
 	if snap:
 		_camera.global_position = target
@@ -508,6 +508,21 @@ func _update_camera(delta: float, snap: bool = false) -> void:
 		_camera.offset = Vector2(randf_range(-_shake, _shake), randf_range(-_shake, _shake))
 	else:
 		_camera.offset = Vector2.ZERO
+
+
+## Near the forest bells, look up enough that the top HUD row never covers them,
+## while the player keeps a clear margin above the bottom edge.
+func _bell_view_y(y: float, half_y: float, zoom_v: float) -> float:
+	if _entities.bells.is_empty():
+		return y
+	var first: Vector2 = _entities.bells[0].pos
+	var last: Vector2 = _entities.bells[_entities.bells.size() - 1].pos
+	var p := _player.global_position
+	if p.x < first.x - 640.0 or p.x > last.x + 320.0:
+		return y
+	var hud := (72.0 + ViewportPolicy.safe_insets.y) / maxf(zoom_v, 0.1)
+	var want := first.y - 170.0 - hud + half_y
+	return minf(y, maxf(want, p.y + 130.0 - half_y))
 
 
 func _update_lighting() -> void:

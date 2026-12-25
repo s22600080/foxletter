@@ -3,6 +3,8 @@ extends Node2D
 
 const PAUSE_MENU_SCRIPT := preload("res://scripts/pause_menu.gd")
 const TOUCH_INPUT_SCRIPT := preload("res://scripts/touch_input.gd")
+const NIGHTS := preload("res://scripts/mv/mv_nights.gd")
+const NIGHTS_SCENE := "res://scenes/mv_nights.tscn"
 const TITLE_SCENE := "res://scenes/mv_title.tscn"
 
 const LIGHTING_SHADER := """
@@ -195,6 +197,7 @@ func _connect_signals() -> void:
 	_pause.main_menu_requested.connect(_return_to_title)
 
 	_dialog.return_title_requested.connect(_return_to_title)
+	_dialog.second_night_requested.connect(_open_second_night)
 	_dialog.keep_exploring_requested.connect(func():
 		GameAudio.set_bgm_track(&"lullaby"))
 
@@ -294,6 +297,14 @@ func _return_to_title() -> void:
 	GameAudio.stop_game()
 	get_tree().paused = false
 	get_tree().change_scene_to_file(TITLE_SCENE)
+
+
+func _open_second_night() -> void:
+	GameAudio.stop_game()
+	get_tree().paused = false
+	NIGHTS.chapter = "second"
+	NIGHTS.next_scene = TITLE_SCENE
+	get_tree().change_scene_to_file(NIGHTS_SCENE)
 
 
 func _on_candle_toggled(lit: bool) -> void:

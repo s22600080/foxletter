@@ -5,6 +5,7 @@ class_name MvDialog
 signal dialog_closed
 signal keep_exploring_requested
 signal return_title_requested
+signal second_night_requested
 
 const STYLE := preload("res://scripts/menu_style.gd")
 const TEX_HERO := preload("res://assets/fox/hero/idle_0.png")
@@ -30,6 +31,7 @@ var _ending_badge: Label
 var _ending_quote: Label
 var _ending_body: Label
 var _ending_stats: Label
+var _ending_night_btn: Button
 var _ending_keep_btn: Button
 var _ending_title_btn: Button
 
@@ -149,7 +151,14 @@ func _build_ui() -> void:
 	btn_row.add_theme_constant_override("separation", 14)
 	ev.add_child(btn_row)
 
-	_ending_keep_btn = _btn(I18n.t("ending.keep_exploring"), true)
+	_ending_night_btn = _btn(I18n.t("ending.second_night"), true)
+	_ending_night_btn.custom_minimum_size = Vector2(190, 46)
+	_ending_night_btn.pressed.connect(func():
+		close_dialog()
+		second_night_requested.emit())
+	btn_row.add_child(_ending_night_btn)
+
+	_ending_keep_btn = _btn(I18n.t("ending.keep_exploring"), false)
 	_ending_keep_btn.custom_minimum_size = Vector2(210, 46)
 	_ending_keep_btn.pressed.connect(func():
 		close_dialog()
@@ -211,7 +220,8 @@ func open_ending(is_true: bool) -> void:
 	})
 	_line_wrap.hide()
 	_ending_center.show()
-	_ending_keep_btn.grab_focus()
+	_ending_night_btn.visible = is_true
+	(_ending_night_btn if is_true else _ending_keep_btn).grab_focus()
 
 
 func _begin_modal(mode: String) -> void:

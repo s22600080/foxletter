@@ -6,6 +6,9 @@ const SETTINGS_SCRIPT := preload("res://scripts/settings_panel.gd")
 const LICENSES := preload("res://scripts/manus/open_source_licenses.gd")
 const BG_TEX := preload("res://assets/fox/ui/title_bg.png")
 const GAME_SCENE := "res://scenes/game.tscn"
+const NIGHTS_SCENE := "res://scenes/mv_nights.tscn"
+const TITLE_SCENE := "res://scenes/mv_title.tscn"
+const NIGHTS := preload("res://scripts/mv/mv_nights.gd")
 
 var _bg: TextureRect
 var _scrim: ColorRect
@@ -144,6 +147,19 @@ void fragment() {
 		_primary_btn.pressed.connect(_start_new)
 		btn_col.add_child(_primary_btn)
 
+	if has_save:
+		var nights := HBoxContainer.new()
+		nights.add_theme_constant_override("separation", 10)
+		btn_col.add_child(nights)
+		var tales := ["first", "second"] if Progress.true_ending else ["first"]
+		for which: String in tales:
+			var nb := _menu_btn(I18n.t("title.%s_night" % which), false)
+			nb.name = which.capitalize() + "NightButton"
+			nb.custom_minimum_size.x = 0.0
+			nb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			nb.pressed.connect(_open_night.bind(which, TITLE_SCENE))
+			nights.add_child(nb)
+
 	var settings_btn := _menu_btn(I18n.t("settings.title"), false)
 	settings_btn.name = "SettingsButton"
 	settings_btn.pressed.connect(_open_settings)
@@ -183,7 +199,14 @@ func _start_new() -> void:
 		return
 	_starting = true
 	Progress.reset_new_game()
-	get_tree().change_scene_to_file(GAME_SCENE)
+	_open_night("first", GAME_SCENE)
+
+
+func _open_night(which: String, then: String) -> void:
+	_starting = true
+	NIGHTS.chapter = which
+	NIGHTS.next_scene = then
+	get_tree().change_scene_to_file(NIGHTS_SCENE)
 
 
 func _open_settings() -> void:

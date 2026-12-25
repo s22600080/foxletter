@@ -1,6 +1,10 @@
 extends "res://scripts/menu_modal.gd"
 
+const CONTROLS := preload("res://scripts/controls.gd")
+
 var _display_tabs: Array[Button] = []
+var _key_buttons: Dictionary = {}
+var _waiting := 0
 
 func _ready() -> void:
 	super._ready()
@@ -70,7 +74,59 @@ func _ready() -> void:
 		_display_tabs.append(tab)
 	get_viewport().size_changed.connect(func(): tabs.columns = 1 if get_viewport().get_visible_rect().size.x < 560.0 else 2)
 	tabs.columns = 1 if get_viewport().get_visible_rect().size.x < 560.0 else 2
+	_add_controls()
 	add_close_button()
+
+
+func _add_controls() -> void:
+	var caption := STYLE.label(I18n.t("settings.controls"), 17)
+	caption.add_theme_font_override("font", STYLE.BOLD)
+	caption.add_theme_color_override("font_color", STYLE.COCOA)
+	content.add_child(caption)
+	var help := STYLE.label(I18n.t("settings.controls.help"), 14)
+	help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	content.add_child(help)
+	for row in CONTROLS.ROWS:
+		var line := HBoxContainer.new()
+		content.add_child(line)
+		var label := STYLE.label(I18n.t("settings.controls." + String(row[0])), 17)
+		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		line.add_child(label)
+		var button := STYLE.button("")
+		button.name = "Key_" + String(row[0])
+		button.custom_minimum_size = Vector2(180, 44)
+		button.add_theme_font_size_override("font_size", 16)
+		button.pressed.connect(_wait_for_key.bind(int(row[1])))
+		line.add_child(button)
+		_key_buttons[int(row[1])] = button
+	var reset := STYLE.button(I18n.t("settings.controls.reset"))
+	reset.pressed.connect(func():
+		_waiting = 0
+		CONTROLS.reset()
+		_refresh_keys())
+	content.add_child(reset)
+	_refresh_keys()
+
+
+func _wait_for_key(default_key: int) -> void:
+	_waiting = default_key
+	_refresh_keys()
+
+
+func _refresh_keys() -> void:
+	for default_key: int in _key_buttons:
+		_key_buttons[default_key].text = I18n.t("settings.controls.waiting") if default_key == _waiting else CONTROLS.key_name(default_key)
+
+
+func _input(event: InputEvent) -> void:
+	if _waiting == 0 or not event is InputEventKey or not event.pressed or event.echo:
+		return
+	get_viewport().set_input_as_handled()
+	var code: int = event.physical_keycode
+	if code != KEY_ESCAPE and not CONTROLS.rebind(_waiting, code):
+		return  # 메뉴용 키는 무시하고 계속 기다린다.
+	_waiting = 0
+	_refresh_keys()
 
 
 ## Felt track with a tomato wool fill and the game's yarn ball as the grabber.

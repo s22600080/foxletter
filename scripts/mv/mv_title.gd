@@ -228,12 +228,13 @@ func _open_settings() -> void:
 		return
 	_settings = SETTINGS_SCRIPT.new()
 	add_child(_settings)
+	_settings.closed.connect(_refresh_controls)
 	_settings.open_panel()
 
 
 func _refresh_controls() -> void:
 	if is_instance_valid(_controls_lbl):
-		_controls_lbl.text = I18n.t("title.controls.touch" if ViewportPolicy.touch_mode else "title.controls")
+		_controls_lbl.text = I18n.t("title.controls.touch") if ViewportPolicy.touch_mode else preload("res://scripts/controls.gd").hint()
 		_layout()
 
 

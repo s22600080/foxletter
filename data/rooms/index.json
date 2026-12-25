@@ -1,0 +1,244 @@
+{
+  "version": 1,
+  "tile_size": 48,
+  "rooms": [
+    {
+      "id": "a1",
+      "zone": "woods",
+      "grid": [
+        0,
+        1
+      ],
+      "exits": {
+        "right": "a2"
+      },
+      "has_checkpoint": true,
+      "letter_id": "l1",
+      "boss_id": ""
+    },
+    {
+      "id": "a2",
+      "zone": "woods",
+      "grid": [
+        1,
+        1
+      ],
+      "exits": {
+        "left": "a1",
+        "right": "a3"
+      },
+      "has_checkpoint": false,
+      "letter_id": "",
+      "boss_id": ""
+    },
+    {
+      "id": "a3",
+      "zone": "woods",
+      "grid": [
+        2,
+        1
+      ],
+      "exits": {
+        "left": "a2",
+        "right": "a4"
+      },
+      "has_checkpoint": false,
+      "letter_id": "",
+      "boss_id": ""
+    },
+    {
+      "id": "a4",
+      "zone": "woods",
+      "grid": [
+        3,
+        1
+      ],
+      "exits": {
+        "left": "a3",
+        "right": "h1"
+      },
+      "has_checkpoint": true,
+      "letter_id": "",
+      "boss_id": ""
+    },
+    {
+      "id": "h1",
+      "zone": "house",
+      "grid": [
+        4,
+        1
+      ],
+      "exits": {
+        "left": "a4",
+        "right": "h2"
+      },
+      "has_checkpoint": false,
+      "letter_id": "",
+      "boss_id": ""
+    },
+    {
+      "id": "h2",
+      "zone": "house",
+      "grid": [
+        5,
+        1
+      ],
+      "exits": {
+        "left": "h1",
+        "right": "h4",
+        "up": "h3"
+      },
+      "has_checkpoint": true,
+      "letter_id": "",
+      "boss_id": ""
+    },
+    {
+      "id": "h3",
+      "zone": "house",
+      "grid": [
+        5,
+        0
+      ],
+      "exits": {
+        "down": "h2"
+      },
+      "has_checkpoint": false,
+      "letter_id": "l2",
+      "boss_id": ""
+    },
+    {
+      "id": "h4",
+      "zone": "house",
+      "grid": [
+        6,
+        1
+      ],
+      "exits": {
+        "left": "h2",
+        "right": "h5"
+      },
+      "has_checkpoint": false,
+      "letter_id": "",
+      "boss_id": "teacup_lady"
+    },
+    {
+      "id": "h5",
+      "zone": "house",
+      "grid": [
+        7,
+        1
+      ],
+      "exits": {
+        "left": "h4",
+        "down": "c1"
+      },
+      "has_checkpoint": false,
+      "letter_id": "",
+      "boss_id": ""
+    },
+    {
+      "id": "c1",
+      "zone": "cellar",
+      "grid": [
+        7,
+        2
+      ],
+      "exits": {
+        "up": "h5",
+        "right": "c2"
+      },
+      "has_checkpoint": true,
+      "letter_id": "",
+      "boss_id": ""
+    },
+    {
+      "id": "c2",
+      "zone": "cellar",
+      "grid": [
+        8,
+        2
+      ],
+      "exits": {
+        "left": "c1",
+        "right": "c3"
+      },
+      "has_checkpoint": false,
+      "letter_id": "",
+      "boss_id": "pendulum_knight"
+    },
+    {
+      "id": "c3",
+      "zone": "cellar",
+      "grid": [
+        9,
+        2
+      ],
+      "exits": {
+        "left": "c2",
+        "up": "t1"
+      },
+      "has_checkpoint": false,
+      "letter_id": "l3",
+      "boss_id": ""
+    },
+    {
+      "id": "t1",
+      "zone": "tower",
+      "grid": [
+        9,
+        1
+      ],
+      "exits": {
+        "down": "c3",
+        "up": "t2"
+      },
+      "has_checkpoint": true,
+      "letter_id": "",
+      "boss_id": ""
+    },
+    {
+      "id": "t2",
+      "zone": "tower",
+      "grid": [
+        9,
+        0
+      ],
+      "exits": {
+        "down": "t1",
+        "right": "t3"
+      },
+      "has_checkpoint": false,
+      "letter_id": "l4",
+      "boss_id": ""
+    },
+    {
+      "id": "t3",
+      "zone": "tower",
+      "grid": [
+        10,
+        0
+      ],
+      "exits": {
+        "left": "t2",
+        "right": "f1"
+      },
+      "has_checkpoint": true,
+      "letter_id": "l5",
+      "boss_id": ""
+    },
+    {
+      "id": "f1",
+      "zone": "tower",
+      "grid": [
+        11,
+        0
+      ],
+      "exits": {
+        "left": "t3"
+      },
+      "has_checkpoint": false,
+      "letter_id": "",
+      "boss_id": "witch"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "id": "c2",
+  "zone": "cellar",
+  "grid": [
+    8,
+    2
+  ],
+  "size": [
+    40,
+    24
+  ],
+  "solid": [
+    [
+      0,
+      0,
+      40,
+      2
+    ],
+    [
+      0,
+      2,
+      2,
+      14
+    ],
+    [
+      0,
+      21,
+      2,
+      3
+    ],
+    [
+      38,
+      2,
+      2,
+      14
+    ],
+    [
+      38,
+      21,
+      2,
+      3
+    ],
+    [
+      2,
+      21,
+      36,
+      3
+    ]
+  ],
+  "platform": [
+    [
+      9,
+      16,
+      6
+    ],
+    [
+      25,
+      16,
+      6
+    ],
+    [
+      17,
+      12,
+      6
+    ]
+  ],
+  "spikes": [],
+  "ghost": [],
+  "exits": {
+    "left": {
+      "to": "c1",
+      "spawn": [
+        36.5,
+        21.0
+      ]
+    },
+    "right": {
+      "to": "c3",
+      "spawn": [
+        3.5,
+        21.0
+      ]
+    }
+  },
+  "entities": [
+    {
+      "t": "boss",
+      "id": "pendulum_knight",
+      "tx": 29.0,
+      "ty": 21.0,
+      "reward": "candle"
+    }
+  ],
+  "has_checkpoint": false,
+  "letter_id": "",
+  "boss_id": "pendulum_knight"
+}

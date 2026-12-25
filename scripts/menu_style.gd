@@ -51,7 +51,8 @@ static func pill(color: Color, h_margin: int = 14, v_margin: int = 5) -> StyleBo
 	return style
 
 static func is_cjk() -> bool:
-	return I18n.get_locale().begins_with("zh")
+	var loc := I18n.get_locale()
+	return loc.begins_with("zh") or loc.begins_with("ko") or loc.begins_with("ja")
 
 ## Modest tracking for Latin all-caps labels; CJK stays at natural spacing.
 static func tracked(font: Font, latin_spacing: int) -> Font:

@@ -1,13 +1,623 @@
 {
   "version": 2,
   "groups": {
+    "bosses": {
+      "name": "보스 캐릭터",
+      "order": 20
+    },
+    "enemies": {
+      "name": "유령과 적",
+      "order": 30
+    },
+    "fonts": {
+      "name": "한국어 폰트",
+      "order": 90
+    },
+    "hero": {
+      "name": "주인공 여우",
+      "order": 10
+    },
+    "sfx": {
+      "name": "효과음",
+      "order": 80
+    },
+    "soundtrack": {
+      "name": "배경 음악",
+      "order": 70
+    },
+    "story-items": {
+      "name": "인물·능력·글자",
+      "order": 40
+    },
     "template": {
       "name": "Template",
-      "order": 0
+      "order": 100
+    },
+    "ui-title": {
+      "name": "타이틀·UI·아이콘",
+      "order": 60
+    },
+    "world": {
+      "name": "구역 배경·타일",
+      "order": 50
     }
   },
-  "bundles": {},
+  "bundles": {
+    "template-cat-run-frame": {
+      "name": "Run",
+      "assetType": "animation",
+      "groupId": "template",
+      "frames": [
+        "assets/template/cat/run/frame_00.webp",
+        "assets/template/cat/run/frame_01.webp",
+        "assets/template/cat/run/frame_02.webp",
+        "assets/template/cat/run/frame_03.webp",
+        "assets/template/cat/run/frame_04.webp",
+        "assets/template/cat/run/frame_05.webp",
+        "assets/template/cat/run/frame_06.webp",
+        "assets/template/cat/run/frame_07.webp",
+        "assets/template/cat/run/frame_08.webp",
+        "assets/template/cat/run/frame_09.webp",
+        "assets/template/cat/run/frame_10.webp",
+        "assets/template/cat/run/frame_11.webp",
+        "assets/template/cat/run/frame_12.webp",
+        "assets/template/cat/run/frame_13.webp",
+        "assets/template/cat/run/frame_14.webp",
+        "assets/template/cat/run/frame_15.webp",
+        "assets/template/cat/run/frame_16.webp",
+        "assets/template/cat/run/frame_17.webp"
+      ],
+      "fps": 12,
+      "loop": true,
+      "coverFrame": "assets/template/cat/run/frame_00.webp",
+      "descriptor": "assets/template/cat/run/frame.animation.json"
+    }
+  },
   "assets": {
+    "assets/fonts/NotoSansKR-VF.subset.woff2": {
+      "path": "/manus-storage/public/game/sha256/37fcd3c832f335d5a976633fbdc04cab7877ad952d92ce66fa56d2af91de2eec.woff2",
+      "sha256": "sha256:37fcd3c832f335d5a976633fbdc04cab7877ad952d92ce66fa56d2af91de2eec",
+      "size": 1264264,
+      "assetType": "font",
+      "groupId": "fonts",
+      "used": true
+    },
+    "assets/fox/audio/bgm_boss.ogg": {
+      "path": "/manus-storage/public/game/sha256/eee5638aca7f7ae00704e52e1398ef47b855807c24848392d481b2e83fb016d7.ogg",
+      "sha256": "sha256:eee5638aca7f7ae00704e52e1398ef47b855807c24848392d481b2e83fb016d7",
+      "size": 1082101,
+      "assetType": "audio",
+      "groupId": "soundtrack",
+      "used": true
+    },
+    "assets/fox/audio/bgm_ending.ogg": {
+      "path": "/manus-storage/public/game/sha256/cf72f3e81e73a05cb9aae0388572c4edbcf6e75fc7989f6307c6136d5428a8fc.ogg",
+      "sha256": "sha256:cf72f3e81e73a05cb9aae0388572c4edbcf6e75fc7989f6307c6136d5428a8fc",
+      "size": 1051994,
+      "assetType": "audio",
+      "groupId": "soundtrack",
+      "used": true
+    },
+    "assets/fox/audio/bgm_lullaby.ogg": {
+      "path": "/manus-storage/public/game/sha256/02b3cafde483ba3a1989437347a75e35981d989eb4f9bf5d43cc129876bc836f.ogg",
+      "sha256": "sha256:02b3cafde483ba3a1989437347a75e35981d989eb4f9bf5d43cc129876bc836f",
+      "size": 1572303,
+      "assetType": "audio",
+      "groupId": "soundtrack",
+      "used": true
+    },
+    "assets/fox/audio/sfx_ability.ogg": {
+      "path": "/manus-storage/public/game/sha256/8080928cb8c14189ee25009c4e0cae0bcd577ba3ccf098d60bb211a46dbe3f1b.ogg",
+      "sha256": "sha256:8080928cb8c14189ee25009c4e0cae0bcd577ba3ccf098d60bb211a46dbe3f1b",
+      "size": 32021,
+      "assetType": "audio",
+      "groupId": "sfx",
+      "used": true
+    },
+    "assets/fox/audio/sfx_attack.ogg": {
+      "path": "/manus-storage/public/game/sha256/faa350c1b444bc884d7b92502554985c85d5d7faece4ca414017c917eedbb901.ogg",
+      "sha256": "sha256:faa350c1b444bc884d7b92502554985c85d5d7faece4ca414017c917eedbb901",
+      "size": 15091,
+      "assetType": "audio",
+      "groupId": "sfx",
+      "used": true
+    },
+    "assets/fox/audio/sfx_boss_alert.ogg": {
+      "path": "/manus-storage/public/game/sha256/9dc598986ba4062a875e3d1fc3ac6c2edf51ad9bb0d8bfbceeddfb68c6a4f411.ogg",
+      "sha256": "sha256:9dc598986ba4062a875e3d1fc3ac6c2edf51ad9bb0d8bfbceeddfb68c6a4f411",
+      "size": 26421,
+      "assetType": "audio",
+      "groupId": "sfx",
+      "used": true
+    },
+    "assets/fox/audio/sfx_candle_off.ogg": {
+      "path": "/manus-storage/public/game/sha256/60e4f3bfb135608420e157e92f575d713f7cbeafb2cb0c6e7f96395b4f8e5123.ogg",
+      "sha256": "sha256:60e4f3bfb135608420e157e92f575d713f7cbeafb2cb0c6e7f96395b4f8e5123",
+      "size": 16494,
+      "assetType": "audio",
+      "groupId": "sfx",
+      "used": true
+    },
+    "assets/fox/audio/sfx_candle_on.ogg": {
+      "path": "/manus-storage/public/game/sha256/352507bc482c4e450ef9c14a38fae57527260e6f2c3ae56c2f22e70ee37458a5.ogg",
+      "sha256": "sha256:352507bc482c4e450ef9c14a38fae57527260e6f2c3ae56c2f22e70ee37458a5",
+      "size": 15254,
+      "assetType": "audio",
+      "groupId": "sfx",
+      "used": true
+    },
+    "assets/fox/audio/sfx_checkpoint.ogg": {
+      "path": "/manus-storage/public/game/sha256/19c4d2327f68209fdfdffd47a37ba5598b39aa5b3b12eaa8f6b4f21b495b6509.ogg",
+      "sha256": "sha256:19c4d2327f68209fdfdffd47a37ba5598b39aa5b3b12eaa8f6b4f21b495b6509",
+      "size": 23329,
+      "assetType": "audio",
+      "groupId": "sfx",
+      "used": true
+    },
+    "assets/fox/audio/sfx_dash.ogg": {
+      "path": "/manus-storage/public/game/sha256/71d4527b6f2ef1db70be7fa18efac5c16ea088a8cdd0ac96787a5ecb22fe6503.ogg",
+      "sha256": "sha256:71d4527b6f2ef1db70be7fa18efac5c16ea088a8cdd0ac96787a5ecb22fe6503",
+      "size": 12840,
+      "assetType": "audio",
+      "groupId": "sfx",
+      "used": true
+    },
+    "assets/fox/audio/sfx_door.ogg": {
+      "path": "/manus-storage/public/game/sha256/7a97b14e4c3f5d2d9f309168a54897b83f59d6b047354612bd9cad09ce779dfe.ogg",
+      "sha256": "sha256:7a97b14e4c3f5d2d9f309168a54897b83f59d6b047354612bd9cad09ce779dfe",
+      "size": 12856,
+      "assetType": "audio",
+      "groupId": "sfx",
+      "used": true
+    },
+    "assets/fox/audio/sfx_ghost.ogg": {
+      "path": "/manus-storage/public/game/sha256/9f222ce897b7e7b4900df298e1c5477dc7b3df6c1c08b678b0ee6bf5b31a4261.ogg",
+      "sha256": "sha256:9f222ce897b7e7b4900df298e1c5477dc7b3df6c1c08b678b0ee6bf5b31a4261",
+      "size": 19830,
+      "assetType": "audio",
+      "groupId": "sfx",
+      "used": true
+    },
+    "assets/fox/audio/sfx_hit.ogg": {
+      "path": "/manus-storage/public/game/sha256/98cf2c3bf9d7384ed4fd7d233ce75d4af47595ca0d2ac78092650aa865e15ad5.ogg",
+      "sha256": "sha256:98cf2c3bf9d7384ed4fd7d233ce75d4af47595ca0d2ac78092650aa865e15ad5",
+      "size": 12678,
+      "assetType": "audio",
+      "groupId": "sfx",
+      "used": true
+    },
+    "assets/fox/audio/sfx_hurt.ogg": {
+      "path": "/manus-storage/public/game/sha256/3dcdac19bb96667a358688587fddcc2565eaa26f707a4ac540569b7c0831cde1.ogg",
+      "sha256": "sha256:3dcdac19bb96667a358688587fddcc2565eaa26f707a4ac540569b7c0831cde1",
+      "size": 12870,
+      "assetType": "audio",
+      "groupId": "sfx",
+      "used": true
+    },
+    "assets/fox/audio/sfx_jump.ogg": {
+      "path": "/manus-storage/public/game/sha256/ee9efce50a795144aab22fb0ecde665c05983b54c7c1ce5ae614113371e3d20a.ogg",
+      "sha256": "sha256:ee9efce50a795144aab22fb0ecde665c05983b54c7c1ce5ae614113371e3d20a",
+      "size": 13531,
+      "assetType": "audio",
+      "groupId": "sfx",
+      "used": true
+    },
+    "assets/fox/audio/sfx_land_boss.ogg": {
+      "path": "/manus-storage/public/game/sha256/edeaa95854f1c793ee832afe570682db71cf30c0d7062cbcc29f9ad1799b0675.ogg",
+      "sha256": "sha256:edeaa95854f1c793ee832afe570682db71cf30c0d7062cbcc29f9ad1799b0675",
+      "size": 14252,
+      "assetType": "audio",
+      "groupId": "sfx",
+      "used": true
+    },
+    "assets/fox/audio/sfx_letter.ogg": {
+      "path": "/manus-storage/public/game/sha256/20cf59d30f0a84b4acd124b389dc1fbf39f00c7efbd5539e3ba130744838351f.ogg",
+      "sha256": "sha256:20cf59d30f0a84b4acd124b389dc1fbf39f00c7efbd5539e3ba130744838351f",
+      "size": 20553,
+      "assetType": "audio",
+      "groupId": "sfx",
+      "used": true
+    },
+    "assets/fox/audio/sfx_seal.ogg": {
+      "path": "/manus-storage/public/game/sha256/54a76afe467127953b9688d922609b56378319c20b86d193931352492e7ea7fe.ogg",
+      "sha256": "sha256:54a76afe467127953b9688d922609b56378319c20b86d193931352492e7ea7fe",
+      "size": 20495,
+      "assetType": "audio",
+      "groupId": "sfx",
+      "used": true
+    },
+    "assets/fox/bosses/pendulum_knight_0.png": {
+      "path": "/manus-storage/public/game/sha256/8a12129cb903c95239a0caca0c8c0c6663ecb8621769f6b9a7dea8bb6f9e0004.png",
+      "sha256": "sha256:8a12129cb903c95239a0caca0c8c0c6663ecb8621769f6b9a7dea8bb6f9e0004",
+      "size": 102735,
+      "assetType": "image",
+      "groupId": "bosses",
+      "used": true
+    },
+    "assets/fox/bosses/pendulum_knight_1.png": {
+      "path": "/manus-storage/public/game/sha256/6f41b93ab632a3c1e323faedb4c3ff28d820e60d5fb445e5fc25c7b07dcb3871.png",
+      "sha256": "sha256:6f41b93ab632a3c1e323faedb4c3ff28d820e60d5fb445e5fc25c7b07dcb3871",
+      "size": 102823,
+      "assetType": "image",
+      "groupId": "bosses",
+      "used": true
+    },
+    "assets/fox/bosses/teacup_lady_0.png": {
+      "path": "/manus-storage/public/game/sha256/2a47d782e86b10f4c78c6f686b88f5d5236e18e97e5983d58c6f181ef13f940c.png",
+      "sha256": "sha256:2a47d782e86b10f4c78c6f686b88f5d5236e18e97e5983d58c6f181ef13f940c",
+      "size": 134104,
+      "assetType": "image",
+      "groupId": "bosses",
+      "used": true
+    },
+    "assets/fox/bosses/teacup_lady_1.png": {
+      "path": "/manus-storage/public/game/sha256/dc97d4bee0ddce15a49c7ab801fff2573447c5c3af9187053535c4197f5f270c.png",
+      "sha256": "sha256:dc97d4bee0ddce15a49c7ab801fff2573447c5c3af9187053535c4197f5f270c",
+      "size": 152338,
+      "assetType": "image",
+      "groupId": "bosses",
+      "used": true
+    },
+    "assets/fox/bosses/witch_0.png": {
+      "path": "/manus-storage/public/game/sha256/c87bf80b9ec806f77009be0ea95abf02d2676334d0bd4959b39ffbb8a9c30d4b.png",
+      "sha256": "sha256:c87bf80b9ec806f77009be0ea95abf02d2676334d0bd4959b39ffbb8a9c30d4b",
+      "size": 143708,
+      "assetType": "image",
+      "groupId": "bosses",
+      "used": true
+    },
+    "assets/fox/bosses/witch_1.png": {
+      "path": "/manus-storage/public/game/sha256/8297c48feb8c3fe4065fbea58fe62137ebfece967ba041fed0c47f2479905090.png",
+      "sha256": "sha256:8297c48feb8c3fe4065fbea58fe62137ebfece967ba041fed0c47f2479905090",
+      "size": 166100,
+      "assetType": "image",
+      "groupId": "bosses",
+      "used": true
+    },
+    "assets/fox/enemies/crow_0.png": {
+      "path": "/manus-storage/public/game/sha256/24e9ae875c93e2b2f9f251903159503c5a9ba0cbe64d3f78494f92c3ff0decd1.png",
+      "sha256": "sha256:24e9ae875c93e2b2f9f251903159503c5a9ba0cbe64d3f78494f92c3ff0decd1",
+      "size": 17430,
+      "assetType": "image",
+      "groupId": "enemies",
+      "used": true
+    },
+    "assets/fox/enemies/crow_1.png": {
+      "path": "/manus-storage/public/game/sha256/18c4fbc88f93c6f98dc11e319b07c9774d9c10ca309a2104c396bf2457fc2c82.png",
+      "sha256": "sha256:18c4fbc88f93c6f98dc11e319b07c9774d9c10ca309a2104c396bf2457fc2c82",
+      "size": 15614,
+      "assetType": "image",
+      "groupId": "enemies",
+      "used": true
+    },
+    "assets/fox/enemies/doll_0.png": {
+      "path": "/manus-storage/public/game/sha256/660db75d34c12408780c00d908cd082e1bf49de86d4833bf605a8d300b6819e6.png",
+      "sha256": "sha256:660db75d34c12408780c00d908cd082e1bf49de86d4833bf605a8d300b6819e6",
+      "size": 30460,
+      "assetType": "image",
+      "groupId": "enemies",
+      "used": true
+    },
+    "assets/fox/enemies/doll_1.png": {
+      "path": "/manus-storage/public/game/sha256/f8080b6a16e602acca85be4db3bcbc79663a8e85c1d1493d9c3e30a933e4ec6f.png",
+      "sha256": "sha256:f8080b6a16e602acca85be4db3bcbc79663a8e85c1d1493d9c3e30a933e4ec6f",
+      "size": 30933,
+      "assetType": "image",
+      "groupId": "enemies",
+      "used": true
+    },
+    "assets/fox/enemies/ghost_0.png": {
+      "path": "/manus-storage/public/game/sha256/96625d43542b743d7e39158b18efe2368363e4873fa3386f253a7ab203505b54.png",
+      "sha256": "sha256:96625d43542b743d7e39158b18efe2368363e4873fa3386f253a7ab203505b54",
+      "size": 37782,
+      "assetType": "image",
+      "groupId": "enemies",
+      "used": true
+    },
+    "assets/fox/enemies/ghost_1.png": {
+      "path": "/manus-storage/public/game/sha256/ca0948f2c25e702ddab1c8c619c4881a8c1ac5c53b09d3d44f52ebc7ef1b3c0e.png",
+      "sha256": "sha256:ca0948f2c25e702ddab1c8c619c4881a8c1ac5c53b09d3d44f52ebc7ef1b3c0e",
+      "size": 36817,
+      "assetType": "image",
+      "groupId": "enemies",
+      "used": true
+    },
+    "assets/fox/enemies/imp_0.png": {
+      "path": "/manus-storage/public/game/sha256/298ae6d22876b3e13ee44c6bbb57e099d15d387208ceb3f66ef7d76991fb1e1a.png",
+      "sha256": "sha256:298ae6d22876b3e13ee44c6bbb57e099d15d387208ceb3f66ef7d76991fb1e1a",
+      "size": 12933,
+      "assetType": "image",
+      "groupId": "enemies",
+      "used": true
+    },
+    "assets/fox/enemies/imp_1.png": {
+      "path": "/manus-storage/public/game/sha256/3fc1d13a951b0d108b70af1df7cc8f03e7b1b843f99903bb65003acd68758363.png",
+      "sha256": "sha256:3fc1d13a951b0d108b70af1df7cc8f03e7b1b843f99903bb65003acd68758363",
+      "size": 13214,
+      "assetType": "image",
+      "groupId": "enemies",
+      "used": true
+    },
+    "assets/fox/hero/attack_0.png": {
+      "path": "/manus-storage/public/game/sha256/c9f7fb1ffb5e78805b19d8f337eb07ca161ed54fed7dd60b78788684ad6c278d.png",
+      "sha256": "sha256:c9f7fb1ffb5e78805b19d8f337eb07ca161ed54fed7dd60b78788684ad6c278d",
+      "size": 48527,
+      "assetType": "image",
+      "groupId": "hero",
+      "used": true
+    },
+    "assets/fox/hero/attack_1.png": {
+      "path": "/manus-storage/public/game/sha256/e578470ed217679666f3950ca537149f2ba88c34963db79f1e61af3a61ed0f99.png",
+      "sha256": "sha256:e578470ed217679666f3950ca537149f2ba88c34963db79f1e61af3a61ed0f99",
+      "size": 60575,
+      "assetType": "image",
+      "groupId": "hero",
+      "used": true
+    },
+    "assets/fox/hero/dash_0.png": {
+      "path": "/manus-storage/public/game/sha256/de8afab86bd7f844f13da6c4dc1015145c97a037e12f001ed3183d11248b5440.png",
+      "sha256": "sha256:de8afab86bd7f844f13da6c4dc1015145c97a037e12f001ed3183d11248b5440",
+      "size": 69297,
+      "assetType": "image",
+      "groupId": "hero",
+      "used": true
+    },
+    "assets/fox/hero/fall_0.png": {
+      "path": "/manus-storage/public/game/sha256/878aa195fd10bd211156b52321174730dba9f67a1ff7f7014bac824578f79bd6.png",
+      "sha256": "sha256:878aa195fd10bd211156b52321174730dba9f67a1ff7f7014bac824578f79bd6",
+      "size": 57160,
+      "assetType": "image",
+      "groupId": "hero",
+      "used": true
+    },
+    "assets/fox/hero/hurt_0.png": {
+      "path": "/manus-storage/public/game/sha256/cd57e15d4d8285cbdd34633f450005c58b59fa2ab3a25a67346ad2bab3e6b144.png",
+      "sha256": "sha256:cd57e15d4d8285cbdd34633f450005c58b59fa2ab3a25a67346ad2bab3e6b144",
+      "size": 77427,
+      "assetType": "image",
+      "groupId": "hero",
+      "used": true
+    },
+    "assets/fox/hero/idle_0.png": {
+      "path": "/manus-storage/public/game/sha256/65cd5f64202360a233c4c9fde9f95173bd21c3e80315a3058a62ab0bdd39dbe7.png",
+      "sha256": "sha256:65cd5f64202360a233c4c9fde9f95173bd21c3e80315a3058a62ab0bdd39dbe7",
+      "size": 48184,
+      "assetType": "image",
+      "groupId": "hero",
+      "used": true
+    },
+    "assets/fox/hero/idle_1.png": {
+      "path": "/manus-storage/public/game/sha256/a50ba8990645ba0633e0b3a98b123c6698437409b57f9b4919c4337506768ac2.png",
+      "sha256": "sha256:a50ba8990645ba0633e0b3a98b123c6698437409b57f9b4919c4337506768ac2",
+      "size": 46116,
+      "assetType": "image",
+      "groupId": "hero",
+      "used": true
+    },
+    "assets/fox/hero/jump_0.png": {
+      "path": "/manus-storage/public/game/sha256/548f735a4a5ca7238391d64dcfb6fd57ae66e077235975e31dd6ffc1eb34d5b6.png",
+      "sha256": "sha256:548f735a4a5ca7238391d64dcfb6fd57ae66e077235975e31dd6ffc1eb34d5b6",
+      "size": 46194,
+      "assetType": "image",
+      "groupId": "hero",
+      "used": true
+    },
+    "assets/fox/hero/run_00.png": {
+      "path": "/manus-storage/public/game/sha256/ed286c9f3bbe746f1e1531422f051daaa2e97d48cf3ea459f844d9d1956450f9.png",
+      "sha256": "sha256:ed286c9f3bbe746f1e1531422f051daaa2e97d48cf3ea459f844d9d1956450f9",
+      "size": 45135,
+      "assetType": "image",
+      "groupId": "hero",
+      "used": true
+    },
+    "assets/fox/hero/run_01.png": {
+      "path": "/manus-storage/public/game/sha256/65ee149dd9aca090cde794fc72bf4c2c57ae4a4645c38a1eac62bf18570be381.png",
+      "sha256": "sha256:65ee149dd9aca090cde794fc72bf4c2c57ae4a4645c38a1eac62bf18570be381",
+      "size": 42774,
+      "assetType": "image",
+      "groupId": "hero",
+      "used": true
+    },
+    "assets/fox/hero/run_02.png": {
+      "path": "/manus-storage/public/game/sha256/8c435290be887656d660ab32b404be0ee288bc14c998eaaac1920dd5853cce69.png",
+      "sha256": "sha256:8c435290be887656d660ab32b404be0ee288bc14c998eaaac1920dd5853cce69",
+      "size": 45104,
+      "assetType": "image",
+      "groupId": "hero",
+      "used": true
+    },
+    "assets/fox/hero/run_03.png": {
+      "path": "/manus-storage/public/game/sha256/749dc3fec933e8f21503f22f15c4e4bbb1bb1a0de87eba9ae978cb223477346f.png",
+      "sha256": "sha256:749dc3fec933e8f21503f22f15c4e4bbb1bb1a0de87eba9ae978cb223477346f",
+      "size": 44866,
+      "assetType": "image",
+      "groupId": "hero",
+      "used": true
+    },
+    "assets/fox/hero/run_04.png": {
+      "path": "/manus-storage/public/game/sha256/92807fa31f083ea316d4cd40721237fe6c840a0321b8f6eebd5e7e0314b64506.png",
+      "sha256": "sha256:92807fa31f083ea316d4cd40721237fe6c840a0321b8f6eebd5e7e0314b64506",
+      "size": 43245,
+      "assetType": "image",
+      "groupId": "hero",
+      "used": true
+    },
+    "assets/fox/hero/run_05.png": {
+      "path": "/manus-storage/public/game/sha256/0ce196859e90bd04a9046264d46c1a608002548ecbacc048db663b1ce3281da2.png",
+      "sha256": "sha256:0ce196859e90bd04a9046264d46c1a608002548ecbacc048db663b1ce3281da2",
+      "size": 45215,
+      "assetType": "image",
+      "groupId": "hero",
+      "used": true
+    },
+    "assets/fox/hero/wall_0.png": {
+      "path": "/manus-storage/public/game/sha256/3e1571a1133e4dc1a003c7bfb89d55bda9ab7cacea0d770fa9ebd37d971143cb.png",
+      "sha256": "sha256:3e1571a1133e4dc1a003c7bfb89d55bda9ab7cacea0d770fa9ebd37d971143cb",
+      "size": 49327,
+      "assetType": "image",
+      "groupId": "hero",
+      "used": true
+    },
+    "assets/fox/items/ab_candle.png": {
+      "path": "/manus-storage/public/game/sha256/015a0dc1c7eaa3fc7f3ae4ccf3223a3c882ecad1bb9cb8ae696c0177fc718e4c.png",
+      "sha256": "sha256:015a0dc1c7eaa3fc7f3ae4ccf3223a3c882ecad1bb9cb8ae696c0177fc718e4c",
+      "size": 23739,
+      "assetType": "image",
+      "groupId": "story-items",
+      "used": true
+    },
+    "assets/fox/items/ab_climb.png": {
+      "path": "/manus-storage/public/game/sha256/9f33d9ad906dc11a7ab735eb95f08090efd6471efbaa30a82ba1f95055ee7b2d.png",
+      "sha256": "sha256:9f33d9ad906dc11a7ab735eb95f08090efd6471efbaa30a82ba1f95055ee7b2d",
+      "size": 26069,
+      "assetType": "image",
+      "groupId": "story-items",
+      "used": true
+    },
+    "assets/fox/items/ab_dash.png": {
+      "path": "/manus-storage/public/game/sha256/059466b696f1dbc06ddd58f39486145b1d12de10f59bdebf59917c7650834a05.png",
+      "sha256": "sha256:059466b696f1dbc06ddd58f39486145b1d12de10f59bdebf59917c7650834a05",
+      "size": 27263,
+      "assetType": "image",
+      "groupId": "story-items",
+      "used": true
+    },
+    "assets/fox/items/ab_double.png": {
+      "path": "/manus-storage/public/game/sha256/8d442aba3d9d496efe7c6125485fbb651606e1e56e249f811231363bfab6e93a.png",
+      "sha256": "sha256:8d442aba3d9d496efe7c6125485fbb651606e1e56e249f811231363bfab6e93a",
+      "size": 29348,
+      "assetType": "image",
+      "groupId": "story-items",
+      "used": true
+    },
+    "assets/fox/items/letter.png": {
+      "path": "/manus-storage/public/game/sha256/a874ae3cfc0919ed5914edba064ac96ba6243ca6d763db6faf914f3f985dfae3.png",
+      "sha256": "sha256:a874ae3cfc0919ed5914edba064ac96ba6243ca6d763db6faf914f3f985dfae3",
+      "size": 9547,
+      "assetType": "image",
+      "groupId": "story-items",
+      "used": true
+    },
+    "assets/fox/projectiles/teacup_0.png": {
+      "path": "/manus-storage/public/game/sha256/8c9e82d4d02a41ebf607c576029261a7c15aef3afdc15c1fceab51c67843fe13.png",
+      "sha256": "sha256:8c9e82d4d02a41ebf607c576029261a7c15aef3afdc15c1fceab51c67843fe13",
+      "size": 9026,
+      "assetType": "image",
+      "groupId": "bosses",
+      "used": true
+    },
+    "assets/fox/story/ghost_npc.png": {
+      "path": "/manus-storage/public/game/sha256/af67111baf3f1b45c08ce94383cbd5cb7e154f0e7475b8e035834343d41a632b.png",
+      "sha256": "sha256:af67111baf3f1b45c08ce94383cbd5cb7e154f0e7475b8e035834343d41a632b",
+      "size": 59520,
+      "assetType": "image",
+      "groupId": "story-items",
+      "used": true
+    },
+    "assets/fox/story/sister.png": {
+      "path": "/manus-storage/public/game/sha256/6e3f401dcc28c57a0ac768654845407095819f3f8f721950966801ce8800d73e.png",
+      "sha256": "sha256:6e3f401dcc28c57a0ac768654845407095819f3f8f721950966801ce8800d73e",
+      "size": 85018,
+      "assetType": "image",
+      "groupId": "story-items",
+      "used": true
+    },
+    "assets/fox/tiles/cellar_tile.png": {
+      "path": "/manus-storage/public/game/sha256/1fb27de79d66103dbd48831a74b292017139aa1a4ea569ab1ef9608ee49b089c.png",
+      "sha256": "sha256:1fb27de79d66103dbd48831a74b292017139aa1a4ea569ab1ef9608ee49b089c",
+      "size": 268482,
+      "assetType": "image",
+      "groupId": "world",
+      "used": true
+    },
+    "assets/fox/tiles/house_tile.png": {
+      "path": "/manus-storage/public/game/sha256/e9e59baae4d7add07e0384243ee0097d21aa6689fc69bcc9f391fda277f04b1b.png",
+      "sha256": "sha256:e9e59baae4d7add07e0384243ee0097d21aa6689fc69bcc9f391fda277f04b1b",
+      "size": 267781,
+      "assetType": "image",
+      "groupId": "world",
+      "used": true
+    },
+    "assets/fox/tiles/tower_tile.png": {
+      "path": "/manus-storage/public/game/sha256/5ac3613c18ff1c402e09838618c87b178aa439319023fbd2b4de913278c3bae9.png",
+      "sha256": "sha256:5ac3613c18ff1c402e09838618c87b178aa439319023fbd2b4de913278c3bae9",
+      "size": 287317,
+      "assetType": "image",
+      "groupId": "world",
+      "used": true
+    },
+    "assets/fox/tiles/woods_tile.png": {
+      "path": "/manus-storage/public/game/sha256/ead69fffae34075514ccd12c3748df71a1d5be0b7d600f8290094b38e290cacf.png",
+      "sha256": "sha256:ead69fffae34075514ccd12c3748df71a1d5be0b7d600f8290094b38e290cacf",
+      "size": 209343,
+      "assetType": "image",
+      "groupId": "world",
+      "used": true
+    },
+    "assets/fox/ui/candle_checkpoint_0.png": {
+      "path": "/manus-storage/public/game/sha256/74e791ab8ec8f6c06bb77eda85be0d3b723d2278251757161801c3423c1a7189.png",
+      "sha256": "sha256:74e791ab8ec8f6c06bb77eda85be0d3b723d2278251757161801c3423c1a7189",
+      "size": 867,
+      "assetType": "image",
+      "groupId": "ui-title",
+      "used": true
+    },
+    "assets/fox/ui/candle_checkpoint_1.png": {
+      "path": "/manus-storage/public/game/sha256/3bd9f9d5605b86bcc437b5d6d7323b9ab5316a2912fe2de3cc83aba654fd7e60.png",
+      "sha256": "sha256:3bd9f9d5605b86bcc437b5d6d7323b9ab5316a2912fe2de3cc83aba654fd7e60",
+      "size": 11604,
+      "assetType": "image",
+      "groupId": "ui-title",
+      "used": true
+    },
+    "assets/fox/ui/favicon.png": {
+      "path": "/manus-storage/public/game/sha256/cb6a863883e9d0e6a185976756e2c7e31a039c570c2a00de2d8146d3dc73ccf7.png",
+      "sha256": "sha256:cb6a863883e9d0e6a185976756e2c7e31a039c570c2a00de2d8146d3dc73ccf7",
+      "size": 227712,
+      "assetType": "image",
+      "groupId": "ui-title",
+      "used": true
+    },
+    "assets/fox/ui/title_bg.png": {
+      "path": "/manus-storage/public/game/sha256/ba036d16f4a3d9d129e39013c7ceecb2682f33e05d337876f09c078d9bcf2327.png",
+      "sha256": "sha256:ba036d16f4a3d9d129e39013c7ceecb2682f33e05d337876f09c078d9bcf2327",
+      "size": 2138486,
+      "assetType": "image",
+      "groupId": "ui-title",
+      "used": true
+    },
+    "assets/fox/zones/cellar_bg.png": {
+      "path": "/manus-storage/public/game/sha256/61235fa4ac3844285300fdab3eefa610e2a57c5c1499b967dfb78f2aa62b8686.png",
+      "sha256": "sha256:61235fa4ac3844285300fdab3eefa610e2a57c5c1499b967dfb78f2aa62b8686",
+      "size": 1926796,
+      "assetType": "image",
+      "groupId": "world",
+      "used": true
+    },
+    "assets/fox/zones/house_bg.png": {
+      "path": "/manus-storage/public/game/sha256/9a3192318b1e9e6a5b2b982cef5cdd2cfc3c2dd5b88f5574672de471df57accf.png",
+      "sha256": "sha256:9a3192318b1e9e6a5b2b982cef5cdd2cfc3c2dd5b88f5574672de471df57accf",
+      "size": 1766745,
+      "assetType": "image",
+      "groupId": "world",
+      "used": true
+    },
+    "assets/fox/zones/tower_bg.png": {
+      "path": "/manus-storage/public/game/sha256/0dd0bdb03a706bc31819e662f9a07b6d4ea0800a4c92d2b78ecccde8386d105c.png",
+      "sha256": "sha256:0dd0bdb03a706bc31819e662f9a07b6d4ea0800a4c92d2b78ecccde8386d105c",
+      "size": 2040888,
+      "assetType": "image",
+      "groupId": "world",
+      "used": true
+    },
+    "assets/fox/zones/woods_bg.png": {
+      "path": "/manus-storage/public/game/sha256/a160d227b39fbd73bb7cc5aec02087fce2906e9fe8fdcfa8f552513194bf9aad.png",
+      "sha256": "sha256:a160d227b39fbd73bb7cc5aec02087fce2906e9fe8fdcfa8f552513194bf9aad",
+      "size": 2027789,
+      "assetType": "image",
+      "groupId": "world",
+      "used": true
+    },
     "assets/template/audio/bgm.ogg": {
       "path": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/04/game-template/game-platformer/2026.09.04-felt-cat-50bf2384/734f709706ddfb9870a4acbc937d786e0a5a43eaadbd4b6aa5e4e18b124c61db/assets/template/audio/bgm.ogg",
       "sha256": "sha256:734f709706ddfb9870a4acbc937d786e0a5a43eaadbd4b6aa5e4e18b124c61db",
@@ -22,7 +632,7 @@
       "size": 11260,
       "assetType": "audio",
       "groupId": "template",
-      "used": true
+      "used": false
     },
     "assets/template/audio/coin.ogg": {
       "path": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/04/game-template/game-platformer/2026.09.04-felt-cat-50bf2384/4b7bf5ca36676a5ace18abcbe3b093c80573e6d91f27eff3d8dc1f4b3e275caa/assets/template/audio/coin.ogg",
@@ -30,7 +640,7 @@
       "size": 8251,
       "assetType": "audio",
       "groupId": "template",
-      "used": true
+      "used": false
     },
     "assets/template/audio/confirm.ogg": {
       "path": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/04/game-template/game-platformer/2026.09.04-felt-cat-50bf2384/8cc32a6f4bb2758897b267a04a4481930bf5b958036f3b1b0725827278e99557/assets/template/audio/confirm.ogg",
@@ -38,7 +648,7 @@
       "size": 7679,
       "assetType": "audio",
       "groupId": "template",
-      "used": true
+      "used": false
     },
     "assets/template/audio/death.ogg": {
       "path": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/04/game-template/game-platformer/2026.09.04-felt-cat-50bf2384/3399aad9cb9c4aa13930d53991c464875051dde9b89b555e04105a4bc3bad5cb/assets/template/audio/death.ogg",
@@ -46,7 +656,7 @@
       "size": 8197,
       "assetType": "audio",
       "groupId": "template",
-      "used": true
+      "used": false
     },
     "assets/template/audio/jump.ogg": {
       "path": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/04/game-template/game-platformer/2026.09.04-felt-cat-50bf2384/5c2a77d137d1d20502f361b55f27cc1df7b3c9ecce6ae023a0812bcc96803e47/assets/template/audio/jump.ogg",
@@ -54,7 +664,7 @@
       "size": 7452,
       "assetType": "audio",
       "groupId": "template",
-      "used": true
+      "used": false
     },
     "assets/template/audio/land.ogg": {
       "path": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/04/game-template/game-platformer/2026.09.04-felt-cat-50bf2384/22ff4497b369053d3d2c92f4eb226678331f7c8c7ce2c5701a04c76743c812c3/assets/template/audio/land.ogg",
@@ -62,7 +672,7 @@
       "size": 6934,
       "assetType": "audio",
       "groupId": "template",
-      "used": true
+      "used": false
     },
     "assets/template/audio/stomp.ogg": {
       "path": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/04/game-template/game-platformer/2026.09.04-felt-cat-50bf2384/fa9859ac1b156ca58b85be6aecdc487173d71553763156d1876278b4aa240fc7/assets/template/audio/stomp.ogg",
@@ -70,7 +680,7 @@
       "size": 7116,
       "assetType": "audio",
       "groupId": "template",
-      "used": true
+      "used": false
     },
     "assets/template/audio/success.ogg": {
       "path": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/04/game-template/game-platformer/2026.09.04-felt-cat-50bf2384/a9eb30ac3809077450f9b2c1692c12b1f8e31d55328d760e515af24009f00bc9/assets/template/audio/success.ogg",
@@ -78,7 +688,7 @@
       "size": 15047,
       "assetType": "audio",
       "groupId": "template",
-      "used": true
+      "used": false
     },
     "assets/template/cat/cat-tree.webp": {
       "path": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/04/game-template/game-platformer/2026.09.04-felt-cat-50bf2384/515928b048f99b77e537f104409a72f78d165a25a9543ed9303c3977d51c7ac5/assets/template/cat/cat-tree.webp",
@@ -342,7 +952,7 @@
       "size": 540732,
       "assetType": "image",
       "groupId": "template",
-      "used": true
+      "used": false
     }
   }
 }

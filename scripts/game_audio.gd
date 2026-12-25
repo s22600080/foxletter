@@ -5,13 +5,19 @@ const BrowserBgmPlayer = preload("res://scripts/manus/browser_bgm_player.gd")
 
 const CATALOG = preload("res://scripts/audio_catalog.gd")
 const MAX_SFX_VOICES := 8
+const MUSIC_BASE_BUS := &"MusicBase"
+const SFX_BASE_BUS := &"SfxBase"
 const MUSIC_BUS := &"GameMusic"
 const SFX_BUS := &"GameSFX"
 const UI_BUS := &"GameUI"
 const MASTER_BUS := &"Master"
 const SETTINGS_PATH := "user://audio.cfg"
-const MUSIC_GAIN_DB := -8.0
-const MUSIC_FADE_SECONDS := 0.25
+## Base gains: BGM 3x (+9.5424 dB) and SFX/UI 2x (+6.0206 dB) placed once on MusicBase/SfxBase.
+const MUSIC_BASE_GAIN_DB := 9.5424
+const SFX_BASE_GAIN_DB := 6.0206
+## MUSIC_GAIN_DB (-10.0) + MUSIC_BASE_GAIN_DB (+9.5424) <= 0 dB headroom guard for independent browser BGM.
+const MUSIC_GAIN_DB := -10.0
+const MUSIC_FADE_SECONDS := 0.30
 const BUS_NAMES := {&"Master": MASTER_BUS, &"Music": MUSIC_BUS, &"SFX": SFX_BUS, &"UI": UI_BUS}
 
 var music: BrowserBgmPlayer
@@ -22,7 +28,9 @@ var volume := 0.8
 var pause_state_changes := 0
 var music_starts := 0
 var play_counts: Dictionary[StringName, int] = {}
+var current_track: StringName = &"lullaby"
 var _cues: Dictionary[StringName, AudioStream] = {}
+var _tracks: Dictionary[StringName, AudioStream] = {}
 var _source_bgm: AudioStream
 var _next_voice := 0
 var _catalog_configured := false
@@ -37,18 +45,23 @@ var _duck_until_ms := 0
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	for bus_name in [MUSIC_BUS, SFX_BUS, UI_BUS]:
-		if AudioServer.get_bus_index(bus_name) < 0:
-			AudioServer.add_bus()
-			AudioServer.set_bus_name(AudioServer.bus_count - 1, bus_name)
+	_ensure_bus(MUSIC_BASE_BUS, MASTER_BUS, MUSIC_BASE_GAIN_DB)
+	_ensure_bus(SFX_BASE_BUS, MASTER_BUS, SFX_BASE_GAIN_DB)
+	_ensure_bus(MUSIC_BUS, MUSIC_BASE_BUS, 0.0)
+	_ensure_bus(SFX_BUS, SFX_BASE_BUS, 0.0)
+	_ensure_bus(UI_BUS, SFX_BASE_BUS, 0.0)
 	for bus_name in [SFX_BUS, UI_BUS]:
 		var index := AudioServer.get_bus_index(bus_name)
-		# Independent Web music does not traverse Godot effects. Reserve headroom
-		# in the one-shot categories so even a full eight-voice burst stays clean.
 		if AudioServer.get_bus_effect_count(index) == 0:
 			var limiter := AudioEffectHardLimiter.new()
 			limiter.ceiling_db = -6.0 if bus_name == SFX_BUS else -12.0
 			AudioServer.add_bus_effect(index, limiter)
+	var sfx_base_idx := AudioServer.get_bus_index(SFX_BASE_BUS)
+	if sfx_base_idx >= 0 and AudioServer.get_bus_effect_count(sfx_base_idx) == 0:
+		var guard := AudioEffectHardLimiter.new()
+		guard.ceiling_db = -0.5
+		AudioServer.add_bus_effect(sfx_base_idx, guard)
+
 	music = BrowserBgmPlayer.new()
 	music.name = "MusicPlayer"
 	music.playback_type = AudioServer.PLAYBACK_TYPE_STREAM
@@ -60,7 +73,7 @@ func _ready() -> void:
 		voice.name = "SFXVoice%d" % index
 		voice.bus = SFX_BUS
 		voice.max_polyphony = 1
-		voice.volume_db = -3.0
+		voice.volume_db = -5.0
 		add_child(voice)
 		voices.append(voice)
 	_load_settings()
@@ -71,8 +84,18 @@ func _ready() -> void:
 	_bind_tuning.call_deferred()
 
 
+func _ensure_bus(bus_name: StringName, send_to: StringName, base_db: float) -> void:
+	var idx := AudioServer.get_bus_index(bus_name)
+	if idx < 0:
+		AudioServer.add_bus()
+		idx = AudioServer.bus_count - 1
+		AudioServer.set_bus_name(idx, bus_name)
+	AudioServer.set_bus_send(idx, send_to)
+	if not is_zero_approx(base_db):
+		AudioServer.set_bus_volume_db(idx, base_db)
+
+
 func configure(bgm: AudioStream, cues: Dictionary[StringName, AudioStream]) -> void:
-	# Configure at boot or while stopped, never from a gameplay frame loop.
 	if enabled:
 		push_error("Stop GameAudio before replacing its catalog")
 		return
@@ -86,6 +109,35 @@ func configure(bgm: AudioStream, cues: Dictionary[StringName, AudioStream]) -> v
 	_configure_music(bgm)
 
 
+func set_bgm_track(track_id: StringName) -> void:
+	if not CATALOG.BGM_TRACKS.has(track_id):
+		return
+	if current_track == track_id and _source_bgm != null:
+		return
+	current_track = track_id
+	var stream := _load_track(track_id)
+	if stream == null:
+		return
+	var was_playing := enabled or (_title_music and _unlocked)
+	if music.playing or music.stream_paused:
+		music.stop()
+	_configure_music(stream)
+	if was_playing and not get_tree().paused:
+		_start_music_if_ready()
+
+
+func _load_track(track_id: StringName) -> AudioStream:
+	if _tracks.has(track_id):
+		return _tracks[track_id]
+	var path: String = CATALOG.BGM_TRACKS.get(track_id, "")
+	if path.is_empty():
+		return null
+	var stream := load(path) as AudioStream
+	if stream != null:
+		_tracks[track_id] = stream
+	return stream
+
+
 func _configure_music(bgm: AudioStream) -> void:
 	if _source_bgm != bgm:
 		_source_bgm = bgm
@@ -95,13 +147,14 @@ func _configure_music(bgm: AudioStream) -> void:
 			(music.stream as AudioStreamOggVorbis).loop = true
 		elif music.stream is AudioStreamWAV:
 			(music.stream as AudioStreamWAV).loop_mode = AudioStreamWAV.LOOP_FORWARD
+		if music.stream != null and music.has_method("prepare"):
+			music.call("prepare")
 
 
 func _warm_catalog() -> void:
 	if _catalog_configured:
 		return
 	var generation := _warmup_generation
-	# Give title art and controls two presentation frames before optional audio.
 	await get_tree().process_frame
 	await get_tree().process_frame
 	for cue in CATALOG.CUE_PATHS:
@@ -111,9 +164,8 @@ func _warm_catalog() -> void:
 		await get_tree().process_frame
 	if generation != _warmup_generation or not is_inside_tree():
 		return
-	# Music is the largest audio file; gameplay/UI cues take priority.
-	var bgm: AudioStream = null
-	if not CATALOG.BGM_PATH.is_empty():
+	var bgm: AudioStream = _load_track(current_track)
+	if bgm == null and not CATALOG.BGM_PATH.is_empty():
 		bgm = load(CATALOG.BGM_PATH) as AudioStream
 	if bgm == null and not CATALOG.BGM_PATH.is_empty():
 		push_error("GameAudio could not load the gameplay music")
@@ -148,16 +200,16 @@ func _start_music_if_ready() -> void:
 
 
 func begin_title() -> void:
-	# Title/settings can reuse the same selected track after any real gesture.
-	# Cold boot remains silent, and the gameplay cue gate stays closed.
 	stop_game()
+	current_track = &"lullaby"
+	if _tracks.has(&"lullaby"):
+		_configure_music(_tracks[&"lullaby"])
 	_title_music = true
 	if _unlocked:
 		_start_music_if_ready()
 
 
 func begin_game() -> void:
-	# Call synchronously from the Start button/key gesture, not scene _ready().
 	if enabled or get_tree().paused:
 		return
 	_unlocked = true
@@ -194,11 +246,9 @@ func _process(delta: float) -> void:
 
 
 func _set_music_paused(value: bool) -> void:
-	# Repeated false assignments can reallocate buffers on the Web backend.
 	if music.stream != null and (music.playing or music.stream_paused) and music.stream_paused != value:
 		music.stream_paused = value
 		pause_state_changes += 1
-	# Apply the same transition to active one-shots; no per-frame setter calls.
 	for voice in voices:
 		if voice.bus == UI_BUS:
 			continue
@@ -220,7 +270,6 @@ func play_ui(cue: StringName = &"confirm") -> void:
 
 
 func _play_cue(cue: StringName, ui: bool) -> void:
-	# Only load the requested small cue; the deferred bank warm-up reuses it.
 	if not _catalog_configured:
 		_load_cue(cue)
 	if _cues.get(cue) == null:
@@ -241,7 +290,7 @@ func _play_cue(cue: StringName, ui: bool) -> void:
 	if voice.stream_paused:
 		voice.stream_paused = false
 	voice.bus = UI_BUS if ui else SFX_BUS
-	voice.volume_db = float(settings.get("gain_db", -3.0))
+	voice.volume_db = float(settings.get("gain_db", -5.0))
 	voice.pitch_scale = float(settings.get("pitch", 1.0))
 	var stream: AudioStream = _cues[cue]
 	if voice.stream != stream:
@@ -254,7 +303,6 @@ func _play_cue(cue: StringName, ui: bool) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	# Focus/hover alone is not a browser activation gesture.
 	if (event is InputEventMouseButton or event is InputEventScreenTouch or event is InputEventKey or event is InputEventJoypadButton) and event.is_pressed():
 		_unlocked = true
 		if _title_music:
@@ -290,7 +338,6 @@ func _bind_control(node: Node) -> void:
 func _button_cue(button: BaseButton, cue: StringName) -> void:
 	if not is_instance_valid(button) or button.disabled or not button.is_visible_in_tree():
 		return
-	# Optional semantic metadata lets Back/Cancel buttons select a cue, not media.
 	var selected: StringName = button.get_meta("audio_cue", cue) if cue in [&"confirm", &"toggle"] else cue
 	play_ui(selected)
 
@@ -354,8 +401,6 @@ func _tuning_multiplier(bus: StringName) -> float:
 
 
 func _apply_mix() -> void:
-	# Preserve the reference mix: the legacy 0.8 volume now lives at Master.
-	# Each category crosses that stage once; controls never compound gains.
 	for key in BUS_NAMES:
 		var index := AudioServer.get_bus_index(BUS_NAMES[key])
 		if index < 0:
@@ -391,9 +436,7 @@ func _load_settings() -> void:
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not event is InputEventKey or not event.pressed or event.echo:
 		return
-	if event.keycode == KEY_M:
-		set_muted(not muted)
-	elif event.keycode == KEY_MINUS:
+	if event.keycode == KEY_MINUS:
 		set_volume(volume - 0.1)
 	elif event.keycode == KEY_EQUAL or event.keycode == KEY_PLUS:
 		set_volume(volume + 0.1)
@@ -403,8 +446,6 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 
 func _exit_tree() -> void:
-	# Cancel deferred loads and release playback before the persistent owner exits.
-	# No sleep or await is needed on normal scene transitions; this node survives.
 	_warmup_generation += 1
 	enabled = false
 	_title_music = false
@@ -416,4 +457,5 @@ func _exit_tree() -> void:
 		music.stop()
 		music.stream = null
 	_source_bgm = null
+	_tracks.clear()
 	_cues.clear()

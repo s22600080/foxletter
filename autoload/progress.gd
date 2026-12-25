@@ -1,0 +1,255 @@
+extends Node
+## Persistent Metroidvania progress store (abilities, letters, rooms, checkpoints, bosses).
+
+signal progress_changed
+
+const SAVE_PATH := "user://fox_progress.json"
+const LETTER_GLYPHS := {
+	"l1": "달",
+	"l2": "님",
+	"l3": "도",
+	"l4": "자",
+	"l5": "요",
+}
+const LETTER_ORDER := ["l1", "l2", "l3", "l4", "l5"]
+const ABILITY_ORDER := ["dash", "double", "climb", "candle"]
+
+var persistence_enabled := true
+var started := false
+var intro_seen := false
+var abilities: Dictionary = {}
+var letters: Dictionary = {}
+var bosses: Dictionary = {}
+var visited: Dictionary = {}
+var checkpoint_room := "a1"
+var checkpoint_pos := Vector2(180.0, 1008.0)
+var candle_lit := true
+var deaths := 0
+var play_seconds := 0.0
+var finished := false
+var true_ending := false
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	_reset_fields()
+	load_save()
+
+
+func _reset_fields() -> void:
+	started = false
+	intro_seen = false
+	abilities = {"dash": false, "double": false, "climb": false, "candle": false}
+	letters = {"l1": false, "l2": false, "l3": false, "l4": false, "l5": false}
+	bosses = {"teacup_lady": false, "pendulum_knight": false, "witch": false}
+	visited = {"a1": true}
+	checkpoint_room = "a1"
+	checkpoint_pos = Vector2(180.0, 1008.0)
+	candle_lit = true
+	deaths = 0
+	play_seconds = 0.0
+	finished = false
+	true_ending = false
+
+
+func has_save() -> bool:
+	return started
+
+
+func reset_new_game() -> void:
+	_reset_fields()
+	started = true
+	save()
+	progress_changed.emit()
+
+
+func has_ability(id: String) -> bool:
+	return bool(abilities.get(id, false))
+
+
+func unlock_ability(id: String) -> bool:
+	if not abilities.has(id) or abilities[id]:
+		return false
+	abilities[id] = true
+	save()
+	progress_changed.emit()
+	return true
+
+
+func ability_count() -> int:
+	var n := 0
+	for k: String in ABILITY_ORDER:
+		if has_ability(k):
+			n += 1
+	return n
+
+
+func has_letter(id: String) -> bool:
+	return bool(letters.get(id, false))
+
+
+func collect_letter(id: String) -> bool:
+	if not letters.has(id) or letters[id]:
+		return false
+	letters[id] = true
+	save()
+	progress_changed.emit()
+	return true
+
+
+func letter_count() -> int:
+	var n := 0
+	for k: String in LETTER_ORDER:
+		if has_letter(k):
+			n += 1
+	return n
+
+
+func glyph_for(id: String) -> String:
+	return str(LETTER_GLYPHS.get(id, "?"))
+
+
+func is_boss_defeated(id: String) -> bool:
+	return bool(bosses.get(id, false))
+
+
+func mark_boss_defeated(id: String) -> void:
+	if not bosses.has(id):
+		return
+	bosses[id] = true
+	save()
+	progress_changed.emit()
+
+
+func mark_visited(room_id: String) -> void:
+	if not visited.get(room_id, false):
+		visited[room_id] = true
+		save()
+		progress_changed.emit()
+
+
+func is_visited(room_id: String) -> bool:
+	return bool(visited.get(room_id, false))
+
+
+func visited_count() -> int:
+	var n := 0
+	for k: Variant in visited:
+		if visited[k]:
+			n += 1
+	return n
+
+
+func set_checkpoint(room_id: String, pos: Vector2) -> void:
+	checkpoint_room = room_id
+	checkpoint_pos = pos
+	started = true
+	save()
+	progress_changed.emit()
+
+
+func toggle_candle() -> bool:
+	if not has_ability("candle"):
+		return false
+	candle_lit = not candle_lit
+	progress_changed.emit()
+	return true
+
+
+func max_hp() -> int:
+	var base := 4
+	var tuning := get_node_or_null("/root/TuningStore")
+	if tuning != null and tuning.has_method("get_value"):
+		base = clampi(roundi(float(tuning.get_value("player_max_hp"))), 3, 7)
+	return base + int(letter_count() / 2)
+
+
+func record_death() -> void:
+	deaths += 1
+	save()
+
+
+func record_ending() -> bool:
+	finished = true
+	var is_true := letter_count() >= LETTER_ORDER.size()
+	if is_true:
+		true_ending = true
+	save()
+	progress_changed.emit()
+	return is_true
+
+
+func to_dict() -> Dictionary:
+	return {
+		"version": 1,
+		"started": started,
+		"intro_seen": intro_seen,
+		"abilities": abilities.duplicate(true),
+		"letters": letters.duplicate(true),
+		"bosses": bosses.duplicate(true),
+		"visited": visited.duplicate(true),
+		"checkpoint_room": checkpoint_room,
+		"checkpoint_pos": [checkpoint_pos.x, checkpoint_pos.y],
+		"candle_lit": candle_lit,
+		"deaths": deaths,
+		"play_seconds": play_seconds,
+		"finished": finished,
+		"true_ending": true_ending,
+	}
+
+
+func from_dict(data: Dictionary) -> void:
+	_reset_fields()
+	started = bool(data.get("started", false))
+	intro_seen = bool(data.get("intro_seen", false))
+	if data.get("abilities") is Dictionary:
+		for k: String in ABILITY_ORDER:
+			abilities[k] = bool(data.abilities.get(k, false))
+	if data.get("letters") is Dictionary:
+		for k: String in LETTER_ORDER:
+			letters[k] = bool(data.letters.get(k, false))
+	if data.get("bosses") is Dictionary:
+		for k: String in bosses.keys():
+			bosses[k] = bool(data.bosses.get(k, false))
+	if data.get("visited") is Dictionary:
+		visited.clear()
+		for k: Variant in data.visited:
+			if bool(data.visited[k]):
+				visited[str(k)] = true
+		if visited.is_empty():
+			visited["a1"] = true
+	checkpoint_room = str(data.get("checkpoint_room", "a1"))
+	var cp: Variant = data.get("checkpoint_pos", [180.0, 1008.0])
+	if cp is Array and cp.size() >= 2:
+		checkpoint_pos = Vector2(float(cp[0]), float(cp[1]))
+	candle_lit = bool(data.get("candle_lit", true)) if has_ability("candle") else true
+	deaths = int(data.get("deaths", 0))
+	play_seconds = float(data.get("play_seconds", 0.0))
+	finished = bool(data.get("finished", false))
+	true_ending = bool(data.get("true_ending", false))
+
+
+func save() -> bool:
+	if not persistence_enabled:
+		return true
+	var tmp := SAVE_PATH + ".tmp"
+	var f := FileAccess.open(tmp, FileAccess.WRITE)
+	if f == null:
+		return false
+	f.store_string(JSON.stringify(to_dict()))
+	f.flush()
+	var ok := f.get_error() == OK
+	f.close()
+	if not ok:
+		return false
+	return DirAccess.rename_absolute(tmp, SAVE_PATH) == OK
+
+
+func load_save() -> bool:
+	if not persistence_enabled or not FileAccess.file_exists(SAVE_PATH):
+		return false
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(SAVE_PATH))
+	if not parsed is Dictionary or int(parsed.get("version", 0)) != 1:
+		return false
+	from_dict(parsed)
+	return true

@@ -1,29 +1,1539 @@
 {
   "assets": {
+    "assets/fonts/NotoSansKR-VF.subset.woff2": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "assets/fonts/noto_sans_kr_bold.tres",
+        "assets/fonts/noto_sans_kr_medium.tres",
+        "assets/fonts/noto_sans_kr_regular.tres"
+      ],
+      "regions": [],
+      "sha256": "sha256:37fcd3c832f335d5a976633fbdc04cab7877ad952d92ce66fa56d2af91de2eec",
+      "shipped": true,
+      "size": 1264264,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "assets/fonts/noto_sans_kr_bold.tres",
+        "assets/fonts/noto_sans_kr_medium.tres",
+        "assets/fonts/noto_sans_kr_regular.tres"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/audio/bgm_boss.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/audio_catalog.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:eee5638aca7f7ae00704e52e1398ef47b855807c24848392d481b2e83fb016d7",
+      "shipped": true,
+      "size": 1082101,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/audio_catalog.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/audio/bgm_ending.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/audio_catalog.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:cf72f3e81e73a05cb9aae0388572c4edbcf6e75fc7989f6307c6136d5428a8fc",
+      "shipped": true,
+      "size": 1051994,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/audio_catalog.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/audio/bgm_lullaby.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/audio_catalog.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:02b3cafde483ba3a1989437347a75e35981d989eb4f9bf5d43cc129876bc836f",
+      "shipped": true,
+      "size": 1572303,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/audio_catalog.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/audio/sfx_ability.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/audio_catalog.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:8080928cb8c14189ee25009c4e0cae0bcd577ba3ccf098d60bb211a46dbe3f1b",
+      "shipped": true,
+      "size": 32021,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/audio_catalog.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/audio/sfx_attack.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/audio_catalog.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:faa350c1b444bc884d7b92502554985c85d5d7faece4ca414017c917eedbb901",
+      "shipped": true,
+      "size": 15091,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/audio_catalog.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/audio/sfx_boss_alert.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/audio_catalog.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:9dc598986ba4062a875e3d1fc3ac6c2edf51ad9bb0d8bfbceeddfb68c6a4f411",
+      "shipped": true,
+      "size": 26421,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/audio_catalog.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/audio/sfx_candle_off.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/audio_catalog.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:60e4f3bfb135608420e157e92f575d713f7cbeafb2cb0c6e7f96395b4f8e5123",
+      "shipped": true,
+      "size": 16494,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/audio_catalog.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/audio/sfx_candle_on.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/audio_catalog.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:352507bc482c4e450ef9c14a38fae57527260e6f2c3ae56c2f22e70ee37458a5",
+      "shipped": true,
+      "size": 15254,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/audio_catalog.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/audio/sfx_checkpoint.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/audio_catalog.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:19c4d2327f68209fdfdffd47a37ba5598b39aa5b3b12eaa8f6b4f21b495b6509",
+      "shipped": true,
+      "size": 23329,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/audio_catalog.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/audio/sfx_dash.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/audio_catalog.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:71d4527b6f2ef1db70be7fa18efac5c16ea088a8cdd0ac96787a5ecb22fe6503",
+      "shipped": true,
+      "size": 12840,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/audio_catalog.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/audio/sfx_door.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/audio_catalog.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:7a97b14e4c3f5d2d9f309168a54897b83f59d6b047354612bd9cad09ce779dfe",
+      "shipped": true,
+      "size": 12856,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/audio_catalog.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/audio/sfx_ghost.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/audio_catalog.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:9f222ce897b7e7b4900df298e1c5477dc7b3df6c1c08b678b0ee6bf5b31a4261",
+      "shipped": true,
+      "size": 19830,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/audio_catalog.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/audio/sfx_hit.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/audio_catalog.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:98cf2c3bf9d7384ed4fd7d233ce75d4af47595ca0d2ac78092650aa865e15ad5",
+      "shipped": true,
+      "size": 12678,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/audio_catalog.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/audio/sfx_hurt.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/audio_catalog.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:3dcdac19bb96667a358688587fddcc2565eaa26f707a4ac540569b7c0831cde1",
+      "shipped": true,
+      "size": 12870,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/audio_catalog.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/audio/sfx_jump.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/audio_catalog.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:ee9efce50a795144aab22fb0ecde665c05983b54c7c1ce5ae614113371e3d20a",
+      "shipped": true,
+      "size": 13531,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/audio_catalog.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/audio/sfx_land_boss.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/audio_catalog.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:edeaa95854f1c793ee832afe570682db71cf30c0d7062cbcc29f9ad1799b0675",
+      "shipped": true,
+      "size": 14252,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/audio_catalog.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/audio/sfx_letter.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/audio_catalog.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:20cf59d30f0a84b4acd124b389dc1fbf39f00c7efbd5539e3ba130744838351f",
+      "shipped": true,
+      "size": 20553,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/audio_catalog.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/audio/sfx_seal.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/audio_catalog.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:54a76afe467127953b9688d922609b56378319c20b86d193931352492e7ea7fe",
+      "shipped": true,
+      "size": 20495,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/audio_catalog.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/bosses/pendulum_knight_0.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/mv/mv_entities.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:8a12129cb903c95239a0caca0c8c0c6663ecb8621769f6b9a7dea8bb6f9e0004",
+      "shipped": true,
+      "size": 102735,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/mv/mv_entities.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/bosses/pendulum_knight_1.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/mv/mv_entities.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:6f41b93ab632a3c1e323faedb4c3ff28d820e60d5fb445e5fc25c7b07dcb3871",
+      "shipped": true,
+      "size": 102823,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/mv/mv_entities.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/bosses/teacup_lady_0.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/mv/mv_entities.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:2a47d782e86b10f4c78c6f686b88f5d5236e18e97e5983d58c6f181ef13f940c",
+      "shipped": true,
+      "size": 134104,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/mv/mv_entities.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/bosses/teacup_lady_1.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/mv/mv_entities.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:dc97d4bee0ddce15a49c7ab801fff2573447c5c3af9187053535c4197f5f270c",
+      "shipped": true,
+      "size": 152338,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/mv/mv_entities.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/bosses/witch_0.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/mv/mv_entities.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:c87bf80b9ec806f77009be0ea95abf02d2676334d0bd4959b39ffbb8a9c30d4b",
+      "shipped": true,
+      "size": 143708,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/mv/mv_entities.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/bosses/witch_1.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/mv/mv_entities.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:8297c48feb8c3fe4065fbea58fe62137ebfece967ba041fed0c47f2479905090",
+      "shipped": true,
+      "size": 166100,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/mv/mv_entities.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/enemies/crow_0.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/mv/mv_entities.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:24e9ae875c93e2b2f9f251903159503c5a9ba0cbe64d3f78494f92c3ff0decd1",
+      "shipped": true,
+      "size": 17430,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/mv/mv_entities.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/enemies/crow_1.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/mv/mv_entities.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:18c4fbc88f93c6f98dc11e319b07c9774d9c10ca309a2104c396bf2457fc2c82",
+      "shipped": true,
+      "size": 15614,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/mv/mv_entities.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/enemies/doll_0.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/mv/mv_entities.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:660db75d34c12408780c00d908cd082e1bf49de86d4833bf605a8d300b6819e6",
+      "shipped": true,
+      "size": 30460,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/mv/mv_entities.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/enemies/doll_1.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/mv/mv_entities.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:f8080b6a16e602acca85be4db3bcbc79663a8e85c1d1493d9c3e30a933e4ec6f",
+      "shipped": true,
+      "size": 30933,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/mv/mv_entities.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/enemies/ghost_0.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/mv/mv_entities.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:96625d43542b743d7e39158b18efe2368363e4873fa3386f253a7ab203505b54",
+      "shipped": true,
+      "size": 37782,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/mv/mv_entities.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/enemies/ghost_1.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/mv/mv_entities.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:ca0948f2c25e702ddab1c8c619c4881a8c1ac5c53b09d3d44f52ebc7ef1b3c0e",
+      "shipped": true,
+      "size": 36817,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/mv/mv_entities.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/enemies/imp_0.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/mv/mv_entities.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:298ae6d22876b3e13ee44c6bbb57e099d15d387208ceb3f66ef7d76991fb1e1a",
+      "shipped": true,
+      "size": 12933,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/mv/mv_entities.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/enemies/imp_1.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/mv/mv_entities.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:3fc1d13a951b0d108b70af1df7cc8f03e7b1b843f99903bb65003acd68758363",
+      "shipped": true,
+      "size": 13214,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/mv/mv_entities.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/hero/attack_0.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/mv/mv_player.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:c9f7fb1ffb5e78805b19d8f337eb07ca161ed54fed7dd60b78788684ad6c278d",
+      "shipped": true,
+      "size": 48527,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/mv/mv_player.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/hero/attack_1.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/mv/mv_player.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:e578470ed217679666f3950ca537149f2ba88c34963db79f1e61af3a61ed0f99",
+      "shipped": true,
+      "size": 60575,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/mv/mv_player.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/hero/dash_0.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/mv/mv_player.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:de8afab86bd7f844f13da6c4dc1015145c97a037e12f001ed3183d11248b5440",
+      "shipped": true,
+      "size": 69297,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/mv/mv_player.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/hero/fall_0.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/mv/mv_player.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:878aa195fd10bd211156b52321174730dba9f67a1ff7f7014bac824578f79bd6",
+      "shipped": true,
+      "size": 57160,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/mv/mv_player.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/hero/hurt_0.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/mv/mv_player.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:cd57e15d4d8285cbdd34633f450005c58b59fa2ab3a25a67346ad2bab3e6b144",
+      "shipped": true,
+      "size": 77427,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/mv/mv_player.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/hero/idle_0.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/mv/mv_dialog.gd",
+        "scripts/mv/mv_player.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:65cd5f64202360a233c4c9fde9f95173bd21c3e80315a3058a62ab0bdd39dbe7",
+      "shipped": true,
+      "size": 48184,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/mv/mv_dialog.gd",
+        "scripts/mv/mv_player.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/hero/idle_1.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/mv/mv_player.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:a50ba8990645ba0633e0b3a98b123c6698437409b57f9b4919c4337506768ac2",
+      "shipped": true,
+      "size": 46116,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/mv/mv_player.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/hero/jump_0.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/mv/mv_player.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:548f735a4a5ca7238391d64dcfb6fd57ae66e077235975e31dd6ffc1eb34d5b6",
+      "shipped": true,
+      "size": 46194,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/mv/mv_player.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/hero/run_00.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/mv/mv_player.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:ed286c9f3bbe746f1e1531422f051daaa2e97d48cf3ea459f844d9d1956450f9",
+      "shipped": true,
+      "size": 45135,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/mv/mv_player.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/hero/run_01.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/mv/mv_player.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:65ee149dd9aca090cde794fc72bf4c2c57ae4a4645c38a1eac62bf18570be381",
+      "shipped": true,
+      "size": 42774,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/mv/mv_player.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/hero/run_02.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/mv/mv_player.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:8c435290be887656d660ab32b404be0ee288bc14c998eaaac1920dd5853cce69",
+      "shipped": true,
+      "size": 45104,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/mv/mv_player.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/hero/run_03.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/mv/mv_player.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:749dc3fec933e8f21503f22f15c4e4bbb1bb1a0de87eba9ae978cb223477346f",
+      "shipped": true,
+      "size": 44866,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/mv/mv_player.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/hero/run_04.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/mv/mv_player.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:92807fa31f083ea316d4cd40721237fe6c840a0321b8f6eebd5e7e0314b64506",
+      "shipped": true,
+      "size": 43245,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/mv/mv_player.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/hero/run_05.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/mv/mv_player.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:0ce196859e90bd04a9046264d46c1a608002548ecbacc048db663b1ce3281da2",
+      "shipped": true,
+      "size": 45215,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/mv/mv_player.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/hero/wall_0.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/mv/mv_player.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:3e1571a1133e4dc1a003c7bfb89d55bda9ab7cacea0d770fa9ebd37d971143cb",
+      "shipped": true,
+      "size": 49327,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/mv/mv_player.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/items/ab_candle.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/mv/mv_catalog.gd",
+        "scripts/mv/mv_entities.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:015a0dc1c7eaa3fc7f3ae4ccf3223a3c882ecad1bb9cb8ae696c0177fc718e4c",
+      "shipped": true,
+      "size": 23739,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/mv/mv_catalog.gd",
+        "scripts/mv/mv_entities.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/items/ab_climb.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/mv/mv_catalog.gd",
+        "scripts/mv/mv_entities.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:9f33d9ad906dc11a7ab735eb95f08090efd6471efbaa30a82ba1f95055ee7b2d",
+      "shipped": true,
+      "size": 26069,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/mv/mv_catalog.gd",
+        "scripts/mv/mv_entities.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/items/ab_dash.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/mv/mv_catalog.gd",
+        "scripts/mv/mv_entities.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:059466b696f1dbc06ddd58f39486145b1d12de10f59bdebf59917c7650834a05",
+      "shipped": true,
+      "size": 27263,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/mv/mv_catalog.gd",
+        "scripts/mv/mv_entities.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/items/ab_double.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/mv/mv_catalog.gd",
+        "scripts/mv/mv_entities.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:8d442aba3d9d496efe7c6125485fbb651606e1e56e249f811231363bfab6e93a",
+      "shipped": true,
+      "size": 29348,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/mv/mv_catalog.gd",
+        "scripts/mv/mv_entities.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/items/letter.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/mv/mv_entities.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:a874ae3cfc0919ed5914edba064ac96ba6243ca6d763db6faf914f3f985dfae3",
+      "shipped": true,
+      "size": 9547,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/mv/mv_entities.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/projectiles/teacup_0.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/mv/mv_entities.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:8c9e82d4d02a41ebf607c576029261a7c15aef3afdc15c1fceab51c67843fe13",
+      "shipped": true,
+      "size": 9026,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/mv/mv_entities.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/story/ghost_npc.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/mv/mv_entities.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:af67111baf3f1b45c08ce94383cbd5cb7e154f0e7475b8e035834343d41a632b",
+      "shipped": true,
+      "size": 59520,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/mv/mv_entities.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/story/sister.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/mv/mv_dialog.gd",
+        "scripts/mv/mv_entities.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:6e3f401dcc28c57a0ac768654845407095819f3f8f721950966801ce8800d73e",
+      "shipped": true,
+      "size": 85018,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/mv/mv_dialog.gd",
+        "scripts/mv/mv_entities.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/tiles/cellar_tile.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/mv/mv_catalog.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:1fb27de79d66103dbd48831a74b292017139aa1a4ea569ab1ef9608ee49b089c",
+      "shipped": true,
+      "size": 268482,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/mv/mv_catalog.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/tiles/house_tile.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/mv/mv_catalog.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:e9e59baae4d7add07e0384243ee0097d21aa6689fc69bcc9f391fda277f04b1b",
+      "shipped": true,
+      "size": 267781,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/mv/mv_catalog.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/tiles/tower_tile.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/mv/mv_catalog.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:5ac3613c18ff1c402e09838618c87b178aa439319023fbd2b4de913278c3bae9",
+      "shipped": true,
+      "size": 287317,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/mv/mv_catalog.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/tiles/woods_tile.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/mv/mv_catalog.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:ead69fffae34075514ccd12c3748df71a1d5be0b7d600f8290094b38e290cacf",
+      "shipped": true,
+      "size": 209343,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/mv/mv_catalog.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/ui/candle_checkpoint_0.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/mv/mv_entities.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:74e791ab8ec8f6c06bb77eda85be0d3b723d2278251757161801c3423c1a7189",
+      "shipped": true,
+      "size": 867,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/mv/mv_entities.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/ui/candle_checkpoint_1.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/mv/mv_entities.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:3bd9f9d5605b86bcc437b5d6d7323b9ab5316a2912fe2de3cc83aba654fd7e60",
+      "shipped": true,
+      "size": 11604,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/mv/mv_entities.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/ui/favicon.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "game-sharing.json",
+        "project.godot"
+      ],
+      "regions": [],
+      "sha256": "sha256:cb6a863883e9d0e6a185976756e2c7e31a039c570c2a00de2d8146d3dc73ccf7",
+      "shipped": true,
+      "size": 227712,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "game-sharing.json",
+        "project.godot"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/ui/title_bg.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/mv/mv_title.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:ba036d16f4a3d9d129e39013c7ceecb2682f33e05d337876f09c078d9bcf2327",
+      "shipped": true,
+      "size": 2138486,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/mv/mv_title.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/zones/cellar_bg.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/mv/mv_catalog.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:61235fa4ac3844285300fdab3eefa610e2a57c5c1499b967dfb78f2aa62b8686",
+      "shipped": true,
+      "size": 1926796,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/mv/mv_catalog.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/zones/house_bg.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/mv/mv_catalog.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:9a3192318b1e9e6a5b2b982cef5cdd2cfc3c2dd5b88f5574672de471df57accf",
+      "shipped": true,
+      "size": 1766745,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/mv/mv_catalog.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/zones/tower_bg.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/mv/mv_catalog.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:0dd0bdb03a706bc31819e662f9a07b6d4ea0800a4c92d2b78ecccde8386d105c",
+      "shipped": true,
+      "size": 2040888,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/mv/mv_catalog.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fox/zones/woods_bg.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/mv/mv_catalog.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:a160d227b39fbd73bb7cc5aec02087fce2906e9fe8fdcfa8f552513194bf9aad",
+      "shipped": true,
+      "size": 2027789,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/mv/mv_catalog.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
     "assets/template/audio/bgm.ogg": {
       "declaredUseEvidence": [],
       "generator": {},
       "inputs": [],
       "license": {},
       "origin": "template",
-      "referenceEvidence": [
-        "scripts/audio_catalog.gd"
-      ],
+      "referenceEvidence": [],
       "regions": [],
       "sha256": "sha256:734f709706ddfb9870a4acbc937d786e0a5a43eaadbd4b6aa5e4e18b124c61db",
-      "shipped": null,
+      "shipped": true,
       "size": 820738,
       "source": {
         "name": "Inherited supplied reference audio; original creation method unavailable",
         "starterId": "game-platformer-v54",
         "url": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/04/game-template/game-platformer/2026.09.04-felt-cat-50bf2384/734f709706ddfb9870a4acbc937d786e0a5a43eaadbd4b6aa5e4e18b124c61db/assets/template/audio/bgm.ogg"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
-      "useEvidence": [
-        "scripts/audio_catalog.gd"
-      ],
-      "used": true,
+      "useEvidence": [],
+      "used": false,
       "usedBy": []
     },
     "assets/template/audio/checkpoint.ogg": {
@@ -32,24 +1542,20 @@
       "inputs": [],
       "license": {},
       "origin": "template",
-      "referenceEvidence": [
-        "scripts/audio_catalog.gd"
-      ],
+      "referenceEvidence": [],
       "regions": [],
       "sha256": "sha256:adc281ab8245e373f90296f6f81e1ac8d0eef4f05b8a23416d31907a64438f45",
-      "shipped": null,
+      "shipped": true,
       "size": 11260,
       "source": {
         "name": "Inherited supplied reference audio; original creation method unavailable",
         "starterId": "game-platformer-v54",
         "url": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/04/game-template/game-platformer/2026.09.04-felt-cat-50bf2384/adc281ab8245e373f90296f6f81e1ac8d0eef4f05b8a23416d31907a64438f45/assets/template/audio/checkpoint.ogg"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
-      "useEvidence": [
-        "scripts/audio_catalog.gd"
-      ],
-      "used": true,
+      "useEvidence": [],
+      "used": false,
       "usedBy": []
     },
     "assets/template/audio/coin.ogg": {
@@ -58,24 +1564,20 @@
       "inputs": [],
       "license": {},
       "origin": "template",
-      "referenceEvidence": [
-        "scripts/audio_catalog.gd"
-      ],
+      "referenceEvidence": [],
       "regions": [],
       "sha256": "sha256:4b7bf5ca36676a5ace18abcbe3b093c80573e6d91f27eff3d8dc1f4b3e275caa",
-      "shipped": null,
+      "shipped": true,
       "size": 8251,
       "source": {
         "name": "Inherited supplied reference audio; original creation method unavailable",
         "starterId": "game-platformer-v54",
         "url": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/04/game-template/game-platformer/2026.09.04-felt-cat-50bf2384/4b7bf5ca36676a5ace18abcbe3b093c80573e6d91f27eff3d8dc1f4b3e275caa/assets/template/audio/coin.ogg"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
-      "useEvidence": [
-        "scripts/audio_catalog.gd"
-      ],
-      "used": true,
+      "useEvidence": [],
+      "used": false,
       "usedBy": []
     },
     "assets/template/audio/confirm.ogg": {
@@ -84,24 +1586,20 @@
       "inputs": [],
       "license": {},
       "origin": "template",
-      "referenceEvidence": [
-        "scripts/audio_catalog.gd"
-      ],
+      "referenceEvidence": [],
       "regions": [],
       "sha256": "sha256:8cc32a6f4bb2758897b267a04a4481930bf5b958036f3b1b0725827278e99557",
-      "shipped": null,
+      "shipped": true,
       "size": 7679,
       "source": {
         "name": "Inherited supplied reference audio; original creation method unavailable",
         "starterId": "game-platformer-v54",
         "url": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/04/game-template/game-platformer/2026.09.04-felt-cat-50bf2384/8cc32a6f4bb2758897b267a04a4481930bf5b958036f3b1b0725827278e99557/assets/template/audio/confirm.ogg"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
-      "useEvidence": [
-        "scripts/audio_catalog.gd"
-      ],
-      "used": true,
+      "useEvidence": [],
+      "used": false,
       "usedBy": []
     },
     "assets/template/audio/death.ogg": {
@@ -110,24 +1608,20 @@
       "inputs": [],
       "license": {},
       "origin": "template",
-      "referenceEvidence": [
-        "scripts/audio_catalog.gd"
-      ],
+      "referenceEvidence": [],
       "regions": [],
       "sha256": "sha256:3399aad9cb9c4aa13930d53991c464875051dde9b89b555e04105a4bc3bad5cb",
-      "shipped": null,
+      "shipped": true,
       "size": 8197,
       "source": {
         "name": "Inherited supplied reference audio; original creation method unavailable",
         "starterId": "game-platformer-v54",
         "url": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/04/game-template/game-platformer/2026.09.04-felt-cat-50bf2384/3399aad9cb9c4aa13930d53991c464875051dde9b89b555e04105a4bc3bad5cb/assets/template/audio/death.ogg"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
-      "useEvidence": [
-        "scripts/audio_catalog.gd"
-      ],
-      "used": true,
+      "useEvidence": [],
+      "used": false,
       "usedBy": []
     },
     "assets/template/audio/jump.ogg": {
@@ -136,24 +1630,20 @@
       "inputs": [],
       "license": {},
       "origin": "template",
-      "referenceEvidence": [
-        "scripts/audio_catalog.gd"
-      ],
+      "referenceEvidence": [],
       "regions": [],
       "sha256": "sha256:5c2a77d137d1d20502f361b55f27cc1df7b3c9ecce6ae023a0812bcc96803e47",
-      "shipped": null,
+      "shipped": true,
       "size": 7452,
       "source": {
         "name": "Inherited supplied reference audio; original creation method unavailable",
         "starterId": "game-platformer-v54",
         "url": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/04/game-template/game-platformer/2026.09.04-felt-cat-50bf2384/5c2a77d137d1d20502f361b55f27cc1df7b3c9ecce6ae023a0812bcc96803e47/assets/template/audio/jump.ogg"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
-      "useEvidence": [
-        "scripts/audio_catalog.gd"
-      ],
-      "used": true,
+      "useEvidence": [],
+      "used": false,
       "usedBy": []
     },
     "assets/template/audio/land.ogg": {
@@ -162,24 +1652,20 @@
       "inputs": [],
       "license": {},
       "origin": "template",
-      "referenceEvidence": [
-        "scripts/audio_catalog.gd"
-      ],
+      "referenceEvidence": [],
       "regions": [],
       "sha256": "sha256:22ff4497b369053d3d2c92f4eb226678331f7c8c7ce2c5701a04c76743c812c3",
-      "shipped": null,
+      "shipped": true,
       "size": 6934,
       "source": {
         "name": "Inherited supplied reference audio; original creation method unavailable",
         "starterId": "game-platformer-v54",
         "url": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/04/game-template/game-platformer/2026.09.04-felt-cat-50bf2384/22ff4497b369053d3d2c92f4eb226678331f7c8c7ce2c5701a04c76743c812c3/assets/template/audio/land.ogg"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
-      "useEvidence": [
-        "scripts/audio_catalog.gd"
-      ],
-      "used": true,
+      "useEvidence": [],
+      "used": false,
       "usedBy": []
     },
     "assets/template/audio/stomp.ogg": {
@@ -188,24 +1674,20 @@
       "inputs": [],
       "license": {},
       "origin": "template",
-      "referenceEvidence": [
-        "scripts/audio_catalog.gd"
-      ],
+      "referenceEvidence": [],
       "regions": [],
       "sha256": "sha256:fa9859ac1b156ca58b85be6aecdc487173d71553763156d1876278b4aa240fc7",
-      "shipped": null,
+      "shipped": true,
       "size": 7116,
       "source": {
         "name": "Inherited supplied reference audio; original creation method unavailable",
         "starterId": "game-platformer-v54",
         "url": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/04/game-template/game-platformer/2026.09.04-felt-cat-50bf2384/fa9859ac1b156ca58b85be6aecdc487173d71553763156d1876278b4aa240fc7/assets/template/audio/stomp.ogg"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
-      "useEvidence": [
-        "scripts/audio_catalog.gd"
-      ],
-      "used": true,
+      "useEvidence": [],
+      "used": false,
       "usedBy": []
     },
     "assets/template/audio/success.ogg": {
@@ -214,24 +1696,20 @@
       "inputs": [],
       "license": {},
       "origin": "template",
-      "referenceEvidence": [
-        "scripts/audio_catalog.gd"
-      ],
+      "referenceEvidence": [],
       "regions": [],
       "sha256": "sha256:a9eb30ac3809077450f9b2c1692c12b1f8e31d55328d760e515af24009f00bc9",
-      "shipped": null,
+      "shipped": true,
       "size": 15047,
       "source": {
         "name": "Inherited supplied reference audio; original creation method unavailable",
         "starterId": "game-platformer-v54",
         "url": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/04/game-template/game-platformer/2026.09.04-felt-cat-50bf2384/a9eb30ac3809077450f9b2c1692c12b1f8e31d55328d760e515af24009f00bc9/assets/template/audio/success.ogg"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
-      "useEvidence": [
-        "scripts/audio_catalog.gd"
-      ],
-      "used": true,
+      "useEvidence": [],
+      "used": false,
       "usedBy": []
     },
     "assets/template/cat/cat-tree.webp": {
@@ -240,24 +1718,20 @@
       "inputs": [],
       "license": {},
       "origin": "template",
-      "referenceEvidence": [
-        "scripts/game.gd"
-      ],
+      "referenceEvidence": [],
       "regions": [],
       "sha256": "sha256:515928b048f99b77e537f104409a72f78d165a25a9543ed9303c3977d51c7ac5",
-      "shipped": null,
+      "shipped": true,
       "size": 57196,
       "source": {
         "name": "Inherited reference asset; historical creation facts unavailable",
         "starterId": "game-platformer-v54",
         "url": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/04/game-template/game-platformer/2026.09.04-felt-cat-50bf2384/515928b048f99b77e537f104409a72f78d165a25a9543ed9303c3977d51c7ac5/assets/template/cat/cat-tree.webp"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
-      "useEvidence": [
-        "scripts/game.gd"
-      ],
-      "used": true,
+      "useEvidence": [],
+      "used": false,
       "usedBy": []
     },
     "assets/template/cat/felt-ground.webp": {
@@ -266,24 +1740,20 @@
       "inputs": [],
       "license": {},
       "origin": "template",
-      "referenceEvidence": [
-        "scripts/brick_surface.gd"
-      ],
+      "referenceEvidence": [],
       "regions": [],
       "sha256": "sha256:4aed77d24b26cfa90382d5cc8cd1bb9f13d8c0ade839d84e7f283210aff60728",
-      "shipped": null,
+      "shipped": true,
       "size": 32290,
       "source": {
         "name": "Inherited reference asset; historical creation facts unavailable",
         "starterId": "game-platformer-v54",
         "url": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/04/game-template/game-platformer/2026.09.04-felt-cat-50bf2384/4aed77d24b26cfa90382d5cc8cd1bb9f13d8c0ade839d84e7f283210aff60728/assets/template/cat/felt-ground.webp"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
-      "useEvidence": [
-        "scripts/brick_surface.gd"
-      ],
-      "used": true,
+      "useEvidence": [],
+      "used": false,
       "usedBy": []
     },
     "assets/template/cat/felt-special-block.webp": {
@@ -292,24 +1762,20 @@
       "inputs": [],
       "license": {},
       "origin": "template",
-      "referenceEvidence": [
-        "scripts/entities.gd"
-      ],
+      "referenceEvidence": [],
       "regions": [],
       "sha256": "sha256:0789f09f47ce76d3cc456b3fb2719e2f221aada9ba0cf4118d670af81cb840b5",
-      "shipped": null,
+      "shipped": true,
       "size": 31098,
       "source": {
         "name": "Inherited reference asset; historical creation facts unavailable",
         "starterId": "game-platformer-v54",
         "url": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/04/game-template/game-platformer/2026.09.04-felt-cat-50bf2384/0789f09f47ce76d3cc456b3fb2719e2f221aada9ba0cf4118d670af81cb840b5/assets/template/cat/felt-special-block.webp"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
-      "useEvidence": [
-        "scripts/entities.gd"
-      ],
-      "used": true,
+      "useEvidence": [],
+      "used": false,
       "usedBy": []
     },
     "assets/template/cat/fish.webp": {
@@ -319,25 +1785,21 @@
       "license": {},
       "origin": "template",
       "referenceEvidence": [
-        "scripts/entities.gd",
-        "scripts/felt_kit.gd",
-        "scripts/game.gd"
+        "scripts/felt_kit.gd"
       ],
       "regions": [],
       "sha256": "sha256:8c0200ef461110e444db5403e16571783faf4e310d66a50a70858b4367e58e4b",
-      "shipped": null,
+      "shipped": true,
       "size": 9242,
       "source": {
         "name": "Inherited reference asset; historical creation facts unavailable",
         "starterId": "game-platformer-v54",
         "url": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/04/game-template/game-platformer/2026.09.04-felt-cat-50bf2384/8c0200ef461110e444db5403e16571783faf4e310d66a50a70858b4367e58e4b/assets/template/cat/fish.webp"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
       "useEvidence": [
-        "scripts/entities.gd",
-        "scripts/felt_kit.gd",
-        "scripts/game.gd"
+        "scripts/felt_kit.gd"
       ],
       "used": true,
       "usedBy": []
@@ -348,24 +1810,20 @@
       "inputs": [],
       "license": {},
       "origin": "template",
-      "referenceEvidence": [
-        "scripts/player.gd"
-      ],
+      "referenceEvidence": [],
       "regions": [],
       "sha256": "sha256:93cb6fd9452660c870555f64ee951b2e1bb098aadb988f996e88664eb4aa8235",
-      "shipped": null,
+      "shipped": true,
       "size": 17738,
       "source": {
         "name": "Inherited reference asset; historical creation facts unavailable",
         "starterId": "game-platformer-v54",
         "url": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/04/game-template/game-platformer/2026.09.04-felt-cat-50bf2384/93cb6fd9452660c870555f64ee951b2e1bb098aadb988f996e88664eb4aa8235/assets/template/cat/idle.webp"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
-      "useEvidence": [
-        "scripts/player.gd"
-      ],
-      "used": true,
+      "useEvidence": [],
+      "used": false,
       "usedBy": []
     },
     "assets/template/cat/robot.webp": {
@@ -374,24 +1832,20 @@
       "inputs": [],
       "license": {},
       "origin": "template",
-      "referenceEvidence": [
-        "scripts/entities.gd"
-      ],
+      "referenceEvidence": [],
       "regions": [],
       "sha256": "sha256:46e63b81112f624b4886b195ce917da464e795bb5a43db654ebe164eb1e7cbf6",
-      "shipped": null,
+      "shipped": true,
       "size": 20310,
       "source": {
         "name": "Inherited reference asset; historical creation facts unavailable",
         "starterId": "game-platformer-v54",
         "url": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/04/game-template/game-platformer/2026.09.04-felt-cat-50bf2384/46e63b81112f624b4886b195ce917da464e795bb5a43db654ebe164eb1e7cbf6/assets/template/cat/robot.webp"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
-      "useEvidence": [
-        "scripts/entities.gd"
-      ],
-      "used": true,
+      "useEvidence": [],
+      "used": false,
       "usedBy": []
     },
     "assets/template/cat/run/frame_00.webp": {
@@ -400,24 +1854,20 @@
       "inputs": [],
       "license": {},
       "origin": "template",
-      "referenceEvidence": [
-        "scripts/player.gd"
-      ],
+      "referenceEvidence": [],
       "regions": [],
       "sha256": "sha256:c2ed659b8398345727479980aee265c89a22e0a2d72e36e1a4db8e953dbf21a5",
-      "shipped": null,
+      "shipped": true,
       "size": 17254,
       "source": {
         "name": "Inherited reference asset; historical creation facts unavailable",
         "starterId": "game-platformer-v54",
         "url": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/04/game-template/game-platformer/2026.09.04-felt-cat-50bf2384/c2ed659b8398345727479980aee265c89a22e0a2d72e36e1a4db8e953dbf21a5/assets/template/cat/run/frame_00.webp"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
-      "useEvidence": [
-        "scripts/player.gd"
-      ],
-      "used": true,
+      "useEvidence": [],
+      "used": false,
       "usedBy": []
     },
     "assets/template/cat/run/frame_01.webp": {
@@ -426,24 +1876,20 @@
       "inputs": [],
       "license": {},
       "origin": "template",
-      "referenceEvidence": [
-        "scripts/player.gd"
-      ],
+      "referenceEvidence": [],
       "regions": [],
       "sha256": "sha256:d1f5980b12fb7d46d0d72fe378c103b16e0de6b2e02a26684e946fde1fdeaa25",
-      "shipped": null,
+      "shipped": true,
       "size": 16772,
       "source": {
         "name": "Inherited reference asset; historical creation facts unavailable",
         "starterId": "game-platformer-v54",
         "url": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/04/game-template/game-platformer/2026.09.04-felt-cat-50bf2384/d1f5980b12fb7d46d0d72fe378c103b16e0de6b2e02a26684e946fde1fdeaa25/assets/template/cat/run/frame_01.webp"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
-      "useEvidence": [
-        "scripts/player.gd"
-      ],
-      "used": true,
+      "useEvidence": [],
+      "used": false,
       "usedBy": []
     },
     "assets/template/cat/run/frame_02.webp": {
@@ -452,24 +1898,20 @@
       "inputs": [],
       "license": {},
       "origin": "template",
-      "referenceEvidence": [
-        "scripts/player.gd"
-      ],
+      "referenceEvidence": [],
       "regions": [],
       "sha256": "sha256:4c2221c53e044576ecb5e3750a193a4a1a47cd1f7951ebbabb98877511bc9062",
-      "shipped": null,
+      "shipped": true,
       "size": 17190,
       "source": {
         "name": "Inherited reference asset; historical creation facts unavailable",
         "starterId": "game-platformer-v54",
         "url": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/04/game-template/game-platformer/2026.09.04-felt-cat-50bf2384/4c2221c53e044576ecb5e3750a193a4a1a47cd1f7951ebbabb98877511bc9062/assets/template/cat/run/frame_02.webp"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
-      "useEvidence": [
-        "scripts/player.gd"
-      ],
-      "used": true,
+      "useEvidence": [],
+      "used": false,
       "usedBy": []
     },
     "assets/template/cat/run/frame_03.webp": {
@@ -478,24 +1920,20 @@
       "inputs": [],
       "license": {},
       "origin": "template",
-      "referenceEvidence": [
-        "scripts/player.gd"
-      ],
+      "referenceEvidence": [],
       "regions": [],
       "sha256": "sha256:586b83c4ef53110bd4a734546ddda7bc36ec9bef048aff15cc3a43efd6738d8a",
-      "shipped": null,
+      "shipped": true,
       "size": 17412,
       "source": {
         "name": "Inherited reference asset; historical creation facts unavailable",
         "starterId": "game-platformer-v54",
         "url": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/04/game-template/game-platformer/2026.09.04-felt-cat-50bf2384/586b83c4ef53110bd4a734546ddda7bc36ec9bef048aff15cc3a43efd6738d8a/assets/template/cat/run/frame_03.webp"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
-      "useEvidence": [
-        "scripts/player.gd"
-      ],
-      "used": true,
+      "useEvidence": [],
+      "used": false,
       "usedBy": []
     },
     "assets/template/cat/run/frame_04.webp": {
@@ -504,24 +1942,20 @@
       "inputs": [],
       "license": {},
       "origin": "template",
-      "referenceEvidence": [
-        "scripts/player.gd"
-      ],
+      "referenceEvidence": [],
       "regions": [],
       "sha256": "sha256:398685be197970fb95fbe10be466327e31fd278fa755b458742e85631c85202e",
-      "shipped": null,
+      "shipped": true,
       "size": 17230,
       "source": {
         "name": "Inherited reference asset; historical creation facts unavailable",
         "starterId": "game-platformer-v54",
         "url": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/04/game-template/game-platformer/2026.09.04-felt-cat-50bf2384/398685be197970fb95fbe10be466327e31fd278fa755b458742e85631c85202e/assets/template/cat/run/frame_04.webp"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
-      "useEvidence": [
-        "scripts/player.gd"
-      ],
-      "used": true,
+      "useEvidence": [],
+      "used": false,
       "usedBy": []
     },
     "assets/template/cat/run/frame_05.webp": {
@@ -530,24 +1964,20 @@
       "inputs": [],
       "license": {},
       "origin": "template",
-      "referenceEvidence": [
-        "scripts/player.gd"
-      ],
+      "referenceEvidence": [],
       "regions": [],
       "sha256": "sha256:22fe2a0053089d812e81ae561549b455924923aef43befe1998d3b2a912bef26",
-      "shipped": null,
+      "shipped": true,
       "size": 17542,
       "source": {
         "name": "Inherited reference asset; historical creation facts unavailable",
         "starterId": "game-platformer-v54",
         "url": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/04/game-template/game-platformer/2026.09.04-felt-cat-50bf2384/22fe2a0053089d812e81ae561549b455924923aef43befe1998d3b2a912bef26/assets/template/cat/run/frame_05.webp"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
-      "useEvidence": [
-        "scripts/player.gd"
-      ],
-      "used": true,
+      "useEvidence": [],
+      "used": false,
       "usedBy": []
     },
     "assets/template/cat/run/frame_06.webp": {
@@ -556,24 +1986,20 @@
       "inputs": [],
       "license": {},
       "origin": "template",
-      "referenceEvidence": [
-        "scripts/player.gd"
-      ],
+      "referenceEvidence": [],
       "regions": [],
       "sha256": "sha256:195e24cec14deb60cc62901e710e0e3754eec0996affe4f4121b2ed218cf7fb8",
-      "shipped": null,
+      "shipped": true,
       "size": 17276,
       "source": {
         "name": "Inherited reference asset; historical creation facts unavailable",
         "starterId": "game-platformer-v54",
         "url": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/04/game-template/game-platformer/2026.09.04-felt-cat-50bf2384/195e24cec14deb60cc62901e710e0e3754eec0996affe4f4121b2ed218cf7fb8/assets/template/cat/run/frame_06.webp"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
-      "useEvidence": [
-        "scripts/player.gd"
-      ],
-      "used": true,
+      "useEvidence": [],
+      "used": false,
       "usedBy": []
     },
     "assets/template/cat/run/frame_07.webp": {
@@ -582,24 +2008,20 @@
       "inputs": [],
       "license": {},
       "origin": "template",
-      "referenceEvidence": [
-        "scripts/player.gd"
-      ],
+      "referenceEvidence": [],
       "regions": [],
       "sha256": "sha256:f4308999eb7c5343f30082ae752f4a9dd2aa90cfba08ef5eb111206287500bb3",
-      "shipped": null,
+      "shipped": true,
       "size": 17718,
       "source": {
         "name": "Inherited reference asset; historical creation facts unavailable",
         "starterId": "game-platformer-v54",
         "url": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/04/game-template/game-platformer/2026.09.04-felt-cat-50bf2384/f4308999eb7c5343f30082ae752f4a9dd2aa90cfba08ef5eb111206287500bb3/assets/template/cat/run/frame_07.webp"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
-      "useEvidence": [
-        "scripts/player.gd"
-      ],
-      "used": true,
+      "useEvidence": [],
+      "used": false,
       "usedBy": []
     },
     "assets/template/cat/run/frame_08.webp": {
@@ -608,24 +2030,20 @@
       "inputs": [],
       "license": {},
       "origin": "template",
-      "referenceEvidence": [
-        "scripts/player.gd"
-      ],
+      "referenceEvidence": [],
       "regions": [],
       "sha256": "sha256:3d7eabd34898aee7b11abe67bee0a836dc387fc8422e7077ab98417e52046e1b",
-      "shipped": null,
+      "shipped": true,
       "size": 17626,
       "source": {
         "name": "Inherited reference asset; historical creation facts unavailable",
         "starterId": "game-platformer-v54",
         "url": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/04/game-template/game-platformer/2026.09.04-felt-cat-50bf2384/3d7eabd34898aee7b11abe67bee0a836dc387fc8422e7077ab98417e52046e1b/assets/template/cat/run/frame_08.webp"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
-      "useEvidence": [
-        "scripts/player.gd"
-      ],
-      "used": true,
+      "useEvidence": [],
+      "used": false,
       "usedBy": []
     },
     "assets/template/cat/run/frame_09.webp": {
@@ -634,24 +2052,20 @@
       "inputs": [],
       "license": {},
       "origin": "template",
-      "referenceEvidence": [
-        "scripts/player.gd"
-      ],
+      "referenceEvidence": [],
       "regions": [],
       "sha256": "sha256:692444371f9ce7746fcde23f9924d86d8db3ed576a8c33193f3eea2ddb88ca59",
-      "shipped": null,
+      "shipped": true,
       "size": 18034,
       "source": {
         "name": "Inherited reference asset; historical creation facts unavailable",
         "starterId": "game-platformer-v54",
         "url": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/04/game-template/game-platformer/2026.09.04-felt-cat-50bf2384/692444371f9ce7746fcde23f9924d86d8db3ed576a8c33193f3eea2ddb88ca59/assets/template/cat/run/frame_09.webp"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
-      "useEvidence": [
-        "scripts/player.gd"
-      ],
-      "used": true,
+      "useEvidence": [],
+      "used": false,
       "usedBy": []
     },
     "assets/template/cat/run/frame_10.webp": {
@@ -660,24 +2074,20 @@
       "inputs": [],
       "license": {},
       "origin": "template",
-      "referenceEvidence": [
-        "scripts/player.gd"
-      ],
+      "referenceEvidence": [],
       "regions": [],
       "sha256": "sha256:e121065730a536c0dc340927bd39b58882702e1adf728a42b9fa47bf25cd92c9",
-      "shipped": null,
+      "shipped": true,
       "size": 17716,
       "source": {
         "name": "Inherited reference asset; historical creation facts unavailable",
         "starterId": "game-platformer-v54",
         "url": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/04/game-template/game-platformer/2026.09.04-felt-cat-50bf2384/e121065730a536c0dc340927bd39b58882702e1adf728a42b9fa47bf25cd92c9/assets/template/cat/run/frame_10.webp"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
-      "useEvidence": [
-        "scripts/player.gd"
-      ],
-      "used": true,
+      "useEvidence": [],
+      "used": false,
       "usedBy": []
     },
     "assets/template/cat/run/frame_11.webp": {
@@ -686,24 +2096,20 @@
       "inputs": [],
       "license": {},
       "origin": "template",
-      "referenceEvidence": [
-        "scripts/player.gd"
-      ],
+      "referenceEvidence": [],
       "regions": [],
       "sha256": "sha256:cd04699c43646c9489f3b6f7900f53bfc40e30c1111ff359fa5513be7b8ccbd0",
-      "shipped": null,
+      "shipped": true,
       "size": 17264,
       "source": {
         "name": "Inherited reference asset; historical creation facts unavailable",
         "starterId": "game-platformer-v54",
         "url": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/04/game-template/game-platformer/2026.09.04-felt-cat-50bf2384/cd04699c43646c9489f3b6f7900f53bfc40e30c1111ff359fa5513be7b8ccbd0/assets/template/cat/run/frame_11.webp"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
-      "useEvidence": [
-        "scripts/player.gd"
-      ],
-      "used": true,
+      "useEvidence": [],
+      "used": false,
       "usedBy": []
     },
     "assets/template/cat/run/frame_12.webp": {
@@ -712,24 +2118,20 @@
       "inputs": [],
       "license": {},
       "origin": "template",
-      "referenceEvidence": [
-        "scripts/player.gd"
-      ],
+      "referenceEvidence": [],
       "regions": [],
       "sha256": "sha256:3766cc02f5e51b035e30c06b7470fe23247e29467f23e30b7aa1a4a79bece09a",
-      "shipped": null,
+      "shipped": true,
       "size": 17018,
       "source": {
         "name": "Inherited reference asset; historical creation facts unavailable",
         "starterId": "game-platformer-v54",
         "url": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/04/game-template/game-platformer/2026.09.04-felt-cat-50bf2384/3766cc02f5e51b035e30c06b7470fe23247e29467f23e30b7aa1a4a79bece09a/assets/template/cat/run/frame_12.webp"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
-      "useEvidence": [
-        "scripts/player.gd"
-      ],
-      "used": true,
+      "useEvidence": [],
+      "used": false,
       "usedBy": []
     },
     "assets/template/cat/run/frame_13.webp": {
@@ -738,24 +2140,20 @@
       "inputs": [],
       "license": {},
       "origin": "template",
-      "referenceEvidence": [
-        "scripts/player.gd"
-      ],
+      "referenceEvidence": [],
       "regions": [],
       "sha256": "sha256:555da0e5f3e8172cec7349378e36ff93d5ae83d051627bb82db6e7b1868be17d",
-      "shipped": null,
+      "shipped": true,
       "size": 17304,
       "source": {
         "name": "Inherited reference asset; historical creation facts unavailable",
         "starterId": "game-platformer-v54",
         "url": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/04/game-template/game-platformer/2026.09.04-felt-cat-50bf2384/555da0e5f3e8172cec7349378e36ff93d5ae83d051627bb82db6e7b1868be17d/assets/template/cat/run/frame_13.webp"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
-      "useEvidence": [
-        "scripts/player.gd"
-      ],
-      "used": true,
+      "useEvidence": [],
+      "used": false,
       "usedBy": []
     },
     "assets/template/cat/run/frame_14.webp": {
@@ -764,24 +2162,20 @@
       "inputs": [],
       "license": {},
       "origin": "template",
-      "referenceEvidence": [
-        "scripts/player.gd"
-      ],
+      "referenceEvidence": [],
       "regions": [],
       "sha256": "sha256:1e8c15a52ce78f1540844a023d4560750c4be470be2de5a4248c67debcd3195c",
-      "shipped": null,
+      "shipped": true,
       "size": 16936,
       "source": {
         "name": "Inherited reference asset; historical creation facts unavailable",
         "starterId": "game-platformer-v54",
         "url": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/04/game-template/game-platformer/2026.09.04-felt-cat-50bf2384/1e8c15a52ce78f1540844a023d4560750c4be470be2de5a4248c67debcd3195c/assets/template/cat/run/frame_14.webp"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
-      "useEvidence": [
-        "scripts/player.gd"
-      ],
-      "used": true,
+      "useEvidence": [],
+      "used": false,
       "usedBy": []
     },
     "assets/template/cat/run/frame_15.webp": {
@@ -790,24 +2184,20 @@
       "inputs": [],
       "license": {},
       "origin": "template",
-      "referenceEvidence": [
-        "scripts/player.gd"
-      ],
+      "referenceEvidence": [],
       "regions": [],
       "sha256": "sha256:149587bab78cbaadad8bb70270aa4682d954ad8b8f3433ca2d2f2165ae66a164",
-      "shipped": null,
+      "shipped": true,
       "size": 17436,
       "source": {
         "name": "Inherited reference asset; historical creation facts unavailable",
         "starterId": "game-platformer-v54",
         "url": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/04/game-template/game-platformer/2026.09.04-felt-cat-50bf2384/149587bab78cbaadad8bb70270aa4682d954ad8b8f3433ca2d2f2165ae66a164/assets/template/cat/run/frame_15.webp"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
-      "useEvidence": [
-        "scripts/player.gd"
-      ],
-      "used": true,
+      "useEvidence": [],
+      "used": false,
       "usedBy": []
     },
     "assets/template/cat/run/frame_16.webp": {
@@ -816,24 +2206,20 @@
       "inputs": [],
       "license": {},
       "origin": "template",
-      "referenceEvidence": [
-        "scripts/player.gd"
-      ],
+      "referenceEvidence": [],
       "regions": [],
       "sha256": "sha256:b3ed5880a872cf499ae2c2f558aa95d5d48abf28bf9dcd2f7f1453da56d671b6",
-      "shipped": null,
+      "shipped": true,
       "size": 17408,
       "source": {
         "name": "Inherited reference asset; historical creation facts unavailable",
         "starterId": "game-platformer-v54",
         "url": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/04/game-template/game-platformer/2026.09.04-felt-cat-50bf2384/b3ed5880a872cf499ae2c2f558aa95d5d48abf28bf9dcd2f7f1453da56d671b6/assets/template/cat/run/frame_16.webp"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
-      "useEvidence": [
-        "scripts/player.gd"
-      ],
-      "used": true,
+      "useEvidence": [],
+      "used": false,
       "usedBy": []
     },
     "assets/template/cat/run/frame_17.webp": {
@@ -842,24 +2228,20 @@
       "inputs": [],
       "license": {},
       "origin": "template",
-      "referenceEvidence": [
-        "scripts/player.gd"
-      ],
+      "referenceEvidence": [],
       "regions": [],
       "sha256": "sha256:46070f3c36b836557f10804b10a1da707f4d1a7bfc2b05db58706c229dc7274b",
-      "shipped": null,
+      "shipped": true,
       "size": 18048,
       "source": {
         "name": "Inherited reference asset; historical creation facts unavailable",
         "starterId": "game-platformer-v54",
         "url": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/04/game-template/game-platformer/2026.09.04-felt-cat-50bf2384/46070f3c36b836557f10804b10a1da707f4d1a7bfc2b05db58706c229dc7274b/assets/template/cat/run/frame_17.webp"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
-      "useEvidence": [
-        "scripts/player.gd"
-      ],
-      "used": true,
+      "useEvidence": [],
+      "used": false,
       "usedBy": []
     },
     "assets/template/cat/title-key-art.webp": {
@@ -868,24 +2250,20 @@
       "inputs": [],
       "license": {},
       "origin": "template",
-      "referenceEvidence": [
-        "scripts/title_screen.gd"
-      ],
+      "referenceEvidence": [],
       "regions": [],
       "sha256": "sha256:0ec03d9ffc163b1892de765d597a129bcbe6d59456741810fc3537c936e96a82",
-      "shipped": null,
+      "shipped": true,
       "size": 799086,
       "source": {
         "name": "Inherited reference asset; historical creation facts unavailable",
         "starterId": "game-platformer-v54",
         "url": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/04/game-template/game-platformer/2026.09.04-felt-cat-50bf2384/0ec03d9ffc163b1892de765d597a129bcbe6d59456741810fc3537c936e96a82/assets/template/cat/title-key-art.webp"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
-      "useEvidence": [
-        "scripts/title_screen.gd"
-      ],
-      "used": true,
+      "useEvidence": [],
+      "used": false,
       "usedBy": []
     },
     "assets/template/cat/warm-background.webp": {
@@ -894,26 +2272,20 @@
       "inputs": [],
       "license": {},
       "origin": "template",
-      "referenceEvidence": [
-        "scripts/title_screen.gd",
-        "scripts/world_art.gd"
-      ],
+      "referenceEvidence": [],
       "regions": [],
       "sha256": "sha256:57aff204fa6adfa090d23d58d99420cf3c7400cb71f14ddb6a400f9a10721db6",
-      "shipped": null,
+      "shipped": true,
       "size": 646060,
       "source": {
         "name": "Inherited reference asset; historical creation facts unavailable",
         "starterId": "game-platformer-v54",
         "url": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/04/game-template/game-platformer/2026.09.04-felt-cat-50bf2384/57aff204fa6adfa090d23d58d99420cf3c7400cb71f14ddb6a400f9a10721db6/assets/template/cat/warm-background.webp"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
-      "useEvidence": [
-        "scripts/title_screen.gd",
-        "scripts/world_art.gd"
-      ],
-      "used": true,
+      "useEvidence": [],
+      "used": false,
       "usedBy": []
     },
     "assets/template/cat/yarn.webp": {
@@ -923,23 +2295,21 @@
       "license": {},
       "origin": "template",
       "referenceEvidence": [
-        "scripts/felt_kit.gd",
-        "scripts/yarn_ball.gd"
+        "scripts/felt_kit.gd"
       ],
       "regions": [],
       "sha256": "sha256:4fea03a824c148180a794f21bfa974ab1221e4ee0ceb797b64613b6f799a38f3",
-      "shipped": null,
+      "shipped": true,
       "size": 12196,
       "source": {
         "name": "Inherited reference asset; historical creation facts unavailable",
         "starterId": "game-platformer-v54",
         "url": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/04/game-template/game-platformer/2026.09.04-felt-cat-50bf2384/4fea03a824c148180a794f21bfa974ab1221e4ee0ceb797b64613b6f799a38f3/assets/template/cat/yarn.webp"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
       "useEvidence": [
-        "scripts/felt_kit.gd",
-        "scripts/yarn_ball.gd"
+        "scripts/felt_kit.gd"
       ],
       "used": true,
       "usedBy": []
@@ -960,7 +2330,7 @@
       ],
       "regions": [],
       "sha256": "sha256:38f4c5f927f746b3dfa4c3a5d7edf0b7a3e828e27438418fa54f9e1565289412",
-      "shipped": null,
+      "shipped": true,
       "size": 1869368,
       "source": {
         "name": "NotoSansSC-VF.subset.woff2",
@@ -989,12 +2359,12 @@
       ],
       "regions": [],
       "sha256": "sha256:b9b7ee104781deff4c3cb7c17f85f2cc73afd2683820e299eaec7a31fdbe24bb",
-      "shipped": null,
+      "shipped": true,
       "size": 49276,
       "source": {
         "starterId": "game-platformer-v63"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
       "useEvidence": [
         "assets/template/fonts/ui_bold.tres",
@@ -1017,12 +2387,12 @@
       ],
       "regions": [],
       "sha256": "sha256:78488d8ed3c08e5431d8cbd30f2caaed85877c0b1594bd5bed4fbd1182b125ee",
-      "shipped": null,
+      "shipped": true,
       "size": 43872,
       "source": {
         "starterId": "game-platformer-v63"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
       "useEvidence": [
         "assets/template/fonts/display/display_heading.tres",
@@ -1044,12 +2414,12 @@
       ],
       "regions": [],
       "sha256": "sha256:7358992690863400c1097f04d705a806e180f333c0b625d9f377a6567cc003e4",
-      "shipped": null,
+      "shipped": true,
       "size": 1620420,
       "source": {
         "starterId": "game-platformer-v63"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
       "useEvidence": [
         "assets/template/fonts/display/display_heading.tres",
@@ -1064,24 +2434,20 @@
       "inputs": [],
       "license": {},
       "origin": "template",
-      "referenceEvidence": [
-        "scripts/world_art.gd"
-      ],
+      "referenceEvidence": [],
       "regions": [],
       "sha256": "sha256:fdec1fb885bc7c8ec2c0e40cf434f3150b739acca0f89956c5c6099dfa3ba864",
-      "shipped": null,
+      "shipped": true,
       "size": 120604,
       "source": {
         "name": "Inherited reference asset; historical creation facts unavailable",
         "starterId": "game-platformer-v54",
         "url": "https://d1oupeiobkpcny.cloudfront.net/assets/dashboard/materials/2026/09/04/game-template/game-platformer/2026.09.04-felt-cat-50bf2384/fdec1fb885bc7c8ec2c0e40cf434f3150b739acca0f89956c5c6099dfa3ba864/assets/template/generated/foliage_near.webp"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
-      "useEvidence": [
-        "scripts/world_art.gd"
-      ],
-      "used": true,
+      "useEvidence": [],
+      "used": false,
       "usedBy": []
     },
     "assets/template/ui/loading-background.png": {
@@ -1090,99 +2456,137 @@
       "inputs": [],
       "license": {},
       "origin": "template",
-      "referenceEvidence": [
-        "project.godot"
-      ],
+      "referenceEvidence": [],
       "regions": [],
       "sha256": "sha256:3b4b158f93a3e6fc6f866f1b121f106b8e178b2a68a44a2c1dba46cc4c76947e",
-      "shipped": null,
+      "shipped": true,
       "size": 540732,
       "source": {
         "starterId": "game-platformer-v63"
       },
       "status": "present",
       "transformations": [],
-      "useEvidence": [
-        "project.godot"
-      ],
-      "used": true,
+      "useEvidence": [],
+      "used": false,
       "usedBy": []
     }
   },
   "discoveries": {},
   "downloads": {},
+  "export": {
+    "coverage": "verified",
+    "hostMedia": [
+      {
+        "contentMatches": [],
+        "path": "index.apple-touch-icon.png",
+        "sha256": "sha256:73e75f8f559e218bf0037209ab5392bdf85565a101995a0a17757fb1a94029ad",
+        "size": 34690,
+        "sourcePaths": []
+      },
+      {
+        "contentMatches": [],
+        "path": "index.icon.png",
+        "sha256": "sha256:29e828d9e930c1686e2663696018d386c0b6ef88756ff1f20109d825aa1b1d5b",
+        "size": 225927,
+        "sourcePaths": []
+      },
+      {
+        "contentMatches": [],
+        "path": "index.png",
+        "sha256": "sha256:3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e",
+        "size": 21443,
+        "sourcePaths": []
+      },
+      {
+        "contentMatches": [],
+        "path": "share/cb6a863883e9d0e6a185976756e2c7e31a039c570c2a00de2d8146d3dc73ccf7.png",
+        "sha256": "sha256:cb6a863883e9d0e6a185976756e2c7e31a039c570c2a00de2d8146d3dc73ccf7",
+        "size": 227712,
+        "sourcePaths": [
+          "assets/fox/ui/favicon.png"
+        ]
+      }
+    ],
+    "pckSha256": "sha256:957529961b8459fa421244948834cf0efcf39e99f89771faf412f220262987ad",
+    "profile": "release",
+    "sourceFingerprint": "sha256:b25d5e8aaf823e65f3c4a9adf040c911b50171588819bd0c67355e4b47c1716f"
+  },
   "procedures": {},
   "summary": {
     "ancestry": {
       "ai": {
         "retained": 0,
-        "shipped": null,
+        "shipped": 0,
         "used": 0
       },
       "catalog": {
         "retained": 0,
-        "shipped": null,
+        "shipped": 0,
         "used": 0
       },
       "procedural": {
         "retained": 0,
-        "shipped": null,
+        "shipped": 0,
         "used": 0
       }
     },
     "derivatives": {
       "retained": 0,
-      "shipped": null,
+      "shipped": 0,
       "used": 0
     },
-    "exportedHostMedia": null,
+    "exportedHostMedia": {
+      "paths": 4,
+      "uniqueHashes": 4,
+      "unmatchedSourcePaths": 3
+    },
     "files": {
       "downloaded": 0,
-      "retained": 42,
-      "shipped": null,
-      "used": 42
+      "retained": 110,
+      "shipped": 110,
+      "used": 74
     },
     "origins": {
       "ai": {
         "retained": 0,
-        "shipped": null,
+        "shipped": 0,
         "used": 0
       },
       "catalog": {
         "retained": 0,
-        "shipped": null,
+        "shipped": 0,
         "used": 0
       },
       "derivative": {
         "retained": 0,
-        "shipped": null,
+        "shipped": 0,
         "used": 0
       },
       "external": {
         "retained": 0,
-        "shipped": null,
+        "shipped": 0,
         "used": 0
       },
       "procedural": {
         "retained": 0,
-        "shipped": null,
+        "shipped": 0,
         "used": 0
       },
       "template": {
         "retained": 42,
-        "shipped": null,
-        "used": 42
+        "shipped": 42,
+        "used": 6
       },
       "unknown": {
-        "retained": 0,
-        "shipped": null,
-        "used": 0
+        "retained": 68,
+        "shipped": 68,
+        "used": 68
       }
     },
     "packs": {
       "discovered": 0,
       "downloaded": 0,
-      "shipped": null,
+      "shipped": 0,
       "used": 0
     },
     "proceduralSystems": {
@@ -1191,9 +2595,148 @@
     },
     "spriteRegions": {
       "retained": 0,
-      "shipped": null,
+      "shipped": 0,
       "used": 0
+    },
+    "visualCoverage": {
+      "approvedRevision": 3,
+      "blueprintId": "gbp_eca847d20bab86716d73b0d4",
+      "committedRoles": 8,
+      "expectedDigest": "e5ad8f223ff9b1bb299aab1a9c146c4f44f4605cd38663c363c648bbe66d1c6a",
+      "fulfilledRoles": 0,
+      "roles": [
+        {
+          "id": "fox_heroine",
+          "reasons": [
+            "unresolved"
+          ],
+          "status": "unresolved"
+        },
+        {
+          "id": "hostile_creatures",
+          "reasons": [
+            "unresolved"
+          ],
+          "status": "unresolved"
+        },
+        {
+          "id": "guardian_bosses",
+          "reasons": [
+            "unresolved"
+          ],
+          "status": "unresolved"
+        },
+        {
+          "id": "connected_world",
+          "reasons": [
+            "unresolved"
+          ],
+          "status": "unresolved"
+        },
+        {
+          "id": "ability_gates",
+          "reasons": [
+            "unresolved"
+          ],
+          "status": "unresolved"
+        },
+        {
+          "id": "story_figures",
+          "reasons": [
+            "unresolved"
+          ],
+          "status": "unresolved"
+        },
+        {
+          "id": "combat_ability_fx",
+          "reasons": [
+            "unresolved"
+          ],
+          "status": "unresolved"
+        },
+        {
+          "id": "game_ui_map",
+          "reasons": [
+            "unresolved"
+          ],
+          "status": "unresolved"
+        }
+      ],
+      "search": {
+        "checkedPages": 0,
+        "outcomes": 0,
+        "overflowEvents": 0,
+        "requests": 0
+      },
+      "selectedButUnusedAssets": [],
+      "staleRenderedEvidence": [],
+      "status": "incomplete",
+      "unexplainedFallbacks": [],
+      "unresolvedRoles": [
+        "fox_heroine",
+        "hostile_creatures",
+        "guardian_bosses",
+        "connected_world",
+        "ability_gates",
+        "story_figures",
+        "combat_ability_fx",
+        "game_ui_map"
+      ],
+      "visualQuality": "requires_agent_review"
     }
   },
-  "version": 1
+  "version": 1,
+  "visualCoverage": {
+    "attempts": {},
+    "expected": {
+      "approvedRevision": 3,
+      "blueprintId": "gbp_eca847d20bab86716d73b0d4",
+      "digest": "e5ad8f223ff9b1bb299aab1a9c146c4f44f4605cd38663c363c648bbe66d1c6a",
+      "roles": [
+        {
+          "description": "당신이 직접 조작하는 작은 여우 소녀입니다. 이동, 점프, 공격, 피격, 사망과 함께 이중 점프·대시·벽 오르기 등 획득 능력이 명확히 읽히는 2D 횡보기 애니메이션이 필요합니다.",
+          "id": "fox_heroine",
+          "label": "여우 소녀 주인공"
+        },
+        {
+          "description": "숲, 낯선 집, 지하, 탑에서 마주치는 유령과 뒤틀린 동화 생물입니다. 순찰, 추격, 공격, 피격, 처치 상태가 어두운 화면에서도 구분되어야 합니다.",
+          "id": "hostile_creatures",
+          "label": "일반 적과 위험 생물"
+        },
+        {
+          "description": "최소 1~2회의 주요 전투를 담당하는 크고 인상적인 수호자입니다. 공격 예고, 약점, 피해 반응과 전투 단계 변화가 선명한 2D 애니메이션으로 표현되어야 합니다.",
+          "id": "guardian_bosses",
+          "label": "보스와 수호자"
+        },
+        {
+          "description": "숲, 이상한 집, 지하, 탑이 하나의 횡스크롤 지도처럼 연결되는 2D 타일·플랫폼·배경 체계입니다. 이동 가능한 지형과 위험 지형이 섬뜩한 동화책 그림체 안에서도 명료해야 합니다.",
+          "id": "connected_world",
+          "label": "이어지는 세계의 플레이 공간"
+        },
+        {
+          "description": "이중 점프, 대시, 벽 오르기, 숨은 통로 발견, 약한 바닥 파괴로 다시 열 수 있는 길과 체크포인트입니다. 막힘과 해제 조건을 글 없이도 알아보기 쉽게 보여 줍니다.",
+          "id": "ability_gates",
+          "label": "능력 관문과 탐험 장치"
+        },
+        {
+          "description": "촛불을 끄면 드러나는 유령, 사라진 언니와 필요한 이야기 인물입니다. 숨바꼭질과 자장가 모티프를 전달하면서 주인공 및 적과 혼동되지 않는 실루엣과 연출이 필요합니다.",
+          "id": "story_figures",
+          "label": "유령과 언니 등 이야기 인물"
+        },
+        {
+          "description": "공격 판정, 피격, 대시, 이중 점프, 벽 이동, 바닥 파괴, 촛불 소등과 유령 출현을 전달하는 2D 효과입니다. 화면을 가리지 않으면서 조작 결과를 즉시 보여 줍니다.",
+          "id": "combat_ability_fx",
+          "label": "공격·능력·초자연 효과"
+        },
+        {
+          "description": "체력과 능력 상태, 연결 지도, 체크포인트, 한국어 대사, 일시정지 메뉴와 모바일 터치 버튼을 포함합니다. 작은 화면에서도 탐험 진행과 조작 상태가 읽혀야 합니다.",
+          "id": "game_ui_map",
+          "label": "한국어 UI·지도·터치 조작"
+        }
+      ]
+    },
+    "overflowEvents": 0,
+    "resolutions": {},
+    "version": 1
+  }
 }

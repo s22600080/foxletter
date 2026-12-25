@@ -13,6 +13,7 @@ var last_save_ok := true
 signal save_failed
 
 func _ready() -> void:
+	preload("res://scripts/controls.gd").load_and_apply()
 	load_save()
 
 func _default_data() -> Dictionary:

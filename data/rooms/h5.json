@@ -108,11 +108,29 @@
     },
     {
       "t": "ghost",
-      "tx": 27.0,
-      "ty": 13.0
+      "tx": 17.0,
+      "ty": 12.0
+    },
+    {
+      "t": "mirror_door",
+      "id": "mirror_tower",
+      "tx": 28.5,
+      "ty": 15.0,
+      "to": "t1",
+      "spawn": [
+        10.0,
+        7.0
+      ]
     }
   ],
   "has_checkpoint": false,
   "letter_id": "",
-  "boss_id": ""
+  "boss_id": "",
+  "chalk": [
+    {
+      "k": "mirror_hide",
+      "tx": 25.5,
+      "ty": 13.0
+    }
+  ]
 }

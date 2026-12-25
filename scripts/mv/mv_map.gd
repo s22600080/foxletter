@@ -4,6 +4,22 @@ class_name MvMap
 
 const STYLE := preload("res://scripts/menu_style.gd")
 
+const PAGE_IN_ROOM := {
+	"a2": "p1",
+	"h1": "p2",
+	"h2": "p3",
+	"c1": "p4",
+	"c3": "p5",
+	"t1": "p6",
+}
+
+const SHORTCUT_ARCS := {
+	"woods_cellar": ["a3", "c1", 62.0, Color("#7cd2ff")],
+	"mirror_tower": ["h5", "t1", 50.0, Color("#c9a8ff")],
+	"attic_tower": ["h3", "t2", -38.0, Color("#ffe39e")],
+	"moon_gate": ["a1", "f1", -96.0, Color("#fff0b5")],
+}
+
 var is_open := false
 var current_room := "a1"
 var _prior_pause := false
@@ -100,6 +116,7 @@ func open_map(room_id: String) -> void:
 		"rooms": Progress.visited_count(),
 		"total": MvCatalog.total_rooms(),
 		"letters": Progress.letter_count(),
+		"pages": Progress.page_count(),
 	})
 	_overlay.show()
 	_canvas.queue_redraw()
@@ -137,7 +154,7 @@ func _draw_map() -> void:
 
 	var cell := Vector2(68.0, 62.0)
 	var box := Vector2(56.0, 44.0)
-	var origin := Vector2(28.0, 56.0)
+	var origin := Vector2(28.0, 82.0)
 
 	# Determine adjacent-unvisited rooms so players see unexplored doors
 	var adjacent: Dictionary = {}
@@ -161,6 +178,31 @@ func _draw_map() -> void:
 			var nb: Dictionary = by_id[nb_id]
 			var c1 := origin + Vector2(float(nb.grid[0]) * cell.x, float(nb.grid[1]) * cell.y) + box * 0.5
 			_canvas.draw_line(c0, c1, Color(0.86, 0.78, 0.70, 0.55), 4.0)
+
+	# Draw discovered Metroidbrainia shortcut arcs (dashed bezier curves)
+	for sid: String in SHORTCUT_ARCS:
+		if not Progress.has_shortcut(sid):
+			continue
+		var arc: Array = SHORTCUT_ARCS[sid]
+		var ra_id: String = arc[0]
+		var rb_id: String = arc[1]
+		if not by_id.has(ra_id) or not by_id.has(rb_id):
+			continue
+		var ra: Dictionary = by_id[ra_id]
+		var rb: Dictionary = by_id[rb_id]
+		var p0 := origin + Vector2(float(ra.grid[0]) * cell.x, float(ra.grid[1]) * cell.y) + box * 0.5
+		var p2 := origin + Vector2(float(rb.grid[0]) * cell.x, float(rb.grid[1]) * cell.y) + box * 0.5
+		var mid := (p0 + p2) * 0.5 + Vector2(0.0, float(arc[2]))
+		var col: Color = arc[3]
+		var segs := 18
+		for i in segs:
+			if i % 2 == 1:
+				continue
+			var t0 := float(i) / float(segs)
+			var t1 := float(i + 1) / float(segs)
+			var q0 := p0.lerp(mid, t0).lerp(mid.lerp(p2, t0), t0)
+			var q1 := p0.lerp(mid, t1).lerp(mid.lerp(p2, t1), t1)
+			_canvas.draw_line(q0, q1, col, 3.0, true)
 
 	# Draw rooms
 	var font := STYLE.BOLD
@@ -189,6 +231,9 @@ func _draw_map() -> void:
 				mark = "◆"
 			if not mark.is_empty():
 				_canvas.draw_string(font, rect.position + Vector2(18, 30), mark, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color("#fff2d4"))
+			# Corner diamond marker when a torn storybook page in this room is still uncollected
+			if PAGE_IN_ROOM.has(rid) and not Progress.has_page(str(PAGE_IN_ROOM[rid])):
+				_canvas.draw_string(font, rect.position + Vector2(40, 15), "◇", HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color("#ffe38a"))
 		else:
 			_canvas.draw_rect(rect, Color(0.15, 0.11, 0.21, 0.98))
 			_canvas.draw_rect(rect, Color(0.56, 0.48, 0.64, 0.55), false, 1.5)

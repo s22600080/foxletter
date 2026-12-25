@@ -56,6 +56,7 @@ var _fade_rect: ColorRect
 
 var _hud: MvHud
 var _map: MvMap
+var _book: MvBook
 var _dialog: MvDialog
 var _pause: CanvasLayer
 var _touch: Node
@@ -133,6 +134,10 @@ func _ready() -> void:
 	_map.name = "WorldMap"
 	add_child(_map)
 
+	_book = MvBook.new()
+	_book.name = "StoryBook"
+	add_child(_book)
+
 	_dialog = MvDialog.new()
 	_dialog.name = "StoryDialog"
 	add_child(_dialog)
@@ -178,6 +183,12 @@ func _connect_signals() -> void:
 	_entities.letter_heard.connect(_on_letter_heard)
 	_entities.song_finished.connect(_on_song_finished)
 	_entities.gate_entered.connect(_on_gate_entered)
+	_entities.shortcut_entered.connect(_on_shortcut_entered)
+	_entities.chime_opened.connect(func(_id: String): _hud.show_toast(I18n.t("shortcut.chime_opened"), 3.4))
+	_entities.mirror_opened.connect(func(_id: String): _hud.show_toast(I18n.t("shortcut.mirror_opened"), 3.2))
+	_entities.page_found.connect(_on_page_found)
+	_entities.page_open_requested.connect(_on_page_open_requested)
+	_entities.boss_rule_triggered.connect(func(key: String): _hud.show_toast(I18n.t(key), 3.6))
 	_entities.npc_prompt_changed.connect(_on_npc_prompt_changed)
 	_entities.npc_interacted.connect(_on_npc_interacted)
 	_entities.boss_started.connect(_on_boss_started)
@@ -188,6 +199,7 @@ func _connect_signals() -> void:
 
 	_hud.pause_pressed.connect(_toggle_pause)
 	_hud.map_pressed.connect(_toggle_map)
+	_hud.book_pressed.connect(_toggle_book)
 	_hud.touch_jump.connect(_player.trigger_jump_input)
 	_hud.touch_attack.connect(_player.trigger_attack_input)
 	_hud.touch_dash.connect(_player.trigger_dash_input)
@@ -336,6 +348,27 @@ func _on_gate_entered() -> void:
 	_travel("f1", MvCatalog.tile_to_world(4.0, 21.0))
 
 
+func _on_shortcut_entered(target_room: String, target_pos: Vector2, shortcut_id: String) -> void:
+	var first := Progress.mark_shortcut(shortcut_id)
+	if first and shortcut_id == "woods_cellar":
+		_hud.show_toast(I18n.t("shortcut.dark_entered"), 3.4)
+	_travel(target_room, target_pos)
+
+
+func _on_page_found(_page_id: String, first_time: bool) -> void:
+	_hud.refresh_progress()
+	if first_time:
+		_hud.show_toast(I18n.t("page.found"), 3.8)
+
+
+func _on_page_open_requested(page_id: String) -> void:
+	if _dialog.is_open or _pause.is_open or _map.is_open:
+		return
+	Progress.collect_page(page_id)
+	_hud.refresh_progress()
+	_book.open_book(page_id)
+
+
 func _on_npc_prompt_changed(text: String) -> void:
 	_active_prompt = text
 	_hud.set_prompt(text)
@@ -377,19 +410,25 @@ func _add_shake(strength: float) -> void:
 
 
 func _toggle_pause() -> void:
-	if _dialog.is_open or _map.is_open:
+	if _dialog.is_open or _map.is_open or _book.is_open:
 		return
 	_pause.toggle_menu()
 
 
 func _toggle_map() -> void:
-	if _dialog.is_open or _pause.is_open:
+	if _dialog.is_open or _pause.is_open or _book.is_open:
 		return
 	_map.toggle_map(current_room_id)
 
 
+func _toggle_book() -> void:
+	if _dialog.is_open or _pause.is_open or _map.is_open:
+		return
+	_book.toggle_book()
+
+
 func _input(event: InputEvent) -> void:
-	if _transitioning or _dialog.is_open or _pause.is_open or _map.is_open:
+	if _transitioning or _dialog.is_open or _pause.is_open or _map.is_open or _book.is_open:
 		return
 	if event.is_action_pressed("pause"):
 		_pause.open_menu()
@@ -397,6 +436,10 @@ func _input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed("map"):
 		_map.open_map(current_room_id)
+		get_viewport().set_input_as_handled()
+		return
+	if event.is_action_pressed("book"):
+		_book.open_book()
 		get_viewport().set_input_as_handled()
 		return
 	# Interact with nearby ghost NPC on E (anytime) or Up/W while firmly grounded

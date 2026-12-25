@@ -15,12 +15,15 @@ const LETTER_GLYPHS := {
 }
 const LETTER_ORDER := ["l1", "l2", "l3", "l4", "l5"]
 const LETTER_PHASE := {"l1": 4, "l2": 1, "l3": 3, "l4": 0, "l5": 2}
+const PAGE_ORDER := ["p1", "p2", "p3", "p4", "p5", "p6"]
 const BASE_HP_BONUS := 1
 
 var persistence_enabled := true
 var started := false
 var intro_seen := false
 var heard: Array[String] = []
+var pages: Array[String] = []
+var shortcuts: Array[String] = []
 var bosses: Dictionary = {}
 var visited: Dictionary = {}
 var checkpoint_room := "a1"
@@ -44,6 +47,8 @@ func _reset_fields() -> void:
 	started = false
 	intro_seen = false
 	heard = []
+	pages = []
+	shortcuts = []
 	lullaby_sung = false
 	bosses = {"teacup_lady": false, "pendulum_knight": false, "witch": false}
 	visited = {"a1": true}
@@ -99,6 +104,38 @@ func letter_count() -> int:
 
 func glyph_for(id: String) -> String:
 	return str(LETTER_GLYPHS.get(id, "?"))
+
+
+## Records a torn storybook page in the notebook. Pages only hold drawings & rhymes; they open nothing.
+func collect_page(id: String) -> bool:
+	if not PAGE_ORDER.has(id) or pages.has(id):
+		return false
+	pages.append(id)
+	save()
+	progress_changed.emit()
+	return true
+
+
+func has_page(id: String) -> bool:
+	return pages.has(id)
+
+
+func page_count() -> int:
+	return pages.size()
+
+
+## Records a discovered loop shortcut purely so the world map draws its dotted arc.
+func mark_shortcut(id: String) -> bool:
+	if id.is_empty() or shortcuts.has(id):
+		return false
+	shortcuts.append(id)
+	save()
+	progress_changed.emit()
+	return true
+
+
+func has_shortcut(id: String) -> bool:
+	return shortcuts.has(id)
 
 
 func is_boss_defeated(id: String) -> bool:
@@ -175,6 +212,8 @@ func to_dict() -> Dictionary:
 		"started": started,
 		"intro_seen": intro_seen,
 		"heard": heard.duplicate(),
+		"pages": pages.duplicate(),
+		"shortcuts": shortcuts.duplicate(),
 		"bosses": bosses.duplicate(true),
 		"visited": visited.duplicate(true),
 		"checkpoint_room": checkpoint_room,
@@ -199,6 +238,15 @@ func from_dict(data: Dictionary) -> void:
 		for k: String in LETTER_ORDER:
 			if bool(data.letters.get(k, false)):
 				heard.append(k)
+	if data.get("pages") is Array:
+		for p: Variant in data.pages:
+			if PAGE_ORDER.has(str(p)) and not pages.has(str(p)):
+				pages.append(str(p))
+	if data.get("shortcuts") is Array:
+		for sc: Variant in data.shortcuts:
+			var sid := str(sc)
+			if not sid.is_empty() and not shortcuts.has(sid):
+				shortcuts.append(sid)
 	if data.get("bosses") is Dictionary:
 		for k: String in bosses.keys():
 			bosses[k] = bool(data.bosses.get(k, false))

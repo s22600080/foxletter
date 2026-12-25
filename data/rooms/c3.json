@@ -152,6 +152,12 @@
       "t": "ghost",
       "tx": 26.0,
       "ty": 19.0
+    },
+    {
+      "t": "page",
+      "id": "p5",
+      "tx": 12.5,
+      "ty": 12.0
     }
   ],
   "has_checkpoint": false,

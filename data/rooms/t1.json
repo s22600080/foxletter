@@ -139,9 +139,33 @@
       "t": "imp",
       "tx": 26.0,
       "ty": 9.0
+    },
+    {
+      "t": "mirror_door",
+      "id": "mirror_tower",
+      "tx": 10.0,
+      "ty": 7.0,
+      "to": "h5",
+      "spawn": [
+        28.5,
+        15.0
+      ]
+    },
+    {
+      "t": "page",
+      "id": "p6",
+      "tx": 14.0,
+      "ty": 15.0
     }
   ],
   "has_checkpoint": true,
   "letter_id": "",
-  "boss_id": ""
+  "boss_id": "",
+  "chalk": [
+    {
+      "k": "mirror_hide",
+      "tx": 13.0,
+      "ty": 5.0
+    }
+  ]
 }

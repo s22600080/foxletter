@@ -464,7 +464,7 @@
       "size": 23739,
       "assetType": "image",
       "groupId": "story-items",
-      "used": true
+      "used": false
     },
     "assets/fox/items/ab_climb.png": {
       "path": "/manus-storage/public/game/sha256/9f33d9ad906dc11a7ab735eb95f08090efd6471efbaa30a82ba1f95055ee7b2d.png",
@@ -472,7 +472,7 @@
       "size": 26069,
       "assetType": "image",
       "groupId": "story-items",
-      "used": true
+      "used": false
     },
     "assets/fox/items/ab_dash.png": {
       "path": "/manus-storage/public/game/sha256/059466b696f1dbc06ddd58f39486145b1d12de10f59bdebf59917c7650834a05.png",
@@ -480,7 +480,7 @@
       "size": 27263,
       "assetType": "image",
       "groupId": "story-items",
-      "used": true
+      "used": false
     },
     "assets/fox/items/ab_double.png": {
       "path": "/manus-storage/public/game/sha256/8d442aba3d9d496efe7c6125485fbb651606e1e56e249f811231363bfab6e93a.png",
@@ -488,7 +488,7 @@
       "size": 29348,
       "assetType": "image",
       "groupId": "story-items",
-      "used": true
+      "used": false
     },
     "assets/fox/items/letter.png": {
       "path": "/manus-storage/public/game/sha256/a874ae3cfc0919ed5914edba064ac96ba6243ca6d763db6faf914f3f985dfae3.png",

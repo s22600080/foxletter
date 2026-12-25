@@ -19,7 +19,7 @@
     html, body, #canvas { height: 100%; height: 100dvh; overscroll-behavior: none; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
     html, body { margin: 0; width: 100%; height: 100%; height: 100dvh; overflow: hidden; background: #1d1522; color: #efe2cb; font-family: "Noto Sans KR", sans-serif; }
     #canvas { display: block; width: 100%; height: 100%; outline: none; }
-    #loading[hidden], [hidden] { display: none; }
+    #loading[hidden], [hidden] { display: none !important; }
     #safe-area-probe { position: fixed; top: 0; left: 0; width: 0; height: 0; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); pointer-events: none; }
     #loading { position: fixed; inset: 0; display: grid; place-content: center; gap: 14px; box-sizing: border-box; overflow: auto; padding: 24px max(24px, env(safe-area-inset-right)) max(40px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left)); text-align: center; background: radial-gradient(ellipse at 50% 38%, #33253a 0%, #1d1522 62%, #120c15 100%); }
     #loading-fox { width: 96px; height: 96px; margin: 0 auto; border-radius: 22px; box-shadow: 0 0 28px rgba(242,176,94,.28), 0 6px 18px rgba(0,0,0,.5); image-rendering: auto; }
@@ -42,14 +42,14 @@
 <title>여우와 잊힌 글자</title>
 <link rel="icon" type="image/png" href="./share/cb6a863883e9d0e6a185976756e2c7e31a039c570c2a00de2d8146d3dc73ccf7.png">
 <link rel="apple-touch-icon" href="./share/cb6a863883e9d0e6a185976756e2c7e31a039c570c2a00de2d8146d3dc73ccf7.png">
-<meta name="description" content="촛불을 끄면 유령과 숨은 통로가 드러나는 어두운 동화 2D 메트로배니아. 달빛 숲, 뒤바뀐 집, 촛불 지하실, 시계탑 16개 방을 탐험하며 흩어진 자장가 글자 다섯 개를 모으고 잃어버린 언니를 찾아 나서세요.">
+<meta name="description" content="언니가 부르던 자장가가 끊어진 밤, 작은 여우가 되어 달빛 숲과 뒤바뀐 집, 촛불 지하실, 시계탑을 헤매는 어두운 동화 메트로브레이니아. 열쇠도 능력도 없습니다. 길을 여는 것은 당신이 알게 된 것뿐입니다.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="여우와 잊힌 글자">
-<meta property="og:description" content="촛불을 끄면 유령과 숨은 통로가 드러나는 어두운 동화 2D 메트로배니아. 달빛 숲, 뒤바뀐 집, 촛불 지하실, 시계탑 16개 방을 탐험하며 흩어진 자장가 글자 다섯 개를 모으고 잃어버린 언니를 찾아 나서세요.">
+<meta property="og:description" content="언니가 부르던 자장가가 끊어진 밤, 작은 여우가 되어 달빛 숲과 뒤바뀐 집, 촛불 지하실, 시계탑을 헤매는 어두운 동화 메트로브레이니아. 열쇠도 능력도 없습니다. 길을 여는 것은 당신이 알게 된 것뿐입니다.">
 <meta property="og:url" content="https://foxletter-uknsww6e.manus.game/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="여우와 잊힌 글자">
-<meta name="twitter:description" content="촛불을 끄면 유령과 숨은 통로가 드러나는 어두운 동화 2D 메트로배니아. 달빛 숲, 뒤바뀐 집, 촛불 지하실, 시계탑 16개 방을 탐험하며 흩어진 자장가 글자 다섯 개를 모으고 잃어버린 언니를 찾아 나서세요.">
+<meta name="twitter:description" content="언니가 부르던 자장가가 끊어진 밤, 작은 여우가 되어 달빛 숲과 뒤바뀐 집, 촛불 지하실, 시계탑을 헤매는 어두운 동화 메트로브레이니아. 열쇠도 능력도 없습니다. 길을 여는 것은 당신이 알게 된 것뿐입니다.">
 <!-- manus:game-sharing:end -->
 </head>
 <body>
@@ -70,10 +70,10 @@
     <button id="loading-retry" type="button" hidden>다시 시도</button>
     <noscript>이 게임을 하려면 JavaScript가 필요해요.</noscript>
   </section>
-  <script>(function(){var R={"index.wasm":"/manus-storage/public/game/sha256/fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0.wasm","index.pck":"/manus-storage/public/game/sha256/957529961b8459fa421244948834cf0efcf39e99f89771faf412f220262987ad.pck"};var f=window.fetch.bind(window);window.fetch=function(i,o){var u=typeof i==="string"?i:(i&&i.url)||"";var b=u.split("?")[0].split("/").pop();return R[b]?f(R[b],o):f(i,o)};})();</script>
+  <script>(function(){var R={"index.wasm":"/manus-storage/public/game/sha256/fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0.wasm","index.pck":"/manus-storage/public/game/sha256/cce4dd27c98f01d3be2e3b73caa4a8b8567e32212aa42cdc73df7f82bc8c7962.pck"};var f=window.fetch.bind(window);window.fetch=function(i,o){var u=typeof i==="string"?i:(i&&i.url)||"";var b=u.split("?")[0].split("/").pop();return R[b]?f(R[b],o):f(i,o)};})();</script>
 <script>
     (() => {
-      const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":27134284,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+      const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":27235648,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
       const threads = false;
       const canvas = document.getElementById('canvas');
       const loading = document.getElementById('loading');

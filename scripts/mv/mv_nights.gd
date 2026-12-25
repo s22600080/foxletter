@@ -66,6 +66,7 @@ var _wrong := 0
 var _listening := true
 var _nine_id := 0
 var _leaving := false
+var _touch_id := -1
 
 var _stage: Control
 var _world: Node2D
@@ -124,6 +125,19 @@ void fragment() {
 	_skip.focus_mode = Control.FOCUS_NONE
 	_skip.add_theme_font_override("font", STYLE.MEDIUM)
 	_skip.add_theme_font_size_override("font_size", 15)
+	for st: String in ["normal", "hover", "pressed", "focus"]:
+		var ssb := StyleBoxFlat.new()
+		ssb.bg_color = Color(0.12, 0.08, 0.16, 0.78) if st != "hover" else Color(0.22, 0.15, 0.28, 0.90)
+		ssb.border_color = Color(0.76, 0.64, 0.56, 0.55)
+		ssb.set_border_width_all(1)
+		ssb.set_corner_radius_all(10)
+		ssb.content_margin_left = 14
+		ssb.content_margin_right = 14
+		ssb.content_margin_top = 6
+		ssb.content_margin_bottom = 6
+		_skip.add_theme_stylebox_override(st, ssb)
+	for ck: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+		_skip.add_theme_color_override(ck, CREAM)
 	_skip.pressed.connect(_leave)
 	add_child(_skip)
 	for i in 12:
@@ -153,10 +167,17 @@ func _leave() -> void:
 		return
 	_leaving = true
 	finished.emit()
-	get_tree().change_scene_to_file(next_scene)
+	if is_inside_tree():
+		get_tree().change_scene_to_file(next_scene)
+
+
+func _alive() -> bool:
+	return (not _leaving) and is_inside_tree()
 
 
 func _wait(sec: float) -> void:
+	if not _alive():
+		return
 	await get_tree().create_timer(sec).timeout
 
 
@@ -225,7 +246,7 @@ func _rustle(dur: float, vol: float, freq: float, pan: float = 0.0) -> void:
 func _lullaby(count: int, pan: float = 0.0, from: int = 0) -> void:
 	var song := _song()
 	for i in range(from, count):
-		if _leaving:
+		if not _alive():
 			return
 		_hum(song[i][0], song[i][1], 0.42, pan)
 		await _wait(float(song[i][1]) * 0.78)
@@ -255,19 +276,31 @@ func _night1() -> void:
 	_show("night.first", 310, 56)
 	# Prepare the song while the chapter card is up, one note per frame.
 	for n: Array in _song():
+		if not _alive():
+			return
 		for pan: float in [0.0, -1.0]:
 			_hum_wav(n[0], n[1], pan)
 		await get_tree().process_frame
 	await _wait(1.6)
+	if not _alive():
+		return
 	_big.clear()
 	await _wait(0.7)
+	if not _alive():
+		return
 	_mark("♪", 330, 250, 60, CREAM, 3.0)
 	_lullaby(HEAD.size())
 	await _wait(1.5)
+	if not _alive():
+		return
 	_mark("♪", 660, 330, 50, CREAM, 3.0)
 	await _wait(1.5)
+	if not _alive():
+		return
 	_mark("♪", 470, 190, 56, CREAM, 3.0)
 	await _wait(2.9)
+	if not _alive():
+		return
 	scene = "match"
 	_show("night.match", 470, 30, Color("#b9a590"))
 
@@ -279,9 +312,11 @@ func _strike() -> void:
 	light = Vector2(500, 330)
 	target = 70.0
 	await _wait(0.9)
+	if not _alive():
+		return
 	target = 270.0
 	scene = "explore"
-	_say("night.who_sang", 500, 500, 30)
+	_say("night.who_sang", 500, 456, 30)
 	_say("night.walk", 500, 80, 24, Color("#b9a590"), 4.2)
 
 
@@ -294,6 +329,8 @@ func _start_count() -> void:
 	_says.clear()
 	_say("night.play", 500, 200, 48, Color("#ffd9a0"), 2.6)
 	await _wait(2.4)
+	if not _alive():
+		return
 	_show("night.count_hint", 470, 28, DIM)
 	busy = false
 
@@ -307,18 +344,26 @@ func _count_tap() -> void:
 	if _count == 8:
 		busy = true
 		await _wait(1.7)
+		if not _alive():
+			return
 		_count = 9
 		_show("night.n9", 210, 70, GOLD)
 		_hum(659.0, 1.0, 0.25, 1.0)
 		await _wait(2.2)
+		if not _alive():
+			return
 		_show("night.not_me", 320, 34, DIM)
 		busy = false
 	elif _count == 10:
 		busy = true
 		await _wait(1.3)
+		if not _alive():
+			return
 		_big.clear()
 		_say("night.find", 760, 230, 44, GOLD, 2.8)
 		await _wait(1.8)
+		if not _alive():
+			return
 		scene = "seek"
 		step = 0
 		_next_step = 0.6
@@ -327,6 +372,8 @@ func _count_tap() -> void:
 
 
 func _grow(prop: String, seconds: float) -> void:
+	if not _alive():
+		return
 	var tw := create_tween()
 	tw.tween_property(self, prop, 1.0, seconds)
 	await tw.finished
@@ -349,7 +396,11 @@ func _touch_thing(id: String) -> void:
 		busy = true
 		_rustle(0.7, 0.7, 700.0)
 		await _grow("_curtain", 0.45)
+		if not _alive():
+			return
 		await _wait(0.5)
+		if not _alive():
+			return
 		_say("night.giggle", 800 if cam < 900.0 else 520, 240, 40, GOLD, 1.8)
 		step = 1
 		_next_step = 1.5
@@ -357,9 +408,13 @@ func _touch_thing(id: String) -> void:
 	elif id == "table" and step == 1:
 		busy = true
 		await _grow("_cloth", 0.4)
+		if not _alive():
+			return
 		_rustle(0.25, 0.8, 1900.0)
 		_say("night.warm_cup", 500, 560, 28)
 		await _wait(1.2)
+		if not _alive():
+			return
 		step = 2
 		_next_step = 0.9
 		busy = false
@@ -386,15 +441,23 @@ func _shoe_found() -> void:
 	_drag.clear()
 	_move = 0
 	await _wait(0.9)
+	if not _alive():
+		return
 	target = 150.0
 	light = Vector2(2205.0 - cam, 440.0)
 	_say("night.shoe", 500, 120, 34)
 	await _wait(2.6)
+	if not _alive():
+		return
 	_lullaby(HEAD.size() + TAIL_LEN.size(), -1.0)
 	_mark("♪", 60, 200, 60, CREAM, 3.0)
 	await _wait(0.9)
+	if not _alive():
+		return
 	_say("night.behind", 500, 120, 30)
 	await _wait(2.4)
+	if not _alive():
+		return
 	_changed = true
 	_curtain = 0.0
 	_cloth = 0.0
@@ -404,6 +467,8 @@ func _shoe_found() -> void:
 
 
 func _glide(to: Vector2, seconds: float) -> void:
+	if not _alive():
+		return
 	var tw := create_tween().set_trans(Tween.TRANS_SINE)
 	tw.tween_property(self, "light", to, seconds)
 	await tw.finished
@@ -416,17 +481,29 @@ func _one_bed() -> void:
 	cam = 0.0
 	target = 250.0
 	await _glide(Vector2(200, 420), 1.6)
+	if not _alive():
+		return
 	_say("night.one_bed", 500, 100, 40)
 	await _wait(2.2)
+	if not _alive():
+		return
 	await _glide(Vector2(182, 200), 1.8)
+	if not _alive():
+		return
 	_say("night.one_less", 600, 200, 32)
 	await _wait(3.2)
+	if not _alive():
+		return
 	_rustle(0.5, 1.0, 500.0)
 	target = 0.0
 	radius = 0.0
 	await _wait(1.8)
+	if not _alive():
+		return
 	_say("night.did_you", 500, 300, 50, GOLD, 3.8)
 	await _wait(4.4)
+	if not _alive():
+		return
 	_leave()
 
 
@@ -443,10 +520,14 @@ func _night2() -> void:
 	_changed = true
 	_show("night.second", 310, 56)
 	for n: Array in _song():
+		if not _alive():
+			return
 		_hum_wav(n[0], n[1], 0.0)
 		await get_tree().process_frame
 	_lullaby(4)
 	await _wait(3.0)
+	if not _alive():
+		return
 	_big.clear()
 	_supper()
 
@@ -482,21 +563,33 @@ func _drop(it: Dictionary) -> void:
 	if _placed(0) == 3 and _placed(1) == 0 and not _hinted:
 		_hinted = true
 		await _wait(0.9)
+		if not _alive():
+			return
 		_say("night.chair_left", 500, 70, 32, CREAM, 3.6)
 	elif _placed(0) + _placed(1) == 6 and not busy:
 		busy = true
 		await _wait(0.9)
+		if not _alive():
+			return
 		_rustle(0.8, 0.8, 420.0, 0.5)
 		await _grow("_chair_out", 0.5)
+		if not _alive():
+			return
 		await _wait(0.7)
+		if not _alive():
+			return
 		_say("night.chair_moves", 500, 70, 34)
 		await _wait(2.6)
+		if not _alive():
+			return
 		_say("night.my_seat", 710, 140, 34, GOLD, 2.8)
 		await _wait(3.2)
+		if not _alive():
+			return
 		busy = false
 		scene = "draw"
 		strokes.clear()
-		_say("night.empty_spot", 390, 575, 28, CREAM, 5.0)
+		_say("night.empty_spot", 260, 566, 26, CREAM, 5.0)
 
 
 func _ink_len() -> float:
@@ -519,6 +612,8 @@ func _ink_box() -> Rect2:
 func _wake() -> void:
 	busy = true
 	await _wait(0.6)
+	if not _alive():
+		return
 	var b := _ink_box()
 	_kid_pos = Vector2(b.get_center().x, b.end.y)
 	_kid_h = maxf(maxf(b.size.y, b.size.x * 0.8), 40.0)
@@ -526,18 +621,28 @@ func _wake() -> void:
 	_hum(659.0, 0.4, 0.4)
 	var home := _kid_pos
 	for i in 45:
+		if not _alive():
+			return
 		_kid_pos.y = home.y - absf(sin(i / 5.0)) * 22.0
 		await _wait(0.03)
+	if not _alive():
+		return
 	_say("night.eyes", 500, 575, 34)
 	await _wait(1.4)
+	if not _alive():
+		return
 	var h0 := _kid_h
 	for i in 36:
+		if not _alive():
+			return
 		var u := i / 35.0
 		_kid_pos = Vector2(lerpf(home.x, 1150.0, u * u), lerpf(home.y, 520.0, u) - absf(sin(i / 2.5)) * 60.0)
 		_kid_h = lerpf(h0, 150.0, u)
 		if i % 5 == 0:
 			_rustle(0.07, 0.7, 500.0, u)
 		await _wait(0.03)
+	if not _alive():
+		return
 	scene = "follow"
 	busy = false
 	cam = 0.0
@@ -558,11 +663,21 @@ func _stars() -> void:
 	_listening = true
 	_say("night.know_song", 500, 100, 38, GOLD, 3.2)
 	await _wait(3.2)
+	if not _alive():
+		return
 	await _sing(true)
+	if not _alive():
+		return
 	await _wait(0.9)
+	if not _alive():
+		return
 	_say("night.your_turn", 500, 100, 36, GOLD, 2.6)
 	await _wait(1.2)
+	if not _alive():
+		return
 	await _sing(false)
+	if not _alive():
+		return
 	busy = false
 
 
@@ -572,28 +687,40 @@ func _sing(whole: bool) -> void:
 	var song := _song()
 	var ph := Progress.song_phases()
 	for i in (song.size() if whole else HEAD.size()):
+		if not _alive():
+			return
 		_lit_star = ph[i - HEAD.size()] if i >= HEAD.size() else -1
 		_hum(song[i][0], song[i][1], 0.45)
 		await _wait(float(song[i][1]) * 0.66)
+		if not _alive():
+			return
 		_lit_star = -1
 		await _wait(0.07)
 	_listening = false
 
 
 func _star_tap(i: int) -> void:
-	if _listening or busy:
+	if _listening or busy or star_i >= 5:
 		return
 	_hum(MvMoon.PITCH[i], 0.7, 0.45)
 	_lit_star = i
 	if Progress.song_phases()[star_i] == i:
 		star_i += 1
-		await _wait(0.23)
-		_lit_star = -1
-		if star_i == 5 and not busy:
+		var completed := star_i >= 5
+		if completed:
 			busy = true
+		await _wait(0.23)
+		if not _alive():
+			return
+		_lit_star = -1
+		if completed:
 			await _wait(1.1)
+			if not _alive():
+				return
 			_say("night.song_whole", 500, 100, 38)
 			await _wait(3.4)
+			if not _alive():
+				return
 			busy = false
 			scene = "hide"
 			cover = 0.14
@@ -604,8 +731,12 @@ func _star_tap(i: int) -> void:
 		star_i = 0
 		_say("night.wrong", 500, 100, 32, GOLD, 1.6)
 		await _wait(1.5)
+		if not _alive():
+			return
 		_lit_star = -1
 		await _sing(_wrong >= 2)
+		if not _alive():
+			return
 		busy = false
 
 
@@ -617,10 +748,16 @@ func _hidden() -> void:
 	radius = 0.0
 	_rustle(0.5, 0.8, 400.0)
 	await _wait(1.6)
+	if not _alive():
+		return
 	for i in range(1, 9):
+		if not _alive():
+			return
 		_show("night.n%d" % i, 320, 60 + i * 5, GOLD)
 		_hum(196.0 + i * 9.0, 0.4, 0.4)
 		await _wait(1.15)
+	if not _alive():
+		return
 	_big.clear()
 	busy = false
 	waiting_nine = true
@@ -629,17 +766,17 @@ func _hidden() -> void:
 
 
 func _ask_nine(id: int) -> void:
-	while waiting_nine and id == _nine_id:
+	while waiting_nine and id == _nine_id and _alive():
 		await _wait(5.0)
-		if not waiting_nine:
+		if not waiting_nine or not _alive():
 			return
 		_show("night.eight", 320, 48, Color("#b98d5c"))
 		await _wait(2.6)
-		if not waiting_nine:
+		if not waiting_nine or not _alive():
 			return
 		_show("night.forgot", 320, 36, Color("#b98d5c"))
 		await _wait(3.6)
-		if waiting_nine:
+		if waiting_nine and _alive():
 			_big.clear()
 
 
@@ -651,10 +788,16 @@ func _say_nine() -> void:
 	_show("night.n9", 320, 96, Color("#bfe3ff"))
 	_hum(523.0, 1.1, 0.45)
 	await _wait(1.9)
+	if not _alive():
+		return
 	_show("night.ten_shout", 320, 110, GOLD)
 	await _wait(1.6)
+	if not _alive():
+		return
 	_show("night.found", 320, 56, GOLD)
 	await _wait(3.2)
+	if not _alive():
+		return
 	_big.clear()
 	scene = "morning"
 	_morning = true
@@ -666,10 +809,16 @@ func _say_nine() -> void:
 	_lullaby(HEAD.size() + TAIL_LEN.size())
 	_say("night.morning", 500, 90, 44, MvInk.INK, 3.0)
 	await _wait(3.5)
+	if not _alive():
+		return
 	_say("night.two", 500, 90, 38, MvInk.INK, 3.4)
 	await _wait(3.8)
+	if not _alive():
+		return
 	_say("night.in_frame", 500, 90, 38, MvInk.INK, 3.6)
 	await _wait(4.0)
+	if not _alive():
+		return
 	_show("night.end", 100, 48, MvInk.INK)
 	scene = "done"
 	_skip.text = I18n.t("ending.return_title")
@@ -708,6 +857,17 @@ func _gui_input(event: InputEvent) -> void:
 		accept_event()
 	elif event is InputEventMouseMotion:
 		_motion(_logical(event.position))
+	elif event is InputEventScreenTouch:
+		if event.pressed and _touch_id == -1:
+			_touch_id = event.index
+			_press(_logical(event.position))
+		elif (not event.pressed) and event.index == _touch_id:
+			_touch_id = -1
+			_release()
+		accept_event()
+	elif event is InputEventScreenDrag and event.index == _touch_id:
+		_motion(_logical(event.position))
+		accept_event()
 
 
 func _press(p: Vector2) -> void:
@@ -733,7 +893,10 @@ func _press(p: Vector2) -> void:
 		"draw":
 			if busy:
 				return
-			if _ink_len() > 220.0 and Rect2(650, 525, 200, 60).has_point(p):
+			if not strokes.is_empty() and Rect2(465, 525, 170, 58).has_point(p):
+				strokes.clear()
+				_rustle(0.14, 0.6, 1200.0)
+			elif _ink_len() > 220.0 and Rect2(650, 525, 200, 58).has_point(p):
 				_wake()
 			elif Rect2(180, 80, 640, 420).has_point(p):
 				strokes.append(PackedVector2Array([p]))
@@ -860,6 +1023,8 @@ func _footsteps() -> void:
 		var x: float = 500.0 + side * (300.0 + i * 55.0) if side != 0.0 else SPOT[step] - cam - 60.0 + i * 55.0
 		_mark("· ·", x, 545 + (i % 2) * 14, 44, Color("#cfa77a"), 1.4)
 	for i in 4:
+		if not _alive() or scene != "seek":
+			return
 		_rustle(0.08, 0.9, 520.0 if i % 2 else 430.0, pan)
 		await _wait(0.17)
 
@@ -897,7 +1062,10 @@ func _sway(top: float, speed: float = 1.57) -> Transform2D:
 
 func _text(ci: CanvasItem, s: String, x: float, y: float, sz: int, col: Color) -> void:
 	var w := STYLE.MEDIUM.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, sz).x
-	ci.draw_string(STYLE.MEDIUM, Vector2(x - w * 0.5, y), s, HORIZONTAL_ALIGNMENT_LEFT, -1, sz, col)
+	var pos := Vector2(x - w * 0.5, y)
+	if col.get_luminance() > 0.32:
+		ci.draw_string(STYLE.MEDIUM, pos + Vector2(2.0, 2.0), s, HORIZONTAL_ALIGNMENT_LEFT, -1, sz, Color(0.04, 0.02, 0.07, col.a * 0.78))
+	ci.draw_string(STYLE.MEDIUM, pos, s, HORIZONTAL_ALIGNMENT_LEFT, -1, sz, col)
 
 
 func _doll(ci: CanvasItem, cx: float, by: float, h: float) -> void:
@@ -1112,11 +1280,16 @@ func _draw_world() -> void:
 			for i in 5:
 				line.append(_star_pos(i))
 			ci.draw_polyline(line, Color(1, 1, 1, 0.12), 2.0)
+			var ready_to_play := (not _listening) and (not busy)
 			for i in 5:
 				var on := i == _lit_star
 				if on:
 					ci.draw_circle(_star_pos(i), 56.0, Color(1.0, 0.84, 0.42, 0.3))
-				MvMoon.draw(ci, _star_pos(i), 34.0 if on else 26.0, i, Color("#fff3b0") if on else Color("#cfd6ff"))
+				elif ready_to_play:
+					var rp := 0.22 + 0.14 * sin(_t * 3.4 + i)
+					ci.draw_arc(_star_pos(i), 34.0, 0.0, TAU, 24, Color(1.0, 0.92, 0.65, rp), 2.2, true)
+				var mcol := Color("#fff3b0") if on else (Color("#dce2ff") if ready_to_play else Color("#8f9ac8"))
+				MvMoon.draw(ci, _star_pos(i), 34.0 if on else 26.0, i, mcol)
 			_doll(ci, 890, 580, 120)
 		"hide":
 			_paper_wall(ci, 1000, 600)
@@ -1133,11 +1306,18 @@ func _draw_top() -> void:
 			MvInk.oval(ci, _eye.x + dx, _eye.y, 5.0, ry, Color("#ffd66b"), 0.0)
 	match scene:
 		"match":
-			ci.draw_line(Vector2(360, 380), Vector2(640, 380), Color("#5a4a4a"), 26.0)
+			# Striker strip on matchbox
+			ci.draw_rect(Rect2(354, 366, 292, 28), Color("#4c3938"))
+			ci.draw_rect(Rect2(354, 366, 292, 28), Color("#26181a"), false, 2.0)
 			for i in 30:
 				ci.draw_circle(Vector2(372 + i * 9, 372 + (i * 7) % 17), 2.0, Color("#8d7a70"))
 			var u := fmod(_t, 2.2) / 2.2
-			ci.draw_circle(Vector2(lerpf(380, 620, u), 380), 7.0, Color(1.0, 0.75, 0.45, 0.55 * (1.0 - u)))
+			var mx := _mouse.x if (not _drag.is_empty() and str(_drag.kind) == "match") else lerpf(384.0, 616.0, u)
+			var ma := 1.0 if (not _drag.is_empty() and str(_drag.kind) == "match") else clampf(1.15 - u * 0.65, 0.28, 1.0)
+			# Wooden matchstick tilted diagonally with red tip touching striker strip
+			ci.draw_line(Vector2(mx, 380), Vector2(mx - 62.0, 312.0), Color(0.86, 0.71, 0.48, ma), 7.0)
+			ci.draw_circle(Vector2(mx, 380), 8.5, Color(0.82, 0.24, 0.22, ma))
+			ci.draw_circle(Vector2(mx + 4.0, 378.0), 4.0, Color(1.0, 0.78, 0.44, 0.6 * ma))
 		"explore":
 			var k := 0.7 + 0.5 * absf(sin(_t * 2.2))
 			var c := Vector2(575.0 - cam, 516.0)
@@ -1149,17 +1329,22 @@ func _draw_top() -> void:
 			for it: Dictionary in items:
 				_draw_item(ci, it)
 		"draw":
-			if _ink_len() > 220.0 and not busy:
-				MvInk.box(ci, 650, 525, 200, 60, PAPER)
-				_text(ci, I18n.t("night.done"), 750, 566, 30, MvInk.INK)
+			if not busy:
+				if not strokes.is_empty():
+					MvInk.box(ci, 465, 525, 170, 58, Color("#dfd1b6"))
+					_text(ci, I18n.t("night.redraw"), 550, 564, 24, MvInk.INK)
+				if _ink_len() > 220.0:
+					MvInk.box(ci, 650, 525, 200, 58, PAPER)
+					_text(ci, I18n.t("night.done"), 750, 565, 28, MvInk.INK)
 		"stars":
 			for i in 5:
 				var c := Vector2(420 + i * 40, 540)
 				if i < star_i:
 					ci.draw_circle(c, 9.0, Color("#ffd66b"))
 				ci.draw_arc(c, 9.0, 0.0, TAU, 20, Color("#cfd6ff"), 2.0, true)
-			MvInk.box(ci, 40, 515, 210, 54, Color("#2c3566"))
-			_text(ci, I18n.t("night.replay"), 145, 551, 26, CREAM)
+			var can_replay := (not _listening) and (not busy)
+			MvInk.box(ci, 40, 515, 210, 54, Color("#2c3566") if can_replay else Color("#1c2240"))
+			_text(ci, I18n.t("night.replay"), 145, 551, 26, CREAM if can_replay else Color(0.65, 0.68, 0.82, 0.55))
 		"hide":
 			if cover < 0.3:
 				var y := 600.0 - cover * 640.0

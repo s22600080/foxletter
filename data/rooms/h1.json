@@ -115,9 +115,22 @@
       "t": "imp",
       "tx": 19.5,
       "ty": 11.5
+    },
+    {
+      "t": "page",
+      "id": "p2",
+      "tx": 32.5,
+      "ty": 15.0
     }
   ],
   "has_checkpoint": false,
   "letter_id": "",
-  "boss_id": ""
+  "boss_id": "",
+  "chalk": [
+    {
+      "k": "mirror_hide",
+      "tx": 32.5,
+      "ty": 12.2
+    }
+  ]
 }

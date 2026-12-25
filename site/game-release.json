@@ -3,7 +3,7 @@
   "engineVersion": "4.7.2.stable.official.ed1daf0bf",
   "inputs": {
     "objectFormat": "sha1",
-    "tree": "1c6152c1db3ca875068f9b0cdd4a954129712c89",
+    "tree": "4ea5f8cdcd00be6cd5eba1e4076d634560be1296",
     "entries": [
       {
         "path": ".gitignore",
@@ -33,7 +33,7 @@
         "path": "assets.lock.json",
         "type": "file",
         "mode": "100644",
-        "object": "b23211ea0032548e90a3500800899a7cf4f1d12d"
+        "object": "4c4ae7b4ebdf34b8492e09ea62ebbe39353c429a"
       },
       {
         "path": "assets/fonts/NotoSansKR-OFL.txt",
@@ -1387,7 +1387,7 @@
         "path": "autoload/progress.gd",
         "type": "file",
         "mode": "100644",
-        "object": "3999622566897e094d56ed04717ea79ea344b604"
+        "object": "73f5c8e34f4b71810ef7a76f54d33a3fe1438333"
       },
       {
         "path": "autoload/progress.gd.uid",
@@ -1405,19 +1405,19 @@
         "path": "data/rooms/a1.json",
         "type": "file",
         "mode": "100644",
-        "object": "47a806334d7f12e851f805e79cd2aead3632a025"
+        "object": "c4606d3569c8bc106ec2b2a1d398c4810bf1a3fa"
       },
       {
         "path": "data/rooms/a2.json",
         "type": "file",
         "mode": "100644",
-        "object": "73651a1a2a327eefbee0610a8e8f670d6caaffcb"
+        "object": "212805d3867412b837c509938442efdb2a76f69a"
       },
       {
         "path": "data/rooms/a3.json",
         "type": "file",
         "mode": "100644",
-        "object": "6bd6a8568ee3404e832025094509d5dae7935bed"
+        "object": "dd4a6203bd02fb5757697a8824d7dd9de9d03bdd"
       },
       {
         "path": "data/rooms/a4.json",
@@ -1429,55 +1429,55 @@
         "path": "data/rooms/c1.json",
         "type": "file",
         "mode": "100644",
-        "object": "1c7e6c4898c60c87e7e07cf45adf7f2523a236d8"
+        "object": "6d147f45e27fa360bce014c6b6a36b0407daf8c9"
       },
       {
         "path": "data/rooms/c2.json",
         "type": "file",
         "mode": "100644",
-        "object": "3f3c793b9dc210ca44364574e2acefceb76d6a1f"
+        "object": "e4846a61e07a9d19c7294c542f85c1344ca91621"
       },
       {
         "path": "data/rooms/c3.json",
         "type": "file",
         "mode": "100644",
-        "object": "06f46c4d0c3883f7bc919af96bde6aa9e35c2a7c"
+        "object": "fca8d425949b82f5eb0722add35f3e237646f30e"
       },
       {
         "path": "data/rooms/f1.json",
         "type": "file",
         "mode": "100644",
-        "object": "47376b7dff8743d4efae40b716e17616ee3595f2"
+        "object": "f53cef560e7ae09f22af948120aac3795f09fc92"
       },
       {
         "path": "data/rooms/h1.json",
         "type": "file",
         "mode": "100644",
-        "object": "cc7a0a796336ce27fb97db08af56ca937cafad87"
+        "object": "593a6d2c14351076b6010ee29ed9681bde7def85"
       },
       {
         "path": "data/rooms/h2.json",
         "type": "file",
         "mode": "100644",
-        "object": "5f21e4d130863563e5949af8ea0b5d50f5aceab6"
+        "object": "3be7ee7673054a58d2f1f9ff919bd312b6020691"
       },
       {
         "path": "data/rooms/h3.json",
         "type": "file",
         "mode": "100644",
-        "object": "a5b90d9750d2e43aae80c02421f0b5a4141b3a59"
+        "object": "c90db192584259ec28df537e30ad3c889c7beae7"
       },
       {
         "path": "data/rooms/h4.json",
         "type": "file",
         "mode": "100644",
-        "object": "9cf4c6eb2685456551d1280b55db11c6af8a61e9"
+        "object": "61a82031d9eadb5d20428c117978afc2a012d7a8"
       },
       {
         "path": "data/rooms/h5.json",
         "type": "file",
         "mode": "100644",
-        "object": "fc16c19bb5425777508ec05604e5bca98f981211"
+        "object": "3c3e24f807ad75f52b1d9c9fddf9755f2d6d650d"
       },
       {
         "path": "data/rooms/index.json",
@@ -1489,13 +1489,13 @@
         "path": "data/rooms/t1.json",
         "type": "file",
         "mode": "100644",
-        "object": "5e4406777fd1b07cd7796f07cafccb9aec0f07c1"
+        "object": "e63d338d490c8b578dd8e1b5fa948b450b7fe5d0"
       },
       {
         "path": "data/rooms/t2.json",
         "type": "file",
         "mode": "100644",
-        "object": "71ca7144a73d31d824a5104539b5fc48126bb048"
+        "object": "08728fb6b7323c63f999e08f60e31b7c2e530f4d"
       },
       {
         "path": "data/rooms/t3.json",
@@ -1522,6 +1522,12 @@
         "object": "21d9883ad0e1dbe74337fcfcb0e0e9d735cfeddc"
       },
       {
+        "path": "docs/KNOWLEDGE_DESIGN.md",
+        "type": "file",
+        "mode": "100644",
+        "object": "30f61cae1bff9b4515cf28671818cc65fa8fcea2"
+      },
+      {
         "path": "docs/game-multiplayer.md",
         "type": "file",
         "mode": "100644",
@@ -1543,7 +1549,7 @@
         "path": "localization/ko.json",
         "type": "file",
         "mode": "100644",
-        "object": "0739032b66711bf79e75086b1d23693f775cfdf3"
+        "object": "6adf6c140df4ea07250a1cf30e5fbb5f514c7d0c"
       },
       {
         "path": "package.json",
@@ -1561,13 +1567,19 @@
         "path": "project.godot",
         "type": "file",
         "mode": "100644",
-        "object": "09d906ece5446bd989a56d7e42b3f730cbf5143f"
+        "object": "3826bd5d1c191b8b90d5d20f0ff3896d97389b1f"
       },
       {
         "path": "scenes/game.tscn",
         "type": "file",
         "mode": "100644",
         "object": "1d545996e1035d240e5eb96683060719331f3671"
+      },
+      {
+        "path": "scenes/mv_nights.tscn",
+        "type": "file",
+        "mode": "100644",
+        "object": "71ffceb5ff3f18166d94d49e21ecfc52ec7b1197"
       },
       {
         "path": "scenes/mv_title.tscn",
@@ -1804,10 +1816,22 @@
         "object": "69aa4c0031f722075d6e7103f7107b3871fd31e0"
       },
       {
+        "path": "scripts/mv/mv_book.gd",
+        "type": "file",
+        "mode": "100644",
+        "object": "93cca03c7d98dfa9bb6f86b3484d15e334e2bfc9"
+      },
+      {
+        "path": "scripts/mv/mv_book.gd.uid",
+        "type": "file",
+        "mode": "100644",
+        "object": "f9c92193a699c9eba0efb3d083011ae747b70640"
+      },
+      {
         "path": "scripts/mv/mv_catalog.gd",
         "type": "file",
         "mode": "100644",
-        "object": "b8ea03354d8e523a952544397a0d80a77ce36678"
+        "object": "c3cd31e50760247c0308ee47199fbf901aaf5b99"
       },
       {
         "path": "scripts/mv/mv_catalog.gd.uid",
@@ -1819,7 +1843,7 @@
         "path": "scripts/mv/mv_dialog.gd",
         "type": "file",
         "mode": "100644",
-        "object": "01dcdeb94e73318ef500d525c771e23400654724"
+        "object": "89e018373f12c4e61178ce70cd4f5c09c3979d30"
       },
       {
         "path": "scripts/mv/mv_dialog.gd.uid",
@@ -1828,10 +1852,22 @@
         "object": "4e4c76d6b8777ff81c0c06e25b9403635ea75393"
       },
       {
+        "path": "scripts/mv/mv_echo.gd",
+        "type": "file",
+        "mode": "100644",
+        "object": "cc8dff442fcef04342d80b747febf317c9ee8484"
+      },
+      {
+        "path": "scripts/mv/mv_echo.gd.uid",
+        "type": "file",
+        "mode": "100644",
+        "object": "f8735e5df830c9d9a41d8dd30033769683d39840"
+      },
+      {
         "path": "scripts/mv/mv_entities.gd",
         "type": "file",
         "mode": "100644",
-        "object": "e9505927b8e88bba711a8d01214058f50f011cea"
+        "object": "403274f3d20fe554b53e3df356d51d9fea96a644"
       },
       {
         "path": "scripts/mv/mv_entities.gd.uid",
@@ -1843,7 +1879,7 @@
         "path": "scripts/mv/mv_game.gd",
         "type": "file",
         "mode": "100644",
-        "object": "20cef75bc8da64f5ded2c4823dde8c225f69c4a1"
+        "object": "d62f18cb37b3f36b4d6d607ef1bb3b6dce779bbc"
       },
       {
         "path": "scripts/mv/mv_game.gd.uid",
@@ -1855,7 +1891,7 @@
         "path": "scripts/mv/mv_hud.gd",
         "type": "file",
         "mode": "100644",
-        "object": "9dc4a1cd8a6ae0799e76961acc0e47e687b5ea1f"
+        "object": "06b54785834861aded2e2297402b12a71d23d15f"
       },
       {
         "path": "scripts/mv/mv_hud.gd.uid",
@@ -1864,10 +1900,22 @@
         "object": "72737b393ae8d8d1e75be0a8cd45689ed4b5b612"
       },
       {
+        "path": "scripts/mv/mv_ink.gd",
+        "type": "file",
+        "mode": "100644",
+        "object": "c70373d002004a4f64f54a15522715d9bf645e47"
+      },
+      {
+        "path": "scripts/mv/mv_ink.gd.uid",
+        "type": "file",
+        "mode": "100644",
+        "object": "d4b733ce7db13e148f8b4290a58c8338d42174c2"
+      },
+      {
         "path": "scripts/mv/mv_level.gd",
         "type": "file",
         "mode": "100644",
-        "object": "21d28667eb4d92619bc2de7f940fef5339bc2e08"
+        "object": "67870b30ccd91d7e14f9963b47c277eefedb418d"
       },
       {
         "path": "scripts/mv/mv_level.gd.uid",
@@ -1879,7 +1927,7 @@
         "path": "scripts/mv/mv_map.gd",
         "type": "file",
         "mode": "100644",
-        "object": "6248be1b67772e22f32db2232fe39e939ba356f5"
+        "object": "ab0417ae2c0d6afe49061b55b3435e098c6a1422"
       },
       {
         "path": "scripts/mv/mv_map.gd.uid",
@@ -1888,10 +1936,34 @@
         "object": "c7f2e53f6f0ee6f7fc63bf943b82bcfc97415754"
       },
       {
+        "path": "scripts/mv/mv_moon.gd",
+        "type": "file",
+        "mode": "100644",
+        "object": "8829c65597fbebf11cb0a89f8923dceabe652220"
+      },
+      {
+        "path": "scripts/mv/mv_moon.gd.uid",
+        "type": "file",
+        "mode": "100644",
+        "object": "8c338d833d3728f574589c9682c2af4999860263"
+      },
+      {
+        "path": "scripts/mv/mv_nights.gd",
+        "type": "file",
+        "mode": "100644",
+        "object": "836caafe773220b03c7f81e45b847beb08166764"
+      },
+      {
+        "path": "scripts/mv/mv_nights.gd.uid",
+        "type": "file",
+        "mode": "100644",
+        "object": "c2f5b70f81fb1e9065373b6f402e081d17fb167e"
+      },
+      {
         "path": "scripts/mv/mv_player.gd",
         "type": "file",
         "mode": "100644",
-        "object": "76b8a320c77563b55bb1ba5cf3b26a8b1dc198e2"
+        "object": "66526d4695033f1c042b30de47586642803f5f6b"
       },
       {
         "path": "scripts/mv/mv_player.gd.uid",
@@ -1903,7 +1975,7 @@
         "path": "scripts/mv/mv_title.gd",
         "type": "file",
         "mode": "100644",
-        "object": "e0c688510443b0568e07ec3465f392b3d1d724f9"
+        "object": "89f4e514bfe57b0d15e18991247881282fe7092e"
       },
       {
         "path": "scripts/mv/mv_title.gd.uid",
@@ -2104,6 +2176,18 @@
         "object": "19cd525bbb8af6035768f7c30b79a14f49acf4c3"
       },
       {
+        "path": "stories/two-nights/README.md",
+        "type": "file",
+        "mode": "100644",
+        "object": "b9c9d06204158b9bd39c095932b7c8ca1e30f873"
+      },
+      {
+        "path": "stories/two-nights/index.html",
+        "type": "file",
+        "mode": "100644",
+        "object": "6e09a830ba73e35e3a63bb8d015b6eac61db437f"
+      },
+      {
         "path": "template-provenance.json",
         "type": "file",
         "mode": "100644",
@@ -2230,6 +2314,18 @@
         "object": "d87630ebb938e770532c5057b13df58d4de43261"
       },
       {
+        "path": "test/knowledge_route.gd",
+        "type": "file",
+        "mode": "100644",
+        "object": "73a5f1125d49b7823b66797b1210824a0510f9c0"
+      },
+      {
+        "path": "test/knowledge_route.gd.uid",
+        "type": "file",
+        "mode": "100644",
+        "object": "740cc51a1d4412b7cd41d66e01ebe3362e601a98"
+      },
+      {
         "path": "test/loader-language.test.mjs",
         "type": "file",
         "mode": "100644",
@@ -2248,10 +2344,22 @@
         "object": "a41d7a851e091c7635f4bf9981e37bf9b3c7a394"
       },
       {
+        "path": "test/metroidbrainia_verify.gd",
+        "type": "file",
+        "mode": "100644",
+        "object": "2c85e65ea17d91ca486def957c8cdda51f36a85f"
+      },
+      {
+        "path": "test/metroidbrainia_verify.gd.uid",
+        "type": "file",
+        "mode": "100644",
+        "object": "10fc1da99cb347e589996d7cfbb714c10747e318"
+      },
+      {
         "path": "test/mv_verify.gd",
         "type": "file",
         "mode": "100644",
-        "object": "839c0f6127aa07f6055cd10c2fdceea1bc559a8f"
+        "object": "77ab82d84bddd2fb43909eff1f6b4fc0893e357c"
       },
       {
         "path": "test/mv_verify.gd.uid",
@@ -2402,6 +2510,18 @@
         "type": "file",
         "mode": "100644",
         "object": "79d7ccee03e68b67720b5aea22a030b7b0ec408e"
+      },
+      {
+        "path": "test/two_nights.gd",
+        "type": "file",
+        "mode": "100644",
+        "object": "4bc8b7c9a6050ad9e90ede390cffa2991ad8da93"
+      },
+      {
+        "path": "test/two_nights.gd.uid",
+        "type": "file",
+        "mode": "100644",
+        "object": "ab0015ce63ff2e864bf5d034bfdc2d68169dcdd4"
       },
       {
         "path": "test/ui_contract.gd",
@@ -2587,12 +2707,12 @@
         "path": "web/loading.html",
         "type": "file",
         "mode": "100644",
-        "object": "f8ca71f47f916efe43b09af2d6b37e2d9bb4352c"
+        "object": "8037c2bde963fc03bd36fde8c91c17cc07903ebd"
       }
     ]
   },
   "build": {
-    "snapshotId": "sha256:026189186aa3db9c45426754f77ef87e1302ad37a04313240a07bcaa07ece11b",
+    "snapshotId": "sha256:9516106990aa2a8573a0ad6801da8da7f2831ab1be3cf022019f45436a65dcfe",
     "toolchain": {
       "engineVersion": "4.7.2.stable.official.ed1daf0bf",
       "engineDigest": "sha256:3fcb80f4fe794e3859360eb641d8c41d8ffe2c2e54ba1981e55a76851d5ed1f4",
@@ -2605,21 +2725,21 @@
     "profile": "release",
     "export": {
       "profile": "release",
-      "snapshotId": "sha256:026189186aa3db9c45426754f77ef87e1302ad37a04313240a07bcaa07ece11b",
+      "snapshotId": "sha256:9516106990aa2a8573a0ad6801da8da7f2831ab1be3cf022019f45436a65dcfe",
       "files": {
         "THIRD_PARTY_NOTICES.txt": "sha256:b6983b971a23bd6d489939ec9c4d346e47f21f38d4437cac16ac666386716234",
         "index.apple-touch-icon.png": "sha256:73e75f8f559e218bf0037209ab5392bdf85565a101995a0a17757fb1a94029ad",
         "index.audio.position.worklet.js": "sha256:be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
         "index.audio.worklet.js": "sha256:5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-        "index.html": "sha256:64c2801b1e3ea3a85790c660e67770157630f6803e30d4404016f39de07103e8",
+        "index.html": "sha256:456c426a8c97282e877ec9b0b4148178258159f1fe0e56a43964c75475223f6b",
         "index.icon.png": "sha256:29e828d9e930c1686e2663696018d386c0b6ef88756ff1f20109d825aa1b1d5b",
         "index.js": "sha256:cb28c2d8ffd8981888823f1b6d98cdec4e3e11adf209ad556c22878e6d51c63a",
-        "index.pck": "sha256:957529961b8459fa421244948834cf0efcf39e99f89771faf412f220262987ad",
+        "index.pck": "sha256:cce4dd27c98f01d3be2e3b73caa4a8b8567e32212aa42cdc73df7f82bc8c7962",
         "index.png": "sha256:3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e",
         "index.wasm": "sha256:fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
         "open-source-licenses.html": "sha256:cfa9124b9dc0d0fe573f34e748cc933055624cfdc386d787f0f6b01a4a812649"
       },
-      "digest": "sha256:47dc2e9b58b149eedc98aa323a0001882f304f61b3e63421d676b6e7b1b37de5"
+      "digest": "sha256:f8e6826547d6003a540d1600a9b733c5ee9b8d8d1acdce91f4742c154ee938ea"
     }
   },
   "artifacts": {
@@ -2628,17 +2748,17 @@
       "sha256": "sha256:fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0"
     },
     "pck": {
-      "path": "/manus-storage/public/game/sha256/957529961b8459fa421244948834cf0efcf39e99f89771faf412f220262987ad.pck",
-      "sha256": "sha256:957529961b8459fa421244948834cf0efcf39e99f89771faf412f220262987ad"
+      "path": "/manus-storage/public/game/sha256/cce4dd27c98f01d3be2e3b73caa4a8b8567e32212aa42cdc73df7f82bc8c7962.pck",
+      "sha256": "sha256:cce4dd27c98f01d3be2e3b73caa4a8b8567e32212aa42cdc73df7f82bc8c7962"
     }
   },
   "files": {
     "THIRD_PARTY_NOTICES.txt": "sha256:b6983b971a23bd6d489939ec9c4d346e47f21f38d4437cac16ac666386716234",
-    "game-sharing.json": "sha256:1cf171149fd3cada60083a811ebbb8cf1822d91cef0700175bd467d666f51209",
+    "game-sharing.json": "sha256:9d77c257dee6ceb81d44f6d1f997b80c8feed2b4b0078d5cd19811e4601bf622",
     "index.apple-touch-icon.png": "sha256:73e75f8f559e218bf0037209ab5392bdf85565a101995a0a17757fb1a94029ad",
     "index.audio.position.worklet.js": "sha256:be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
     "index.audio.worklet.js": "sha256:5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-    "index.html": "sha256:916143c0cdee3d4db3a32f38597a441bc78cb6c644697934a99eac4b540745f4",
+    "index.html": "sha256:b7e74a28885ecef781b6a7112ac370d0a1a53e45e5aacc11234e5625eb26f541",
     "index.icon.png": "sha256:29e828d9e930c1686e2663696018d386c0b6ef88756ff1f20109d825aa1b1d5b",
     "index.js": "sha256:cb28c2d8ffd8981888823f1b6d98cdec4e3e11adf209ad556c22878e6d51c63a",
     "index.png": "sha256:3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e",

@@ -649,6 +649,7 @@
       "license": {},
       "origin": "unknown",
       "referenceEvidence": [
+        "scripts/mv/mv_echo.gd",
         "scripts/mv/mv_entities.gd"
       ],
       "regions": [],
@@ -659,6 +660,7 @@
       "status": "present",
       "transformations": [],
       "useEvidence": [
+        "scripts/mv/mv_echo.gd",
         "scripts/mv/mv_entities.gd"
       ],
       "used": true,
@@ -781,6 +783,7 @@
       "license": {},
       "origin": "unknown",
       "referenceEvidence": [
+        "scripts/mv/mv_echo.gd",
         "scripts/mv/mv_player.gd"
       ],
       "regions": [],
@@ -791,6 +794,7 @@
       "status": "present",
       "transformations": [],
       "useEvidence": [
+        "scripts/mv/mv_echo.gd",
         "scripts/mv/mv_player.gd"
       ],
       "used": true,
@@ -803,6 +807,7 @@
       "license": {},
       "origin": "unknown",
       "referenceEvidence": [
+        "scripts/mv/mv_echo.gd",
         "scripts/mv/mv_player.gd"
       ],
       "regions": [],
@@ -813,6 +818,7 @@
       "status": "present",
       "transformations": [],
       "useEvidence": [
+        "scripts/mv/mv_echo.gd",
         "scripts/mv/mv_player.gd"
       ],
       "used": true,
@@ -848,6 +854,7 @@
       "origin": "unknown",
       "referenceEvidence": [
         "scripts/mv/mv_dialog.gd",
+        "scripts/mv/mv_echo.gd",
         "scripts/mv/mv_player.gd"
       ],
       "regions": [],
@@ -859,6 +866,7 @@
       "transformations": [],
       "useEvidence": [
         "scripts/mv/mv_dialog.gd",
+        "scripts/mv/mv_echo.gd",
         "scripts/mv/mv_player.gd"
       ],
       "used": true,
@@ -893,6 +901,7 @@
       "license": {},
       "origin": "unknown",
       "referenceEvidence": [
+        "scripts/mv/mv_echo.gd",
         "scripts/mv/mv_player.gd"
       ],
       "regions": [],
@@ -903,6 +912,7 @@
       "status": "present",
       "transformations": [],
       "useEvidence": [
+        "scripts/mv/mv_echo.gd",
         "scripts/mv/mv_player.gd"
       ],
       "used": true,
@@ -959,6 +969,7 @@
       "license": {},
       "origin": "unknown",
       "referenceEvidence": [
+        "scripts/mv/mv_echo.gd",
         "scripts/mv/mv_player.gd"
       ],
       "regions": [],
@@ -969,6 +980,7 @@
       "status": "present",
       "transformations": [],
       "useEvidence": [
+        "scripts/mv/mv_echo.gd",
         "scripts/mv/mv_player.gd"
       ],
       "used": true,
@@ -1047,6 +1059,7 @@
       "license": {},
       "origin": "unknown",
       "referenceEvidence": [
+        "scripts/mv/mv_echo.gd",
         "scripts/mv/mv_player.gd"
       ],
       "regions": [],
@@ -1057,6 +1070,7 @@
       "status": "present",
       "transformations": [],
       "useEvidence": [
+        "scripts/mv/mv_echo.gd",
         "scripts/mv/mv_player.gd"
       ],
       "used": true,
@@ -1068,10 +1082,7 @@
       "inputs": [],
       "license": {},
       "origin": "unknown",
-      "referenceEvidence": [
-        "scripts/mv/mv_catalog.gd",
-        "scripts/mv/mv_entities.gd"
-      ],
+      "referenceEvidence": [],
       "regions": [],
       "sha256": "sha256:015a0dc1c7eaa3fc7f3ae4ccf3223a3c882ecad1bb9cb8ae696c0177fc718e4c",
       "shipped": true,
@@ -1079,11 +1090,8 @@
       "source": {},
       "status": "present",
       "transformations": [],
-      "useEvidence": [
-        "scripts/mv/mv_catalog.gd",
-        "scripts/mv/mv_entities.gd"
-      ],
-      "used": true,
+      "useEvidence": [],
+      "used": false,
       "usedBy": []
     },
     "assets/fox/items/ab_climb.png": {
@@ -1092,10 +1100,7 @@
       "inputs": [],
       "license": {},
       "origin": "unknown",
-      "referenceEvidence": [
-        "scripts/mv/mv_catalog.gd",
-        "scripts/mv/mv_entities.gd"
-      ],
+      "referenceEvidence": [],
       "regions": [],
       "sha256": "sha256:9f33d9ad906dc11a7ab735eb95f08090efd6471efbaa30a82ba1f95055ee7b2d",
       "shipped": true,
@@ -1103,11 +1108,8 @@
       "source": {},
       "status": "present",
       "transformations": [],
-      "useEvidence": [
-        "scripts/mv/mv_catalog.gd",
-        "scripts/mv/mv_entities.gd"
-      ],
-      "used": true,
+      "useEvidence": [],
+      "used": false,
       "usedBy": []
     },
     "assets/fox/items/ab_dash.png": {
@@ -1116,10 +1118,7 @@
       "inputs": [],
       "license": {},
       "origin": "unknown",
-      "referenceEvidence": [
-        "scripts/mv/mv_catalog.gd",
-        "scripts/mv/mv_entities.gd"
-      ],
+      "referenceEvidence": [],
       "regions": [],
       "sha256": "sha256:059466b696f1dbc06ddd58f39486145b1d12de10f59bdebf59917c7650834a05",
       "shipped": true,
@@ -1127,11 +1126,8 @@
       "source": {},
       "status": "present",
       "transformations": [],
-      "useEvidence": [
-        "scripts/mv/mv_catalog.gd",
-        "scripts/mv/mv_entities.gd"
-      ],
-      "used": true,
+      "useEvidence": [],
+      "used": false,
       "usedBy": []
     },
     "assets/fox/items/ab_double.png": {
@@ -1140,10 +1136,7 @@
       "inputs": [],
       "license": {},
       "origin": "unknown",
-      "referenceEvidence": [
-        "scripts/mv/mv_catalog.gd",
-        "scripts/mv/mv_entities.gd"
-      ],
+      "referenceEvidence": [],
       "regions": [],
       "sha256": "sha256:8d442aba3d9d496efe7c6125485fbb651606e1e56e249f811231363bfab6e93a",
       "shipped": true,
@@ -1151,11 +1144,8 @@
       "source": {},
       "status": "present",
       "transformations": [],
-      "useEvidence": [
-        "scripts/mv/mv_catalog.gd",
-        "scripts/mv/mv_entities.gd"
-      ],
-      "used": true,
+      "useEvidence": [],
+      "used": false,
       "usedBy": []
     },
     "assets/fox/items/letter.png": {
@@ -2507,9 +2497,9 @@
         ]
       }
     ],
-    "pckSha256": "sha256:957529961b8459fa421244948834cf0efcf39e99f89771faf412f220262987ad",
+    "pckSha256": "sha256:cce4dd27c98f01d3be2e3b73caa4a8b8567e32212aa42cdc73df7f82bc8c7962",
     "profile": "release",
-    "sourceFingerprint": "sha256:b25d5e8aaf823e65f3c4a9adf040c911b50171588819bd0c67355e4b47c1716f"
+    "sourceFingerprint": "sha256:174af7cb1a576f9db2d2821417c09625514397af9073c4ec3376c14b55ac2d7a"
   },
   "procedures": {},
   "summary": {
@@ -2544,7 +2534,7 @@
       "downloaded": 0,
       "retained": 110,
       "shipped": 110,
-      "used": 74
+      "used": 70
     },
     "origins": {
       "ai": {
@@ -2580,7 +2570,7 @@
       "unknown": {
         "retained": 68,
         "shipped": 68,
-        "used": 68
+        "used": 64
       }
     },
     "packs": {

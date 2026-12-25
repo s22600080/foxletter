@@ -148,5 +148,12 @@
   ],
   "has_checkpoint": true,
   "letter_id": "l1",
-  "boss_id": ""
+  "boss_id": "",
+  "chalk": [
+    {
+      "k": "bell_dark",
+      "tx": 22.0,
+      "ty": 13.5
+    }
+  ]
 }

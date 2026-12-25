@@ -15,7 +15,10 @@ var _tile_tex: Texture2D
 var _terrain_draw: Node2D
 var _ghost_bodies: Array[StaticBody2D] = []
 var _ghost_rects: Array[Rect2] = []
+var _ghost_plat_rects: Array[Rect2] = []
+var _chalk_marks: Array[Dictionary] = []
 var _ghost_draw: Node2D
+var _chalk_draw: Node2D
 var _seal_body: StaticBody2D
 var _seal_rects: Array[Rect2] = []
 var _seal_draw: Node2D
@@ -37,6 +40,8 @@ func build_room(data: Dictionary, candle_lit: bool) -> void:
 	exit_zones.clear()
 	_ghost_bodies.clear()
 	_ghost_rects.clear()
+	_ghost_plat_rects.clear()
+	_chalk_marks.clear()
 	_seal_rects.clear()
 
 	# 1. Backdrop (covers full room smoothly)
@@ -88,6 +93,15 @@ func build_room(data: Dictionary, candle_lit: bool) -> void:
 	_props_draw.z_index = -10
 	_props_draw.draw.connect(_draw_props)
 	add_child(_props_draw)
+
+	# Hidden moonlight chalk diagrams (only glowing when candle is OFF)
+	for cm: Variant in data.get("chalk", []):
+		if cm is Dictionary:
+			_chalk_marks.append(cm)
+	_chalk_draw = Node2D.new()
+	_chalk_draw.z_index = -1
+	_chalk_draw.draw.connect(_draw_chalk)
+	add_child(_chalk_draw)
 
 	# 2. Solid terrain collisions & seamless tiled visuals
 	var tile_path: String = MvCatalog.ZONE_TILE.get(zone, MvCatalog.ZONE_TILE["woods"])
@@ -161,6 +175,26 @@ func build_room(data: Dictionary, candle_lit: bool) -> void:
 		add_child(gb)
 		_ghost_bodies.append(gb)
 
+	# 5b. Moonlight Ghost Platforms (layer 5 -> bit 16: intangible when LIT, walkable steps when DARK)
+	var gplat_body := StaticBody2D.new()
+	gplat_body.name = "GhostPlatforms"
+	gplat_body.collision_layer = 16
+	gplat_body.collision_mask = 0
+	add_child(gplat_body)
+	for gp: Variant in data.get("ghost_platform", []):
+		if not gp is Array or gp.size() < 3:
+			continue
+		var gprect := Rect2(float(gp[0]) * T, float(gp[1]) * T, float(gp[2]) * T, 18.0)
+		_ghost_plat_rects.append(gprect)
+		var col := CollisionShape2D.new()
+		var box := RectangleShape2D.new()
+		box.size = gprect.size
+		col.shape = box
+		col.position = gprect.get_center()
+		col.one_way_collision = true
+		col.one_way_collision_margin = 6.0
+		gplat_body.add_child(col)
+
 	_ghost_draw = Node2D.new()
 	_ghost_draw.z_index = 2
 	_ghost_draw.draw.connect(_draw_ghost_walls)
@@ -206,6 +240,8 @@ func set_candle_lit(lit: bool) -> void:
 		_bg_sprite.modulate = Color(0.86, 0.82, 0.90, 1.0) if lit else Color(0.54, 0.64, 0.86, 1.0)
 	if is_instance_valid(_ghost_draw):
 		_ghost_draw.queue_redraw()
+	if is_instance_valid(_chalk_draw):
+		_chalk_draw.queue_redraw()
 
 
 func set_boss_locked(locked: bool) -> void:
@@ -237,8 +273,10 @@ func check_spikes(player_pos: Vector2) -> bool:
 
 func _process(delta: float) -> void:
 	_time += delta
-	if is_instance_valid(_ghost_draw) and not _ghost_rects.is_empty():
+	if is_instance_valid(_ghost_draw) and (not _ghost_rects.is_empty() or not _ghost_plat_rects.is_empty()):
 		_ghost_draw.queue_redraw()
+	if is_instance_valid(_chalk_draw) and not _chalk_marks.is_empty():
+		_chalk_draw.queue_redraw()
 	if is_instance_valid(_props_draw):
 		_props_draw.queue_redraw()
 
@@ -316,6 +354,86 @@ func _draw_ghost_walls() -> void:
 			# Candle OFF -> shimmering passable spectral mist!
 			_ghost_draw.draw_rect(rect, Color(0.45, 0.74, 1.0, 0.14 + 0.08 * pulse))
 			_ghost_draw.draw_rect(rect, Color(0.70, 0.90, 1.0, 0.45), false, 2.0)
+
+	# Moonlight Ghost Platforms: whisper-faint dust when LIT, solid glowing silver steps when DARK!
+	for prect: Rect2 in _ghost_plat_rects:
+		var pulse := 0.5 + 0.5 * sin(_time * 3.8 + prect.position.x * 0.01)
+		if _candle_lit:
+			_ghost_draw.draw_dashed_line(prect.position + Vector2(4, 9), Vector2(prect.end.x - 4, prect.position.y + 9), Color(0.70, 0.85, 1.0, 0.14 + 0.06 * pulse), 2.0, 10.0)
+			var dots := maxi(2, int(prect.size.x / 52.0))
+			for i in dots:
+				var u := (float(i) + 0.5) / float(dots)
+				var dp := Vector2(lerpf(prect.position.x + 12.0, prect.end.x - 12.0, u), prect.position.y + 6.0 + sin(_time * 2.4 + i) * 3.0)
+				_ghost_draw.draw_circle(dp, 2.2, Color(0.76, 0.90, 1.0, 0.22 + 0.12 * pulse))
+		else:
+			_ghost_draw.draw_rect(prect, Color(0.24, 0.42, 0.68, 0.84 + 0.08 * pulse))
+			_ghost_draw.draw_rect(Rect2(prect.position, Vector2(prect.size.x, 5.0)), Color(0.84, 0.96, 1.0, 0.95))
+			_ghost_draw.draw_rect(prect, Color(0.66, 0.88, 1.0, 0.92), false, 2.5)
+			var dots := maxi(2, int(prect.size.x / 44.0))
+			for i in dots:
+				var u := (float(i) + 0.5) / float(dots)
+				var dp := Vector2(lerpf(prect.position.x + 10.0, prect.end.x - 10.0, u), prect.position.y - 4.0 - absf(sin(_time * 2.6 + i)) * 8.0)
+				_ghost_draw.draw_circle(dp, 2.6, Color(0.86, 0.96, 1.0, 0.65))
+
+
+func _draw_chalk() -> void:
+	if _chalk_marks.is_empty():
+		return
+	var pulse := 0.5 + 0.5 * sin(_time * 2.8)
+	var a := 0.04 if _candle_lit else (0.72 + 0.14 * pulse)
+	var col := Color(0.84, 0.94, 1.0, a)
+	var dim := Color(0.66, 0.82, 0.98, a * 0.65)
+	for cm: Dictionary in _chalk_marks:
+		var c := MvCatalog.tile_to_world(float(cm.get("tx", 10.0)), float(cm.get("ty", 10.0)))
+		var kind := str(cm.get("k", ""))
+		match kind:
+			"dark_door_hint":
+				_chalk_unlit_candle(c + Vector2(-42, 10), col)
+				_chalk_draw.draw_dashed_line(c + Vector2(-18, 22), c + Vector2(18, -14), col, 2.5, 6.0)
+				_chalk_draw.draw_arc(c + Vector2(40, -14), 16.0, PI, TAU, 16, col, 2.5, true)
+				_chalk_draw.draw_line(c + Vector2(24, -14), c + Vector2(24, 14), col, 2.5)
+				_chalk_draw.draw_line(c + Vector2(56, -14), c + Vector2(56, 14), col, 2.5)
+			"chime_2_4":
+				_chalk_unlit_candle(c + Vector2(-62, 4), col)
+				if not _candle_lit:
+					MvMoon.draw(_chalk_draw, c + Vector2(-18, 0), 14.0, 2, col)
+					_chalk_draw.draw_line(c + Vector2(4, 0), c + Vector2(22, 0), col, 2.5)
+					_chalk_draw.draw_polyline(PackedVector2Array([c + Vector2(15, -6), c + Vector2(22, 0), c + Vector2(15, 6)]), col, 2.5, true)
+					MvMoon.draw(_chalk_draw, c + Vector2(46, 0), 14.0, 4, col)
+				else:
+					_chalk_draw.draw_arc(c + Vector2(-18, 0), 14.0, 0.0, TAU, 16, dim, 1.5)
+					_chalk_draw.draw_arc(c + Vector2(46, 0), 14.0, 0.0, TAU, 16, dim, 1.5)
+			"mirror_hide":
+				_chalk_unlit_candle(c + Vector2(-58, 4), col)
+				_chalk_draw.draw_arc(c + Vector2(-12, 0), 14.0, 0.0, TAU, 20, col, 2.2, true)
+				_chalk_draw.draw_circle(c + Vector2(-12, 0), 4.5, col)
+				_chalk_draw.draw_line(c + Vector2(10, 0), c + Vector2(26, 0), col, 2.2)
+				_chalk_draw.draw_polyline(PackedVector2Array([c + Vector2(20, -5), c + Vector2(26, 0), c + Vector2(20, 5)]), col, 2.2, true)
+				_chalk_draw.draw_arc(c + Vector2(52, -4), 14.0, 0.2, PI - 0.2, 16, col, 2.8, true)
+			"teacup_rule":
+				_chalk_draw.draw_line(c + Vector2(-24, -46), c + Vector2(-24, -18), col, 2.2)
+				_chalk_draw.draw_rect(Rect2(c + Vector2(-38, -18), Vector2(28, 22)), col, false, 2.4)
+				_chalk_draw.draw_polyline(PackedVector2Array([c + Vector2(-32, -32), c + Vector2(-22, -26), c + Vector2(-28, -20)]), Color(1.0, 0.90, 0.62, a), 2.5)
+				_chalk_draw.draw_arc(c + Vector2(26, 0), 22.0, -PI * 0.75, PI * 0.2, 18, col, 2.4, true)
+				_chalk_draw.draw_polyline(PackedVector2Array([c + Vector2(8, -18), c + Vector2(10, -8), c + Vector2(20, -10)]), col, 2.4)
+			"knight_rule":
+				_chalk_draw.draw_rect(Rect2(c + Vector2(-46, -24), Vector2(18, 48)), col, false, 2.5)
+				_chalk_draw.draw_polyline(PackedVector2Array([c + Vector2(-44, -6), c + Vector2(-34, 2), c + Vector2(-40, 12)]), col, 2.2)
+				_chalk_draw.draw_circle(c + Vector2(-14, 0), 7.0, Color(1.0, 0.85, 0.55, a))
+				_chalk_draw.draw_line(c + Vector2(40, 0), c + Vector2(-2, 0), col, 2.8)
+				_chalk_draw.draw_polyline(PackedVector2Array([c + Vector2(6, -8), c + Vector2(-2, 0), c + Vector2(6, 8)]), col, 2.8)
+			"bell_dark":
+				_chalk_unlit_candle(c + Vector2(-56, 6), col)
+				for i in 5:
+					var bx := c.x - 24.0 + i * 20.0
+					_chalk_draw.draw_arc(Vector2(bx, c.y + 4.0), 6.0, PI, TAU, 10, col, 2.0)
+					_chalk_draw.draw_line(Vector2(bx - 6.0, c.y + 4.0), Vector2(bx + 6.0, c.y + 4.0), col, 2.0)
+
+
+func _chalk_unlit_candle(p: Vector2, col: Color) -> void:
+	_chalk_draw.draw_rect(Rect2(p + Vector2(-5, -8), Vector2(10, 22)), col, false, 2.2)
+	_chalk_draw.draw_line(p + Vector2(0, -14), p + Vector2(0, -8), col, 2.0)
+	_chalk_draw.draw_line(p + Vector2(-10, -22), p + Vector2(10, -8), col, 2.2)
 
 
 func _draw_seals() -> void:

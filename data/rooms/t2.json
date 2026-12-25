@@ -97,6 +97,11 @@
       12,
       10,
       4
+    ],
+    [
+      26,
+      11,
+      10
     ]
   ],
   "spikes": [
@@ -156,9 +161,49 @@
       "t": "imp",
       "tx": 34.0,
       "ty": 17.0
+    },
+    {
+      "t": "mini_bell",
+      "phase": 0,
+      "tx": 27.6,
+      "ty": 10.0
+    },
+    {
+      "t": "mini_bell",
+      "phase": 2,
+      "tx": 29.2,
+      "ty": 10.0
+    },
+    {
+      "t": "mini_bell",
+      "phase": 4,
+      "tx": 30.8,
+      "ty": 10.0
+    },
+    {
+      "t": "chime_door",
+      "id": "attic_tower",
+      "tx": 34.2,
+      "ty": 11.0,
+      "seq": [
+        2,
+        4
+      ],
+      "to": "h3",
+      "spawn": [
+        34.5,
+        14.0
+      ]
     }
   ],
   "has_checkpoint": false,
   "letter_id": "l4",
-  "boss_id": ""
+  "boss_id": "",
+  "chalk": [
+    {
+      "k": "chime_2_4",
+      "tx": 29.5,
+      "ty": 6.8
+    }
+  ]
 }

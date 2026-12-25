@@ -63,9 +63,11 @@ var _wall_lock := 0.0
 var _was_on_floor := false
 var _anim_time := 0.0
 var _last_safe_pos := Vector2.ZERO
+var _still_time := 0.0
 
 var _sprite: Sprite2D
 var _slash: Node2D
+var _hide_ring: Node2D
 var _slash_timer := 0.0
 var _slash_facing := 1
 var _lantern_glow: Sprite2D
@@ -132,6 +134,11 @@ func _ready() -> void:
 	_slash.draw.connect(_draw_slash)
 	add_child(_slash)
 
+	_hide_ring = Node2D.new()
+	_hide_ring.z_index = -1
+	_hide_ring.draw.connect(_draw_hide_ring)
+	add_child(_hide_ring)
+
 	refresh_tuning()
 	sync_max_hp(true)
 	apply_candle_collision(Progress.candle_lit)
@@ -175,14 +182,16 @@ func place_at(pos: Vector2) -> void:
 	_dash_timer = 0.0
 	_hurt_timer = 0.0
 	_wall_lock = 0.0
+	_still_time = 0.0
 
 
 func apply_candle_collision(lit: bool) -> void:
-	# Layer 4 (bit 8) = GhostWall. Solid when candle is ON; passable when candle is OFF.
+	# Layer 4 (bit 8) = GhostWall (solid when ON, mist when OFF).
+	# Layer 5 (bit 16) = GhostPlatform (mist when ON, walkable moonlight steps when OFF).
 	if lit:
 		collision_mask = 1 | 8
 	else:
-		collision_mask = 1
+		collision_mask = 1 | 16
 	if is_instance_valid(_lantern_glow):
 		_update_lantern_glow()
 
@@ -247,6 +256,7 @@ func take_damage(amount: int, from_x: float, spike_reset: bool = false) -> bool:
 	_invuln = INVULN_DURATION
 	_hurt_timer = 0.24
 	_dash_timer = 0.0
+	_still_time = 0.0
 	var dir := 1 if global_position.x >= from_x else -1
 	velocity = Vector2(dir * 290.0, -340.0)
 	GameAudio.play(&"hurt")
@@ -262,6 +272,16 @@ func take_damage(amount: int, from_x: float, spike_reset: bool = false) -> bool:
 
 func is_invulnerable() -> bool:
 	return _invuln > 0.0
+
+
+## True when the candle is extinguished and the fox has stayed completely still on solid ground.
+## Used by the Hide-and-Seek rule (watching mirrors, ghosts, crows, and the Witch).
+func is_hiding() -> bool:
+	return (not Progress.candle_lit) and _still_time >= 0.85
+
+
+func hide_ratio() -> float:
+	return clampf(_still_time / 0.85, 0.0, 1.0) if not Progress.candle_lit else 0.0
 
 
 func _physics_process(delta: float) -> void:
@@ -357,6 +377,10 @@ func _physics_process(delta: float) -> void:
 
 	_was_on_floor = is_on_floor()
 	move_and_slide()
+	if (not Progress.candle_lit) and is_on_floor() and absf(velocity.x) < 12.0 and _attack_timer <= 0.0 and _dash_timer <= 0.0 and _hurt_timer <= 0.0:
+		_still_time = minf(3.0, _still_time + delta)
+	else:
+		_still_time = 0.0
 	_update_visuals()
 
 
@@ -394,8 +418,15 @@ func _update_visuals() -> void:
 
 	if _invuln > 0.0 and _dash_timer <= 0.0:
 		_sprite.modulate.a = 0.45 if int(_anim_time * 18.0) % 2 == 0 else 1.0
+		_sprite.modulate.r = 1.0
+		_sprite.modulate.g = 1.0
+		_sprite.modulate.b = 1.0
+	elif is_hiding():
+		_sprite.modulate = Color(0.76, 0.88, 1.0, 0.62)
 	else:
-		_sprite.modulate.a = 1.0
+		_sprite.modulate = Color.WHITE
+	if is_instance_valid(_hide_ring):
+		_hide_ring.queue_redraw()
 	_update_lantern_glow()
 
 
@@ -422,3 +453,16 @@ func _draw_slash() -> void:
 	var col := Color(1.0, 0.88, 0.62, 0.85 * t) if Progress.candle_lit else Color(0.66, 0.86, 1.0, 0.9 * t)
 	_slash.draw_arc(c, 46.0, start_a, end_a, 18, col, 9.0 * t, true)
 	_slash.draw_arc(c, 36.0, start_a + 0.15, end_a - 0.15, 16, Color(1.0, 0.97, 0.9, 0.95 * t), 4.0 * t, true)
+
+
+func _draw_hide_ring() -> void:
+	var r := hide_ratio()
+	if r <= 0.18:
+		return
+	var k := clampf((r - 0.18) / 0.82, 0.0, 1.0)
+	var center := Vector2(0.0, -34.0)
+	var rad := lerpf(54.0, 38.0, k) + (2.0 * sin(_anim_time * 3.0) if k >= 1.0 else 0.0)
+	var col := Color(0.68, 0.86, 1.0, 0.18 + 0.40 * k)
+	_hide_ring.draw_arc(center, rad, 0.0, TAU, 32, col, 2.2, true)
+	if k >= 1.0:
+		_hide_ring.draw_circle(center, 34.0, Color(0.55, 0.78, 1.0, 0.10))

@@ -120,9 +120,45 @@
       "t": "doll",
       "tx": 25.0,
       "ty": 21.0
+    },
+    {
+      "t": "secret_door",
+      "id": "woods_cellar",
+      "tx": 5.5,
+      "ty": 12.0,
+      "to": "a3",
+      "spawn": [
+        5.5,
+        9.0
+      ]
+    },
+    {
+      "t": "page",
+      "id": "p4",
+      "tx": 13.0,
+      "ty": 17.0
     }
   ],
   "has_checkpoint": true,
   "letter_id": "",
-  "boss_id": ""
+  "boss_id": "",
+  "ghost_platform": [
+    [
+      3,
+      12,
+      5
+    ],
+    [
+      7,
+      15,
+      3
+    ]
+  ],
+  "chalk": [
+    {
+      "k": "dark_door_hint",
+      "tx": 9.0,
+      "ty": 14.0
+    }
+  ]
 }

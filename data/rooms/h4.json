@@ -89,9 +89,21 @@
       "tx": 29.0,
       "ty": 21.0,
       "echo": "double"
+    },
+    {
+      "t": "chandelier",
+      "tx": 20.0,
+      "ty": 9.8
     }
   ],
   "has_checkpoint": false,
   "letter_id": "",
-  "boss_id": "teacup_lady"
+  "boss_id": "teacup_lady",
+  "chalk": [
+    {
+      "k": "teacup_rule",
+      "tx": 20.0,
+      "ty": 15.8
+    }
+  ]
 }

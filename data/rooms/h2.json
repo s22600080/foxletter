@@ -135,9 +135,22 @@
       "t": "doll",
       "tx": 32.0,
       "ty": 21.0
+    },
+    {
+      "t": "page",
+      "id": "p3",
+      "tx": 15.0,
+      "ty": 8.0
     }
   ],
   "has_checkpoint": true,
   "letter_id": "",
-  "boss_id": ""
+  "boss_id": "",
+  "chalk": [
+    {
+      "k": "teacup_rule",
+      "tx": 25.0,
+      "ty": 11.5
+    }
+  ]
 }

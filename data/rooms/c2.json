@@ -89,9 +89,26 @@
       "tx": 29.0,
       "ty": 21.0,
       "echo": "candle"
+    },
+    {
+      "t": "knight_pillar",
+      "tx": 7.5,
+      "ty": 21.0
+    },
+    {
+      "t": "knight_pillar",
+      "tx": 32.5,
+      "ty": 21.0
     }
   ],
   "has_checkpoint": false,
   "letter_id": "",
-  "boss_id": "pendulum_knight"
+  "boss_id": "pendulum_knight",
+  "chalk": [
+    {
+      "k": "knight_rule",
+      "tx": 20.0,
+      "ty": 18.0
+    }
+  ]
 }

@@ -5,6 +5,7 @@ class_name MvHud
 
 signal pause_pressed
 signal map_pressed
+signal book_pressed
 signal touch_jump
 signal touch_attack
 signal touch_dash
@@ -33,6 +34,7 @@ var _btn_jump: Button
 var _btn_attack: Button
 var _btn_dash: Button
 var _btn_candle: Button
+var _book_btn: Button
 var _map_btn: Button
 var _pause_btn: Button
 
@@ -94,6 +96,10 @@ func _build_ui() -> void:
 	tr.name = "TopRightButtons"
 	tr.add_theme_constant_override("separation", 10)
 	_root.add_child(tr)
+
+	_book_btn = _hud_btn(I18n.t("hud.book") + " (B)")
+	_book_btn.pressed.connect(func(): book_pressed.emit())
+	tr.add_child(_book_btn)
 
 	_map_btn = _hud_btn(I18n.t("hud.map") + " (M)")
 	_map_btn.pressed.connect(func(): map_pressed.emit())
@@ -177,6 +183,7 @@ func bind_touch_input(touch: Node) -> void:
 	touch.action_buttons[_btn_attack] = func(): touch_attack.emit()
 	touch.action_buttons[_btn_dash] = func(): touch_dash.emit()
 	touch.action_buttons[_btn_candle] = func(): touch_candle.emit()
+	touch.excluded_controls.append(_book_btn)
 	touch.excluded_controls.append(_map_btn)
 	touch.excluded_controls.append(_pause_btn)
 
@@ -270,6 +277,10 @@ func refresh_progress() -> void:
 			col.add_child(moon)
 		slot.add_child(col)
 		_letters_box.add_child(slot)
+
+	if is_instance_valid(_book_btn):
+		var pc := Progress.page_count()
+		_book_btn.text = "%s %d/%d (B)" % [I18n.t("hud.book"), pc, Progress.PAGE_ORDER.size()] if pc > 0 else I18n.t("hud.book") + " (B)"
 
 	_refresh_touch()
 	_layout()

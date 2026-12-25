@@ -1,5 +1,5 @@
 extends Control
-## Dark fairytale Metroidvania title screen for "여우와 잊힌 글자".
+## Dark fairytale title screen for "여우와 잊힌 글자".
 
 const STYLE := preload("res://scripts/menu_style.gd")
 const SETTINGS_SCRIPT := preload("res://scripts/settings_panel.gd")

@@ -98,18 +98,13 @@ func _run() -> void:
 		await physics_frame
 	_assert(player.global_position.y < y_before - 10.0, "Jump must lift player upward")
 
-	# Test dash blocked before unlock, works after unlock
-	var vx_no_dash: float = player.velocity.x
-	player.trigger_dash_input()
-	_assert(absf(player.velocity.x - vx_no_dash) < 1.0, "Dash must not fire before unlock")
-	progress.unlock_ability("dash")
+	# Every action works from the first minute: a new game carries no locks at all
 	player.facing = 1
 	player.trigger_dash_input()
-	_assert(player.velocity.x > 500.0, "Dash must propel player horizontally once unlocked")
+	_assert(player.velocity.x > 500.0, "Dash must work in a brand new game")
 
 	# Test Black Candle ghost wall collision mask toggle (layer 4 -> bit 8)
 	_assert((player.collision_mask & 8) != 0, "GhostWall mask must be ON while candle is lit")
-	progress.unlock_ability("candle")
 	player.trigger_candle_input()
 	_assert(not progress.candle_lit, "Candle toggle must turn candle OFF")
 	_assert((player.collision_mask & 8) == 0, "GhostWall mask must be OFF while candle is extinguished")
@@ -141,11 +136,40 @@ func _run() -> void:
 	world_map.close_map()
 	_assert(not world_map.is_open and not paused, "World map closes and resumes tree")
 
+	# Knowing is the only key: collecting all letters is not enough for the true ending
 	for lid: String in progress.LETTER_ORDER:
-		progress.collect_letter(lid)
-	_assert(progress.letter_count() == 5, "All 5 forgotten letters collected")
+		progress.hear_letter(lid)
+	_assert(progress.letter_count() == 5, "All 5 letters heard")
+	_assert(not progress.record_ending(), "Hearing letters alone must not give the true ending")
+
+	# A new game with an empty journal can sing the song in the first room right away
+	progress.reset_new_game()
+	game._load_room("a1", catalog.tile_to_world(5.5, 21.0))
+	await physics_frame
+	var ring := func(phase: int) -> void:
+		for b: Dictionary in entities.bells:
+			if int(b.phase) == phase:
+				entities.on_player_attack(Rect2(b.pos.x - 30.0, b.pos.y - 10.0, 60.0, 20.0), 1)
+	_assert(entities.bells.size() == 5, "Five bells hang in the first room")
+	for ph: int in progress.song_phases():
+		ring.call(ph)
+	_assert(not progress.lullaby_sung, "The song must not count while the candle is lit")
+	player.trigger_candle_input()
+	for ph: int in [0, 1, 2, 3, 4]:
+		ring.call(ph)
+	_assert(not progress.lullaby_sung, "A wrong order must not open the gate")
+	for ph: int in progress.song_phases():
+		ring.call(ph)
+	_assert(progress.lullaby_sung, "The right order in the dark must open the gate")
+	game._load_room("f1", catalog.tile_to_world(20.0, 21.0))
+	await physics_frame
+	entities.step(0.05, player)
+	_assert(entities.boss.asleep and not entities.boss.started, "The witch sleeps after the lullaby")
+	_assert(entities.sister_obj.node.visible, "The sister can be reached while the witch sleeps")
 	var is_true: bool = progress.record_ending()
-	_assert(is_true and progress.true_ending, "5 letters must unlock true ending")
+	_assert(is_true and progress.true_ending, "Singing the whole lullaby gives the true ending")
+	progress.hear_letter("l3")
+	progress.mark_boss_defeated("teacup_lady")
 	dialog.open_ending(is_true)
 	await process_frame
 	_assert(dialog.is_open and dialog._ending_quote.text == "“찾았다, 언니.”", "Ending displays iconic sister line")
@@ -154,15 +178,15 @@ func _run() -> void:
 	# 6. Save dictionary roundtrip
 	var snap: Dictionary = progress.to_dict()
 	progress.reset_new_game()
-	_assert(progress.letter_count() == 0 and not progress.has_ability("candle"), "Reset clears progress")
+	_assert(progress.letter_count() == 0 and not progress.lullaby_sung, "Reset clears progress")
 	progress.from_dict(snap)
-	_assert(progress.letter_count() == 5 and progress.has_ability("candle") and progress.is_boss_defeated("teacup_lady"), "Save roundtrip restores full state")
+	_assert(progress.has_letter("l3") and not progress.lullaby_sung and progress.is_boss_defeated("teacup_lady"), "Save roundtrip restores full state")
 
 	game.queue_free()
 	await process_frame
 
 	if _fails.is_empty():
-		print("[PASS] mv_verify: 16 rooms, abilities, candle ghost-wall, boss combat, map, true ending, save roundtrip verified")
+		print("[PASS] mv_verify: 16 rooms, open actions, bell song, candle ghost-wall, boss combat, map, true ending, save roundtrip verified")
 		quit(0)
 	else:
 		print("[FAIL] %d checks failed" % _fails.size())

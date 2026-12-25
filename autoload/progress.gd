@@ -1,5 +1,7 @@
 extends Node
-## Persistent Metroidvania progress store (abilities, letters, rooms, checkpoints, bosses).
+## Persistent store for rooms, checkpoints, bosses and the journal of heard letters.
+## Nothing here unlocks movement: every action works from the first minute. What opens the
+## game is what the player knows, so a finished player can reach the true ending right away.
 
 signal progress_changed
 
@@ -12,13 +14,13 @@ const LETTER_GLYPHS := {
 	"l5": "요",
 }
 const LETTER_ORDER := ["l1", "l2", "l3", "l4", "l5"]
-const ABILITY_ORDER := ["dash", "double", "climb", "candle"]
+const LETTER_PHASE := {"l1": 4, "l2": 1, "l3": 3, "l4": 0, "l5": 2}
+const BASE_HP_BONUS := 1
 
 var persistence_enabled := true
 var started := false
 var intro_seen := false
-var abilities: Dictionary = {}
-var letters: Dictionary = {}
+var heard: Array[String] = []
 var bosses: Dictionary = {}
 var visited: Dictionary = {}
 var checkpoint_room := "a1"
@@ -28,6 +30,8 @@ var deaths := 0
 var play_seconds := 0.0
 var finished := false
 var true_ending := false
+## Lives only for this sitting: the song has to be known, not saved.
+var lullaby_sung := false
 
 
 func _ready() -> void:
@@ -39,8 +43,8 @@ func _ready() -> void:
 func _reset_fields() -> void:
 	started = false
 	intro_seen = false
-	abilities = {"dash": false, "double": false, "climb": false, "candle": false}
-	letters = {"l1": false, "l2": false, "l3": false, "l4": false, "l5": false}
+	heard = []
+	lullaby_sung = false
 	bosses = {"teacup_lady": false, "pendulum_knight": false, "witch": false}
 	visited = {"a1": true}
 	checkpoint_room = "a1"
@@ -63,46 +67,34 @@ func reset_new_game() -> void:
 	progress_changed.emit()
 
 
-func has_ability(id: String) -> bool:
-	return bool(abilities.get(id, false))
-
-
-func unlock_ability(id: String) -> bool:
-	if not abilities.has(id) or abilities[id]:
-		return false
-	abilities[id] = true
-	save()
-	progress_changed.emit()
-	return true
-
-
-func ability_count() -> int:
-	var n := 0
-	for k: String in ABILITY_ORDER:
-		if has_ability(k):
-			n += 1
-	return n
-
-
 func has_letter(id: String) -> bool:
-	return bool(letters.get(id, false))
+	return heard.has(id)
 
 
-func collect_letter(id: String) -> bool:
-	if not letters.has(id) or letters[id]:
+## Writes a letter into the journal. The journal only reminds the player; it opens nothing.
+func hear_letter(id: String) -> bool:
+	if not LETTER_GLYPHS.has(id) or heard.has(id):
 		return false
-	letters[id] = true
+	heard.append(id)
 	save()
 	progress_changed.emit()
 	return true
+
+
+func letter_phase(id: String) -> int:
+	return int(LETTER_PHASE.get(id, 0))
+
+
+## The bell order that sings 달님도 자요. Never shown to the player.
+func song_phases() -> Array[int]:
+	var out: Array[int] = []
+	for id: String in LETTER_ORDER:
+		out.append(letter_phase(id))
+	return out
 
 
 func letter_count() -> int:
-	var n := 0
-	for k: String in LETTER_ORDER:
-		if has_letter(k):
-			n += 1
-	return n
+	return heard.size()
 
 
 func glyph_for(id: String) -> String:
@@ -149,8 +141,6 @@ func set_checkpoint(room_id: String, pos: Vector2) -> void:
 
 
 func toggle_candle() -> bool:
-	if not has_ability("candle"):
-		return false
 	candle_lit = not candle_lit
 	progress_changed.emit()
 	return true
@@ -161,7 +151,7 @@ func max_hp() -> int:
 	var tuning := get_node_or_null("/root/TuningStore")
 	if tuning != null and tuning.has_method("get_value"):
 		base = clampi(roundi(float(tuning.get_value("player_max_hp"))), 3, 7)
-	return base + int(letter_count() / 2)
+	return base + BASE_HP_BONUS
 
 
 func record_death() -> void:
@@ -171,7 +161,7 @@ func record_death() -> void:
 
 func record_ending() -> bool:
 	finished = true
-	var is_true := letter_count() >= LETTER_ORDER.size()
+	var is_true := lullaby_sung
 	if is_true:
 		true_ending = true
 	save()
@@ -184,8 +174,7 @@ func to_dict() -> Dictionary:
 		"version": 1,
 		"started": started,
 		"intro_seen": intro_seen,
-		"abilities": abilities.duplicate(true),
-		"letters": letters.duplicate(true),
+		"heard": heard.duplicate(),
 		"bosses": bosses.duplicate(true),
 		"visited": visited.duplicate(true),
 		"checkpoint_room": checkpoint_room,
@@ -202,12 +191,14 @@ func from_dict(data: Dictionary) -> void:
 	_reset_fields()
 	started = bool(data.get("started", false))
 	intro_seen = bool(data.get("intro_seen", false))
-	if data.get("abilities") is Dictionary:
-		for k: String in ABILITY_ORDER:
-			abilities[k] = bool(data.abilities.get(k, false))
-	if data.get("letters") is Dictionary:
+	if data.get("heard") is Array:
+		for k: Variant in data.heard:
+			if LETTER_GLYPHS.has(str(k)) and not heard.has(str(k)):
+				heard.append(str(k))
+	elif data.get("letters") is Dictionary:  # saves made before the journal existed
 		for k: String in LETTER_ORDER:
-			letters[k] = bool(data.letters.get(k, false))
+			if bool(data.letters.get(k, false)):
+				heard.append(k)
 	if data.get("bosses") is Dictionary:
 		for k: String in bosses.keys():
 			bosses[k] = bool(data.bosses.get(k, false))
@@ -222,7 +213,7 @@ func from_dict(data: Dictionary) -> void:
 	var cp: Variant = data.get("checkpoint_pos", [180.0, 1008.0])
 	if cp is Array and cp.size() >= 2:
 		checkpoint_pos = Vector2(float(cp[0]), float(cp[1]))
-	candle_lit = bool(data.get("candle_lit", true)) if has_ability("candle") else true
+	candle_lit = bool(data.get("candle_lit", true))
 	deaths = int(data.get("deaths", 0))
 	play_seconds = float(data.get("play_seconds", 0.0))
 	finished = bool(data.get("finished", false))

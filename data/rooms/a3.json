@@ -113,7 +113,7 @@
   },
   "entities": [
     {
-      "t": "ability",
+      "t": "echo",
       "id": "dash",
       "tx": 20.0,
       "ty": 11.0

@@ -1,5 +1,5 @@
 extends Node2D
-## Main Metroidvania gameplay controller for "여우와 잊힌 글자".
+## Main gameplay controller for "여우와 잊힌 글자".
 
 const PAUSE_MENU_SCRIPT := preload("res://scripts/pause_menu.gd")
 const TOUCH_INPUT_SCRIPT := preload("res://scripts/touch_input.gd")
@@ -173,8 +173,9 @@ func _connect_signals() -> void:
 	_player.attacked.connect(_entities.on_player_attack)
 
 	_entities.checkpoint_touched.connect(func(_pos: Vector2): _hud.show_toast(I18n.t("hud.checkpoint_saved"), 2.8))
-	_entities.ability_collected.connect(_on_ability_collected)
-	_entities.letter_collected.connect(_on_letter_collected)
+	_entities.letter_heard.connect(_on_letter_heard)
+	_entities.song_finished.connect(_on_song_finished)
+	_entities.gate_entered.connect(_on_gate_entered)
 	_entities.npc_prompt_changed.connect(_on_npc_prompt_changed)
 	_entities.npc_interacted.connect(_on_npc_interacted)
 	_entities.boss_started.connect(_on_boss_started)
@@ -233,7 +234,12 @@ func _transition_to(dir: String) -> void:
 	var next_pos := MvCatalog.tile_to_world(float(sp_arr[0]), float(sp_arr[1]))
 	if next_id.is_empty():
 		return
+	await _travel(next_id, next_pos, dir == "up")
 
+
+func _travel(next_id: String, next_pos: Vector2, rising: bool = false) -> void:
+	if _transitioning:
+		return
 	_transitioning = true
 	_player.controls_locked = true
 	GameAudio.play(&"door")
@@ -243,7 +249,7 @@ func _transition_to(dir: String) -> void:
 	if not is_inside_tree():
 		return
 	_load_room(next_id, next_pos)
-	if dir == "up":
+	if rising:
 		_player.velocity.y = -280.0
 	var tw2 := create_tween()
 	tw2.tween_property(_fade_rect, "color:a", 0.0, 0.16)
@@ -296,20 +302,27 @@ func _on_candle_toggled(lit: bool) -> void:
 	_hud.refresh_progress()
 
 
-func _on_ability_collected(ab_id: String) -> void:
+func _on_letter_heard(letter_id: String, first_time: bool) -> void:
 	_hud.refresh_progress()
-	_dialog.open_ability(ab_id)
-
-
-func _on_letter_collected(letter_id: String) -> void:
-	_hud.refresh_progress()
+	if not first_time:
+		return
 	if Progress.letter_count() >= Progress.LETTER_ORDER.size():
-		_hud.show_toast(I18n.t("letter.lullaby_complete"), 4.2)
+		_hud.show_toast(I18n.t("letter.all_heard"), 5.0)
 	else:
-		_hud.show_toast(I18n.t("letter.unlocked", {
-			"glyph": Progress.glyph_for(letter_id),
-			"count": Progress.letter_count(),
-		}), 3.2)
+		_hud.show_toast(I18n.t("letter.heard", {"glyph": Progress.glyph_for(letter_id)}), 3.2)
+
+
+func _on_song_finished(in_the_dark: bool) -> void:
+	if not in_the_dark:
+		_hud.show_toast(I18n.t("song.too_bright"), 4.0)
+		return
+	GameAudio.play(&"seal")
+	GameAudio.set_bgm_track(&"ending")
+	_hud.show_toast(I18n.t("song.answered"), 4.0)
+
+
+func _on_gate_entered() -> void:
+	_travel("f1", MvCatalog.tile_to_world(4.0, 21.0))
 
 
 func _on_npc_prompt_changed(text: String) -> void:
@@ -332,7 +345,7 @@ func _on_boss_started(boss_id: String, boss_name: String, max_hp: int) -> void:
 	_dialog.open_lines([taunt], boss_name)
 
 
-func _on_boss_defeated(boss_id: String, _reward: String, _drop_pos: Vector2) -> void:
+func _on_boss_defeated(boss_id: String) -> void:
 	_in_boss_fight = false
 	_level.set_boss_locked(false)
 	_hud.hide_boss_bar()

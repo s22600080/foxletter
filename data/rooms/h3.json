@@ -106,7 +106,7 @@
   },
   "entities": [
     {
-      "t": "ability",
+      "t": "echo",
       "id": "climb",
       "tx": 7.5,
       "ty": 14.0

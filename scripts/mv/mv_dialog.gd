@@ -1,6 +1,6 @@
 extends CanvasLayer
 class_name MvDialog
-## Storybook dialogue box, ability unlock card, and normal/true ending overlay ("찾았다, 언니.").
+## Storybook dialogue box and normal/true ending overlay ("찾았다, 언니.").
 
 signal dialog_closed
 signal keep_exploring_requested
@@ -11,7 +11,7 @@ const TEX_HERO := preload("res://assets/fox/hero/idle_0.png")
 const TEX_SISTER := preload("res://assets/fox/story/sister.png")
 
 var is_open := false
-var _mode := ""  # "lines" | "ability" | "ending"
+var _mode := ""  # "lines" | "ending"
 var _prior_pause := false
 var _lines: Array[String] = []
 var _line_idx := 0
@@ -24,12 +24,6 @@ var _speaker_lbl: Label
 var _body_lbl: Label
 var _page_lbl: Label
 var _hint_lbl: Label
-
-var _ability_center: CenterContainer
-var _ability_icon: TextureRect
-var _ability_title: Label
-var _ability_desc: Label
-var _ability_btn: Button
 
 var _ending_center: CenterContainer
 var _ending_badge: Label
@@ -99,44 +93,7 @@ func _build_ui() -> void:
 	_hint_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	lv.add_child(_hint_lbl)
 
-	# --- 2. Ability Unlock Modal ---
-	_ability_center = CenterContainer.new()
-	_ability_center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_backdrop.add_child(_ability_center)
-
-	var ab_panel := PanelContainer.new()
-	ab_panel.custom_minimum_size = Vector2(540, 0)
-	ab_panel.add_theme_stylebox_override("panel", _story_card(Color(0.13, 0.09, 0.19, 0.97), Color("#ebd089")))
-	_ability_center.add_child(ab_panel)
-
-	var av := VBoxContainer.new()
-	av.add_theme_constant_override("separation", 14)
-	ab_panel.add_child(av)
-
-	_ability_icon = TextureRect.new()
-	_ability_icon.custom_minimum_size = Vector2(96, 96)
-	_ability_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_ability_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_ability_icon.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	av.add_child(_ability_icon)
-
-	_ability_title = _lbl("", 26, Color("#ffe9b8"), true)
-	_ability_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_ability_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	av.add_child(_ability_title)
-
-	_ability_desc = _lbl("", 18, Color("#ebdccc"), false)
-	_ability_desc.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_ability_desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	av.add_child(_ability_desc)
-
-	_ability_btn = _btn(I18n.t("menu.confirm"), true)
-	_ability_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	_ability_btn.custom_minimum_size = Vector2(180, 44)
-	_ability_btn.pressed.connect(close_dialog)
-	av.add_child(_ability_btn)
-
-	# --- 3. Ending Overlay ("찾았다, 언니.") ---
+	# --- 2. Ending Overlay ("찾았다, 언니.") ---
 	_ending_center = CenterContainer.new()
 	_ending_center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_backdrop.add_child(_ending_center)
@@ -232,30 +189,15 @@ func open_lines(lines: Array[String], speaker: String = "", on_done: Callable = 
 	_speaker_lbl.visible = not speaker.is_empty()
 	_backdrop.color = Color(0.05, 0.03, 0.08, 0.45)
 	_line_wrap.show()
-	_ability_center.hide()
 	_ending_center.hide()
 	_render_line()
-
-
-func open_ability(ability_id: String, on_done: Callable = Callable()) -> void:
-	_begin_modal("ability")
-	_on_done = on_done
-	var icon_path: String = MvCatalog.ABILITY_ICONS.get(ability_id, "")
-	_ability_icon.texture = load(icon_path) as Texture2D if not icon_path.is_empty() else null
-	_ability_title.text = I18n.t("ability.unlocked", {"name": I18n.t("ability." + ability_id + ".name")})
-	_ability_desc.text = I18n.t("ability." + ability_id + ".desc")
-	_backdrop.color = Color(0.05, 0.03, 0.08, 0.72)
-	_line_wrap.hide()
-	_ability_center.show()
-	_ending_center.hide()
-	_ability_btn.grab_focus()
 
 
 func open_ending(is_true: bool) -> void:
 	_begin_modal("ending")
 	_on_done = Callable()
 	_backdrop.color = Color(0.04, 0.03, 0.09, 0.88)
-	_ending_badge.text = I18n.t("ending.true.badge") if is_true else I18n.t("ending.normal.badge", {"letters": Progress.letter_count()})
+	_ending_badge.text = I18n.t("ending.true.badge") if is_true else I18n.t("ending.normal.badge")
 	_ending_quote.text = I18n.t("ending.sister_line")
 	_ending_body.text = I18n.t("ending.true.body") if is_true else I18n.t("ending.normal.body")
 	var secs := int(Progress.play_seconds)
@@ -268,7 +210,6 @@ func open_ending(is_true: bool) -> void:
 		"time": time_str,
 	})
 	_line_wrap.hide()
-	_ability_center.hide()
 	_ending_center.show()
 	_ending_keep_btn.grab_focus()
 
@@ -337,10 +278,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			_advance_line()
 			get_viewport().set_input_as_handled()
 		elif event.is_action_pressed("ui_cancel"):
-			close_dialog()
-			get_viewport().set_input_as_handled()
-	elif _mode == "ability":
-		if event.is_action_pressed("ui_accept") or event.is_action_pressed("ui_cancel"):
 			close_dialog()
 			get_viewport().set_input_as_handled()
 

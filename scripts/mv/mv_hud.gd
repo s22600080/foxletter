@@ -1,6 +1,6 @@
 extends CanvasLayer
 class_name MvHud
-## In-game HUD: hearts, 5 forgotten letter slots, room & candle status, unlocked abilities,
+## In-game HUD: hearts, journal of heard letters (in the order they were found), room name,
 ## boss health bar, toast banners, prompt pill, and responsive touch controls.
 
 signal pause_pressed
@@ -16,9 +16,6 @@ var _root: Control
 var _hearts_box: HBoxContainer
 var _letters_box: HBoxContainer
 var _room_lbl: Label
-var _candle_pill: PanelContainer
-var _candle_lbl: Label
-var _ability_box: HBoxContainer
 var _toast_pill: PanelContainer
 var _toast_lbl: Label
 var _toast_timer := 0.0
@@ -92,14 +89,6 @@ func _build_ui() -> void:
 	_room_lbl.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	tl.add_child(_room_lbl)
 
-	_candle_pill = PanelContainer.new()
-	_candle_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_candle_pill.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	_candle_pill.add_theme_stylebox_override("panel", _dark_pill(12, 4))
-	_candle_lbl = _lbl("", 13, Color("#ffd78a"))
-	_candle_pill.add_child(_candle_lbl)
-	tl.add_child(_candle_pill)
-
 	# --- Top-right Map & Pause buttons ---
 	var tr := HBoxContainer.new()
 	tr.name = "TopRightButtons"
@@ -113,13 +102,6 @@ func _build_ui() -> void:
 	_pause_btn = _hud_btn("|| " + I18n.t("hud.pause"))
 	_pause_btn.pressed.connect(func(): pause_pressed.emit())
 	tr.add_child(_pause_btn)
-
-	# --- Bottom-left unlocked ability strip ---
-	_ability_box = HBoxContainer.new()
-	_ability_box.name = "AbilityBar"
-	_ability_box.add_theme_constant_override("separation", 8)
-	_ability_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_root.add_child(_ability_box)
 
 	# --- Top-center toast banner ---
 	_toast_pill = PanelContainer.new()
@@ -259,12 +241,13 @@ func _update_boss_fill() -> void:
 
 
 func refresh_progress() -> void:
-	# Letter slots (달 님 도 자 요)
+	# Journal slots fill in the order the letters were found, never in the order of the song.
 	for c in _letters_box.get_children():
 		_letters_box.remove_child(c)
 		c.queue_free()
-	for lid: String in Progress.LETTER_ORDER:
-		var got := Progress.has_letter(lid)
+	for i in Progress.LETTER_ORDER.size():
+		var got: bool = i < Progress.heard.size()
+		var lid: String = Progress.heard[i] if got else ""
 		var slot := PanelContainer.new()
 		var sb := StyleBoxFlat.new()
 		sb.bg_color = Color(0.26, 0.19, 0.30, 0.9) if got else Color(0.12, 0.09, 0.16, 0.72)
@@ -276,37 +259,17 @@ func refresh_progress() -> void:
 		var gl := _lbl(Progress.glyph_for(lid) if got else "?", 15, Color("#fff0c4") if got else Color(0.55, 0.48, 0.62, 0.65))
 		gl.custom_minimum_size = Vector2(20, 20)
 		gl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		slot.add_child(gl)
+		var col := VBoxContainer.new()
+		col.add_theme_constant_override("separation", 0)
+		col.add_child(gl)
+		if got:
+			var moon := Control.new()
+			moon.custom_minimum_size = Vector2(20, 18)
+			var phase := Progress.letter_phase(lid)
+			moon.draw.connect(func(): MvMoon.draw(moon, Vector2(10, 9), 7.0, phase, Color("#fff0c4")))
+			col.add_child(moon)
+		slot.add_child(col)
 		_letters_box.add_child(slot)
-
-	# Candle badge
-	_candle_pill.visible = Progress.has_ability("candle")
-	if _candle_pill.visible:
-		_candle_lbl.text = I18n.t("hud.candle_on") if Progress.candle_lit else I18n.t("hud.candle_off")
-		_candle_lbl.add_theme_color_override("font_color", Color("#ffd78a") if Progress.candle_lit else Color("#98d2ff"))
-
-	# Ability bar
-	for c in _ability_box.get_children():
-		_ability_box.remove_child(c)
-		c.queue_free()
-	var hints := {"dash": "Shift", "double": "Space×2", "climb": "벽", "candle": "C"}
-	for ab: String in Progress.ABILITY_ORDER:
-		if not Progress.has_ability(ab):
-			continue
-		var card := PanelContainer.new()
-		card.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		card.add_theme_stylebox_override("panel", _dark_pill(8, 5))
-		var h := HBoxContainer.new()
-		h.add_theme_constant_override("separation", 6)
-		card.add_child(h)
-		var tr := TextureRect.new()
-		tr.texture = load(MvCatalog.ABILITY_ICONS[ab]) as Texture2D
-		tr.custom_minimum_size = Vector2(26, 26)
-		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		h.add_child(tr)
-		h.add_child(_lbl(hints[ab], 13, Color("#e8d6c4")))
-		_ability_box.add_child(card)
 
 	_refresh_touch()
 	_layout()
@@ -317,8 +280,8 @@ func _refresh_touch() -> void:
 		return
 	var on := ViewportPolicy.touch_mode
 	_touch_pad.visible = on
-	_btn_dash.visible = on and Progress.has_ability("dash")
-	_btn_candle.visible = on and Progress.has_ability("candle")
+	_btn_dash.visible = on
+	_btn_candle.visible = on
 	_layout()
 
 
@@ -352,9 +315,6 @@ func _layout() -> void:
 	var tr_sz := tr.get_combined_minimum_size()
 	tr.size = tr_sz
 	tr.position = Vector2(vp.x - tr_sz.x - 18.0 - s.z, 16.0 + s.y)
-
-	_ability_box.size = _ability_box.get_combined_minimum_size()
-	_ability_box.position = Vector2(18.0 + s.x, vp.y - 54.0 - s.w)
 
 	var tsz := _toast_pill.get_combined_minimum_size()
 	_toast_pill.size = tsz

@@ -212,7 +212,7 @@ func trigger_attack_input() -> void:
 
 
 func trigger_dash_input() -> void:
-	if controls_locked or not Progress.has_ability("dash"):
+	if controls_locked:
 		return
 	if _dash_cd > 0.0 or _dash_timer > 0.0:
 		return
@@ -303,7 +303,7 @@ func _physics_process(delta: float) -> void:
 
 	if is_on_floor():
 		_coyote = coyote_time
-		_air_jumps = 1 if Progress.has_ability("double") else 0
+		_air_jumps = 1
 		_dash_air_used = false
 		_wall_dir = 0
 		if not _was_on_floor:
@@ -337,13 +337,13 @@ func _physics_process(delta: float) -> void:
 			_coyote = 0.0
 			_jump_buf = 0.0
 			GameAudio.play(&"jump")
-		elif _wall_dir != 0 and Progress.has_ability("climb"):
+		elif _wall_dir != 0:
 			velocity.y = -WALL_JUMP_Y
 			velocity.x = -_wall_dir * WALL_JUMP_X
 			facing = -_wall_dir
 			_wall_lock = 0.16
 			_jump_buf = 0.0
-			_air_jumps = 1 if Progress.has_ability("double") else 0
+			_air_jumps = 1
 			GameAudio.play(&"jump")
 		elif _air_jumps > 0:
 			velocity.y = -jump_power * 0.90
@@ -361,7 +361,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _detect_wall(axis: float) -> int:
-	if not Progress.has_ability("climb") or is_on_floor():
+	if is_on_floor():
 		return 0
 	if is_on_wall():
 		var n := get_wall_normal()

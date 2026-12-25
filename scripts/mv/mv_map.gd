@@ -1,6 +1,6 @@
 extends CanvasLayer
 class_name MvMap
-## Interconnected Metroidvania world map overlay toggled via M / Tab / HUD Map button.
+## Interconnected world map overlay toggled via M / Tab / HUD Map button.
 
 const STYLE := preload("res://scripts/menu_style.gd")
 
@@ -100,7 +100,6 @@ func open_map(room_id: String) -> void:
 		"rooms": Progress.visited_count(),
 		"total": MvCatalog.total_rooms(),
 		"letters": Progress.letter_count(),
-		"abilities": Progress.ability_count(),
 	})
 	_overlay.show()
 	_canvas.queue_redraw()

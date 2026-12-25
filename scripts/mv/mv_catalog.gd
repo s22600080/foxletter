@@ -1,6 +1,6 @@
 extends RefCounted
 class_name MvCatalog
-## Central registry for rooms, zones, abilities, letters, and art textures.
+## Central registry for rooms, zones and art textures.
 
 const TILE := 48.0
 const ROOM_W := 40
@@ -41,13 +41,6 @@ const ZONE_MAP_COLOR := {
 	"house": Color("#9c5264"),
 	"cellar": Color("#4c8288"),
 	"tower": Color("#5c63a6"),
-}
-
-const ABILITY_ICONS := {
-	"dash": "res://assets/fox/items/ab_dash.png",
-	"double": "res://assets/fox/items/ab_double.png",
-	"climb": "res://assets/fox/items/ab_climb.png",
-	"candle": "res://assets/fox/items/ab_candle.png",
 }
 
 static var _index_cache: Array = []

@@ -1,16 +1,18 @@
 extends Node2D
 class_name MvEntities
 ## Manages room enemies (ghost, doll, imp, crow), 3 bosses (teacup_lady, pendulum_knight, witch),
-## projectiles, checkpoints, ability relics, forgotten letters, ghost NPCs, and the sister.
+## projectiles, checkpoints, movement echoes, singing letters, forest bells, the moon gate,
+## ghost NPCs, and the sister.
 
 signal checkpoint_touched(pos: Vector2)
-signal ability_collected(ability_id: String)
-signal letter_collected(letter_id: String)
+signal letter_heard(letter_id: String, first_time: bool)
+signal song_finished(in_the_dark: bool)
+signal gate_entered
 signal npc_prompt_changed(text: String)
 signal npc_interacted(dialog_key: String)
 signal boss_started(boss_id: String, boss_name: String, max_hp: int)
 signal boss_hp_changed(current_hp: int, max_hp: int)
-signal boss_defeated(boss_id: String, reward_ability: String, drop_pos: Vector2)
+signal boss_defeated(boss_id: String)
 signal sister_reached
 signal shake_requested(strength: float)
 
@@ -37,16 +39,15 @@ const TEX := {
 	"letter": preload("res://assets/fox/items/letter.png"),
 	"candle_0": preload("res://assets/fox/ui/candle_checkpoint_0.png"),
 	"candle_1": preload("res://assets/fox/ui/candle_checkpoint_1.png"),
-	"ab_dash": preload("res://assets/fox/items/ab_dash.png"),
-	"ab_double": preload("res://assets/fox/items/ab_double.png"),
-	"ab_climb": preload("res://assets/fox/items/ab_climb.png"),
-	"ab_candle": preload("res://assets/fox/items/ab_candle.png"),
 }
 
 var enemies: Array[Dictionary] = []
 var boss: Dictionary = {}
 var projectiles: Array[Dictionary] = []
-var pickups: Array[Dictionary] = []
+var letters: Array[Dictionary] = []
+var bells: Array[Dictionary] = []
+var gate: Dictionary = {}
+var echoes: Array[MvEcho] = []
 var checkpoints: Array[Dictionary] = []
 var npcs: Array[Dictionary] = []
 var sister_obj: Dictionary = {}
@@ -57,6 +58,9 @@ var _time := 0.0
 var _room_id := ""
 var _fx_draw: Node2D
 var _active_npc_dialog := ""
+var _rung: Array[int] = []
+var _last_lit_pos := Vector2(960.0, 1008.0)
+var _tone: AudioStreamPlayer
 
 
 func clear_all() -> void:
@@ -66,7 +70,11 @@ func clear_all() -> void:
 	enemies.clear()
 	boss.clear()
 	projectiles.clear()
-	pickups.clear()
+	letters.clear()
+	bells.clear()
+	gate.clear()
+	echoes.clear()
+	_rung.clear()
 	checkpoints.clear()
 	npcs.clear()
 	sister_obj.clear()
@@ -85,6 +93,12 @@ func spawn_room(room_id: String, data: Dictionary, candle_lit: bool) -> void:
 	_fx_draw.draw.connect(_draw_fx)
 	add_child(_fx_draw)
 
+	_tone = AudioStreamPlayer.new()
+	_tone.bus = &"GameSFX"
+	_tone.volume_db = -9.0
+	_tone.max_polyphony = 4
+	add_child(_tone)
+
 	var base_spd := TuningStore.get_value("enemy_speed")
 	var boss_scale := TuningStore.get_value("boss_hp_scale")
 
@@ -96,14 +110,14 @@ func spawn_room(room_id: String, data: Dictionary, candle_lit: bool) -> void:
 		match kind:
 			"checkpoint":
 				_spawn_checkpoint(pos)
-			"ability":
-				var ab_id := str(e.get("id", ""))
-				if not Progress.has_ability(ab_id):
-					_spawn_pickup("ability", ab_id, pos)
+			"echo":
+				_spawn_echo(str(e.get("id", "")), pos)
 			"letter":
-				var lid := str(e.get("id", ""))
-				if not Progress.has_letter(lid):
-					_spawn_pickup("letter", lid, pos)
+				_spawn_letter(str(e.get("id", "")), pos)
+			"bell":
+				bells.append({"pos": pos, "phase": int(e.get("phase", 0)), "swing": 0.0, "glow": 0.0})
+			"moon_gate":
+				gate = {"pos": pos, "open": 0.0, "used": false}
 			"ghost_npc":
 				_spawn_npc(pos, str(e.get("dialog", "")))
 			"sister":
@@ -112,18 +126,19 @@ func spawn_room(room_id: String, data: Dictionary, candle_lit: bool) -> void:
 				_spawn_enemy(kind, pos, base_spd)
 			"boss":
 				var bid := str(e.get("id", ""))
-				var reward := str(e.get("reward", ""))
-				if Progress.is_boss_defeated(bid):
-					if not reward.is_empty() and not Progress.has_ability(reward):
-						_spawn_pickup("ability", reward, Vector2(960.0, 21.0 * T))
-				else:
-					_spawn_boss(bid, pos, reward, boss_scale)
+				var echo_id := str(e.get("echo", ""))
+				if not Progress.is_boss_defeated(bid):
+					_spawn_boss(bid, pos, echo_id, boss_scale)
+				elif not echo_id.is_empty():
+					_spawn_echo(echo_id, Vector2(960.0, 21.0 * T))
 
 	set_candle_lit(candle_lit)
 
 
 func set_candle_lit(lit: bool) -> void:
 	_candle_lit = lit
+	for echo: MvEcho in echoes:
+		echo.lit = lit
 	for en: Dictionary in enemies:
 		if en.kind == "ghost" and is_instance_valid(en.sprite):
 			# Ghosts are translucent & untouchable while candle is ON; solid & visible when candle is OFF!
@@ -149,28 +164,42 @@ func _spawn_checkpoint(pos: Vector2) -> void:
 	checkpoints.append({"node": holder, "sprite": sp, "pos": pos, "lit": lit_here, "cooldown": 0.0})
 
 
-func _spawn_pickup(kind: String, id: String, pos: Vector2) -> void:
+func _spawn_echo(kind: String, pos: Vector2) -> void:
+	var echo := MvEcho.new()
+	echo.kind = kind
+	echo.lit = _candle_lit
+	echo.position = pos
+	echo.z_index = 1
+	add_child(echo)
+	echoes.append(echo)
+
+
+## Letters stay where they are and sing whenever the fox comes close. They can be heard again
+## and again; nothing is carried away.
+func _spawn_letter(id: String, pos: Vector2) -> void:
 	var holder := Node2D.new()
 	holder.position = pos + Vector2(0.0, -44.0)
 	var sp := Sprite2D.new()
-	sp.texture = TEX["letter"] if kind == "letter" else TEX.get("ab_" + id, TEX["letter"])
+	sp.texture = TEX["letter"]
 	sp.scale = Vector2(0.56, 0.56)
 	sp.z_index = 3
 	holder.add_child(sp)
-
-	if kind == "letter":
-		var lbl := Label.new()
-		lbl.text = Progress.glyph_for(id)
-		lbl.add_theme_font_override("font", preload("res://assets/template/fonts/ui_bold.tres"))
-		lbl.add_theme_font_size_override("font_size", 24)
-		lbl.add_theme_color_override("font_color", Color("#ffeab8"))
-		lbl.add_theme_color_override("font_outline_color", Color("#2a162e"))
-		lbl.add_theme_constant_override("outline_size", 5)
-		lbl.position = Vector2(-12.0, -64.0)
-		holder.add_child(lbl)
-
+	var lbl := Label.new()
+	lbl.text = Progress.glyph_for(id)
+	lbl.add_theme_font_override("font", preload("res://assets/template/fonts/ui_bold.tres"))
+	lbl.add_theme_font_size_override("font_size", 24)
+	lbl.add_theme_color_override("font_color", Color("#ffeab8"))
+	lbl.add_theme_color_override("font_outline_color", Color("#2a162e"))
+	lbl.add_theme_constant_override("outline_size", 5)
+	lbl.position = Vector2(-12.0, -64.0)
+	holder.add_child(lbl)
+	var moon := Node2D.new()
+	moon.position = Vector2(0.0, -84.0)
+	var phase := Progress.letter_phase(id)
+	moon.draw.connect(func(): MvMoon.draw(moon, Vector2.ZERO, 14.0, phase, Color("#fff0c4")))
+	holder.add_child(moon)
 	add_child(holder)
-	pickups.append({"kind": kind, "id": id, "node": holder, "base_y": holder.position.y, "collected": false})
+	letters.append({"id": id, "node": holder, "base_y": holder.position.y, "phase": phase, "near": false})
 
 
 func _spawn_npc(pos: Vector2, dialog_key: String) -> void:
@@ -189,7 +218,7 @@ func _spawn_sister(pos: Vector2) -> void:
 	var sp := _make_sprite(TEX["sister"], 0.48, 246.0, 256.0, 2)
 	holder.add_child(sp)
 	# Visible immediately once the witch is defeated (or faintly trapped behind witch during fight)
-	holder.visible = Progress.is_boss_defeated("witch")
+	holder.visible = Progress.is_boss_defeated("witch") or Progress.lullaby_sung
 	add_child(holder)
 	sister_obj = {"node": holder, "sprite": sp, "pos": pos, "triggered": false}
 
@@ -219,7 +248,7 @@ func _spawn_enemy(kind: String, pos: Vector2, base_spd: float) -> void:
 	})
 
 
-func _spawn_boss(bid: String, pos: Vector2, reward: String, hp_scale: float) -> void:
+func _spawn_boss(bid: String, pos: Vector2, echo_id: String, hp_scale: float) -> void:
 	var holder := Node2D.new()
 	holder.position = pos
 	var sp := _make_sprite(TEX[bid + "_0"], 0.56, 372.0, 384.0, 3)
@@ -230,7 +259,8 @@ func _spawn_boss(bid: String, pos: Vector2, reward: String, hp_scale: float) -> 
 	boss = {
 		"id": bid,
 		"name": I18n.t("boss." + bid),
-		"reward": reward,
+		"echo": echo_id,
+		"asleep": bid == "witch" and Progress.lullaby_sung,
 		"node": holder,
 		"sprite": sp,
 		"pos": pos,
@@ -247,6 +277,7 @@ func _spawn_boss(bid: String, pos: Vector2, reward: String, hp_scale: float) -> 
 
 
 func on_player_attack(hit_rect: Rect2, facing: int) -> void:
+	_try_ring(hit_rect, facing)
 	# Damage regular enemies
 	for en: Dictionary in enemies:
 		if not en.alive:
@@ -285,14 +316,48 @@ func _kill_boss() -> void:
 	shake_requested.emit(12.0)
 	GameAudio.play(&"seal")
 	Progress.mark_boss_defeated(boss.id)
-	var reward: String = boss.reward
-	if not reward.is_empty() and not Progress.has_ability(reward):
-		_spawn_pickup("ability", reward, drop)
+	if not str(boss.echo).is_empty():
+		_spawn_echo(boss.echo, drop)
 	if boss.id == "witch" and not sister_obj.is_empty() and is_instance_valid(sister_obj.node):
 		sister_obj.node.visible = true
 		_add_burst(sister_obj.pos + Vector2(0, -60), Color("#d9d0ff"), 28)
 	boss.node.queue_free()
-	boss_defeated.emit(boss.id, reward, drop)
+	boss_defeated.emit(boss.id)
+
+
+## Only the nearest bell inside the swing rings.
+func _try_ring(hit_rect: Rect2, facing: int) -> void:
+	var best: Dictionary = {}
+	var best_d := INF
+	var from_x := hit_rect.position.x if facing > 0 else hit_rect.end.x
+	for b: Dictionary in bells:
+		var box := Rect2(b.pos.x - 20.0, b.pos.y - 26.0, 40.0, 52.0)
+		var d := absf(b.pos.x - from_x)
+		if hit_rect.intersects(box) and d < best_d:
+			best = b
+			best_d = d
+	if best.is_empty():
+		return
+	best.swing = 1.0
+	best.glow = 1.0
+	_sing(best.phase)
+	_add_burst(best.pos, Color("#ffe8a6") if _candle_lit else Color("#a9dcff"), 8)
+	var song := Progress.song_phases()
+	_rung.append(int(best.phase))
+	while _rung.size() > song.size():
+		_rung.pop_front()
+	if _rung == song:
+		_rung.clear()
+		if not _candle_lit and not Progress.lullaby_sung:
+			Progress.lullaby_sung = true
+			shake_requested.emit(6.0)
+		song_finished.emit(not _candle_lit)
+
+
+func _sing(phase: int) -> void:
+	if is_instance_valid(_tone):
+		_tone.stream = MvMoon.tone(phase)
+		_tone.play()
 
 
 func try_interact() -> bool:
@@ -321,24 +386,26 @@ func step(delta: float, player: MvPlayer) -> void:
 				_add_burst(cp.pos + Vector2(0, -68), Color("#ffcf78"), 16)
 				checkpoint_touched.emit(cp.pos)
 
-	# 2. Pickups (abilities & forgotten letters)
-	for pk: Dictionary in pickups:
-		if pk.collected or not is_instance_valid(pk.node):
-			continue
-		pk.node.position.y = pk.base_y + sin(_time * 3.4) * 8.0
-		if ppos.distance_to(pk.node.position + Vector2(0, 32)) < 62.0:
-			pk.collected = true
-			_add_burst(pk.node.position, Color("#ffe8a6"), 22)
-			pk.node.queue_free()
-			if pk.kind == "ability":
-				if Progress.unlock_ability(pk.id):
-					GameAudio.play(&"ability")
-					ability_collected.emit(pk.id)
-			elif pk.kind == "letter":
-				if Progress.collect_letter(pk.id):
-					GameAudio.play(&"letter")
-					player.sync_max_hp(false)
-					letter_collected.emit(pk.id)
+	# 2. Singing letters, bells and the moon gate
+	for lt: Dictionary in letters:
+		lt.node.position.y = lt.base_y + sin(_time * 3.4) * 8.0
+		var near: bool = ppos.distance_to(lt.node.position + Vector2(0, 32)) < 62.0
+		if near and not lt.near:
+			var first := Progress.hear_letter(lt.id)
+			_sing(lt.phase)
+			_add_burst(lt.node.position, Color("#ffe8a6"), 22 if first else 8)
+			letter_heard.emit(lt.id, first)
+		lt.near = near
+	for b: Dictionary in bells:
+		b.swing = maxf(0.0, b.swing - delta * 0.8)
+		b.glow = maxf(0.0, b.glow - delta * 0.7)
+	if not gate.is_empty():
+		gate.open = move_toward(gate.open, 1.0 if Progress.lullaby_sung else 0.0, delta * 0.8)
+		if gate.open >= 1.0 and not gate.used and ppos.distance_to(gate.pos) < 46.0:
+			gate.used = true
+			gate_entered.emit()
+	if _candle_lit:
+		_last_lit_pos = ppos
 
 	# 3. Ghost NPCs
 	var nearest_dialog := ""
@@ -448,9 +515,18 @@ func _step_boss(delta: float, player: MvPlayer) -> void:
 		return
 	var ppos := player.global_position
 
+	if boss.asleep:
+		boss.node.position = boss.pos + Vector2(0.0, 4.0 * sin(_time * 1.3))
+		boss.sprite.modulate = Color(0.62, 0.66, 0.92, 0.9)
+		return
+
+	# The knight follows the lantern, not the fox: in the dark he keeps charging the last light.
+	if boss.id == "pendulum_knight" and not _candle_lit:
+		ppos = _last_lit_pos
+
 	# Trigger boss encounter when player walks past the entrance threshold
 	if not boss.started:
-		if ppos.x > 300.0:
+		if player.global_position.x > 300.0:
 			boss.started = true
 			GameAudio.play(&"boss_alert")
 			boss_started.emit(boss.id, boss.name, boss.max_hp)
@@ -476,7 +552,8 @@ func _step_boss(delta: float, player: MvPlayer) -> void:
 	boss.node.position = boss.pos
 	boss.sprite.modulate = Color(1.9, 1.7, 1.7, 1.0) if boss.flash > 0.0 else Color.WHITE
 
-	var pbox := Rect2(ppos.x - 16.0, ppos.y - 64.0, 32.0, 62.0)
+	var body := player.global_position
+	var pbox := Rect2(body.x - 16.0, body.y - 64.0, 32.0, 62.0)
 	var bbox := Rect2(boss.pos.x - 52.0, boss.pos.y - 148.0, 104.0, 144.0)
 	if pbox.intersects(bbox):
 		player.take_damage(1, boss.pos.x, false)
@@ -624,3 +701,38 @@ func _draw_fx() -> void:
 		var col: Color = b.col
 		col.a = clampf(b.t * 2.2, 0.0, 1.0)
 		_fx_draw.draw_circle(b.pos, b.r, col)
+	for b: Dictionary in bells:
+		_draw_bell(b)
+	if not gate.is_empty():
+		_draw_gate()
+	if not boss.is_empty() and boss.alive and boss.asleep:
+		for i in 3:
+			var u := fmod(_time * 0.35 + i * 0.33, 1.0)
+			_fx_draw.draw_arc(boss.pos + Vector2(46.0 + u * 34.0, -170.0 - u * 70.0), 5.0 + u * 9.0, 0.0, TAU, 18, Color(0.8, 0.86, 1.0, 0.8 * (1.0 - u)), 2.5, true)
+
+
+func _draw_bell(b: Dictionary) -> void:
+	var ang: float = sin(_time * 11.0) * 0.32 * float(b.swing)
+	var top: Vector2 = b.pos + Vector2(0.0, -96.0)
+	_fx_draw.draw_line(top + Vector2(0.0, -54.0), top, Color(0.45, 0.36, 0.42, 0.9), 3.0)
+	_fx_draw.draw_set_transform(top, ang)
+	_fx_draw.draw_line(Vector2.ZERO, Vector2(0.0, 62.0), Color(0.45, 0.36, 0.42, 0.9), 3.0)
+	var metal := Color("#b98a4a").lerp(Color("#ffe9a8"), float(b.glow)) if _candle_lit else Color("#4f6a94").lerp(Color("#d5efff"), float(b.glow))
+	var pts := PackedVector2Array([Vector2(-11, 62), Vector2(11, 62), Vector2(20, 76), Vector2(24, 108), Vector2(32, 120), Vector2(-32, 120), Vector2(-24, 108), Vector2(-20, 76)])
+	_fx_draw.draw_colored_polygon(pts, metal)
+	pts.append(pts[0])
+	_fx_draw.draw_polyline(pts, Color(0.10, 0.06, 0.12, 0.95), 2.5, true)
+	_fx_draw.draw_circle(Vector2(0, 124), 5.0, metal.darkened(0.3))
+	MvMoon.draw(_fx_draw, Vector2(0, 92), 15.0, b.phase, Color("#fff4cf") if _candle_lit else Color("#cfe8ff"))
+	_fx_draw.draw_set_transform(Vector2.ZERO)
+
+
+func _draw_gate() -> void:
+	var c: Vector2 = gate.pos + Vector2(0.0, -52.0)
+	var k: float = gate.open
+	_fx_draw.draw_arc(c, 46.0, 0.0, TAU, 40, Color(0.62, 0.58, 0.78, 0.55 + 0.45 * k), 6.0, true)
+	for i in 5:
+		var a := -PI * 0.5 + TAU * float(i) / 5.0
+		_fx_draw.draw_circle(c + Vector2(cos(a), sin(a)) * 46.0, 5.0, Color(0.95, 0.88, 0.66, 0.35 + 0.65 * k))
+	if k > 0.0:
+		_fx_draw.draw_circle(c, 42.0 * k, Color(0.98, 0.95, 0.80, 0.80 + 0.12 * sin(_time * 3.0)))

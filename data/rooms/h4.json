@@ -88,7 +88,7 @@
       "id": "teacup_lady",
       "tx": 29.0,
       "ty": 21.0,
-      "reward": "double"
+      "echo": "double"
     }
   ],
   "has_checkpoint": false,

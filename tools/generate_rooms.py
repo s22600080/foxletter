@@ -149,7 +149,8 @@ rooms['a3'] = {
         {'t': 'imp', 'tx': 13.0, 'ty': 14.0},
         {'t': 'crow', 'tx': 26.0, 'ty': 9.0},
         {'t': 'doll', 'tx': 35.0, 'ty': 21.0},
-        {'t': 'checkpoint', 'tx': 4.0, 'ty': 21.0},
+        {'t': 'echo', 'id': 'double', 'tx': 5.0, 'ty': 21.0},
+        {'t': 'checkpoint', 'tx': 2.9, 'ty': 21.0},
     ],
     'has_checkpoint': True, 'letter_id': '', 'boss_id': '',
 }

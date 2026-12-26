@@ -546,6 +546,9 @@ func _keep_bells_clear() -> void:
 	var view := get_viewport().get_canvas_transform()
 	for bell: Dictionary in _entities.bells:
 		points.append(view * (bell.pos as Vector2))
+	# 파란 여우의 몸짓도 단추에 가리지 않게 한다. 돌진은 오른쪽 끝까지 보여야 한다.
+	for echo: MvEcho in _entities.echoes:
+		points.append(view * (echo.position + Vector2(130.0 if echo.kind == "dash" else 0.0, -50.0)))
 	_hud.avoid_top_right(points, 62.0 * _camera.zoom.x)
 
 

@@ -10,6 +10,8 @@ signal letter_heard(letter_id: String, first_time: bool)
 signal song_finished(in_the_dark: bool)
 ## 다섯 번을 쳤는데 노래가 되지 않았다
 signal song_missed
+## 방금 틀린 노래에서 앞에서부터 맞은 종의 수
+var missed_right := 0
 signal gate_entered
 signal shortcut_entered(target_room: String, target_pos: Vector2, shortcut_id: String)
 signal chime_opened(shortcut_id: String)
@@ -488,6 +490,10 @@ func _try_ring(hit_rect: Rect2, facing: int) -> void:
 		_rung.pop_front()
 	_tries += 1
 	if _rung != song and _tries % song.size() == 0 and not Progress.lullaby_sung:
+		var right := 0
+		while right < song.size() and _rung[right] == song[right]:
+			right += 1
+		missed_right = right
 		song_missed.emit()
 	if _rung == song:
 		_rung.clear()

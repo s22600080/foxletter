@@ -129,7 +129,7 @@ void fragment() {
 	_stage.add_child(_top)
 
 	_skip = Button.new()
-	_skip.text = I18n.t("night.skip")
+	_skip.text = I18n.t("night.skip") + ("" if ViewportPolicy.touch_mode else " (Esc)")
 	_skip.name = "SkipButton"
 	_skip.focus_mode = Control.FOCUS_NONE
 	_skip.add_theme_font_override("font", STYLE.MEDIUM)
@@ -1045,6 +1045,14 @@ func _release() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("pause"):
+		_leave()
+		return
+	# 마우스 없이도 성냥을 그을 수 있다
+	if scene == "match" and not event.is_echo() and (event.is_action_pressed("jump") or event.is_action_pressed("start")):
+		_drag.clear()
+		_strike()
+		return
 	if event.is_action_pressed("move_left"):
 		_move = -1
 	elif event.is_action_pressed("move_right"):

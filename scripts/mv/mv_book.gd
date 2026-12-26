@@ -7,6 +7,8 @@ class_name MvBook
 const STYLE := preload("res://scripts/menu_style.gd")
 const ART_W := 640.0
 const ART_H := 210.0
+## 여섯 쪽 다음 자리는 유령에게 들은 말이다.
+var words_index: int = Progress.PAGE_ORDER.size()
 
 var is_open := false
 var current_index := 0
@@ -208,7 +210,7 @@ func _layout() -> void:
 	# Page tabs sizing so all 6 tabs fit on one row even at 375px portrait width.
 	var tab_sep := 5 if narrow else 8
 	_tabs_box.add_theme_constant_override("separation", tab_sep)
-	var tab_w := clampf((inner_w - float(tab_sep) * 5.0) / 6.0, 32.0, 44.0)
+	var tab_w := clampf((inner_w - float(tab_sep) * 6.0) / 7.0, 32.0, 44.0)
 	var tab_h := 28.0 if compact or narrow else 32.0
 	for child in _tabs_box.get_children():
 		if child is Button:
@@ -267,7 +269,10 @@ func open_book(page_id: String = "") -> void:
 		var idx := Progress.PAGE_ORDER.find(page_id)
 		if idx >= 0:
 			current_index = idx
-	elif not Progress.pages.is_empty() and not Progress.has_page(Progress.PAGE_ORDER[current_index]):
+	elif Progress.pages.is_empty():
+		if not Progress.words.is_empty():
+			current_index = words_index
+	elif current_index < words_index and not Progress.has_page(Progress.PAGE_ORDER[current_index]):
 		var first_idx := Progress.PAGE_ORDER.find(Progress.pages[0])
 		if first_idx >= 0:
 			current_index = first_idx
@@ -291,7 +296,7 @@ func close_book() -> void:
 
 
 func _step_page(dir: int) -> void:
-	current_index = posmod(current_index + dir, Progress.PAGE_ORDER.size())
+	current_index = posmod(current_index + dir, words_index + 1)
 	GameAudio.play(&"ui_hover")
 	_refresh()
 
@@ -305,12 +310,12 @@ func _refresh() -> void:
 	for c in _tabs_box.get_children():
 		_tabs_box.remove_child(c)
 		c.queue_free()
-	for i in Progress.PAGE_ORDER.size():
-		var pid: String = Progress.PAGE_ORDER[i]
-		var found := Progress.has_page(pid)
+	for i in words_index + 1:
+		var found := Progress.has_page(Progress.PAGE_ORDER[i]) if i < words_index else not Progress.words.is_empty()
 		var sel := (i == current_index)
 		var b := Button.new()
-		b.text = ("%d" % (i + 1)) if found else "·"
+		b.text = I18n.t("book.words_tab") if i == words_index else (("%d" % (i + 1)) if found else "·")
+		b.accessibility_name = I18n.t("book.words_title") if i == words_index else b.text
 		b.custom_minimum_size = Vector2(44, 32)
 		b.add_theme_font_override("font", STYLE.BOLD if sel else STYLE.MEDIUM)
 		b.add_theme_font_size_override("font_size", 15)
@@ -330,8 +335,15 @@ func _refresh() -> void:
 			_refresh())
 		_tabs_box.add_child(b)
 
-	var pid: String = str(Progress.PAGE_ORDER[current_index])
-	if Progress.has_page(pid):
+	_art.visible = current_index < words_index
+	var pid: String = str(Progress.PAGE_ORDER[current_index]) if current_index < words_index else ""
+	if current_index == words_index:
+		_page_title_lbl.text = I18n.t("book.words_title")
+		var said: Array[String] = []
+		for key: String in Progress.words:
+			said.append(I18n.t(key).replace("\n", " "))
+		_rhyme_lbl.text = "\n\n".join(said) if not said.is_empty() else I18n.t("book.words_empty")
+	elif Progress.has_page(pid):
 		_page_title_lbl.text = I18n.t("book.page." + pid + ".title")
 		_rhyme_lbl.text = I18n.t("book.page." + pid + ".rhyme")
 	else:
@@ -398,7 +410,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _draw_art() -> void:
 	var ci := _art
 	var sz := ci.size
-	if sz.x <= 1.0 or sz.y <= 1.0:
+	if sz.x <= 1.0 or sz.y <= 1.0 or current_index >= words_index:
 		return
 	var k := minf(sz.x / ART_W, sz.y / ART_H)
 	var off := (sz - Vector2(ART_W, ART_H) * k) * 0.5

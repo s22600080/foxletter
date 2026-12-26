@@ -14,6 +14,7 @@ var is_open := false
 var _prior_pause := false
 var _prior_focus: WeakRef
 var _confirm: VBoxContainer
+var _warning: Label
 var _actions: VBoxContainer
 var _pending: StringName
 var _settings: CanvasLayer
@@ -31,7 +32,7 @@ func _build_ui() -> void:
 	overlay = ColorRect.new()
 	overlay.name = "PauseOverlay"
 	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	overlay.color = Color(0.16, 0.08, 0.04, 1.0)
+	overlay.color = Color(0.06, 0.04, 0.10, 1.0)
 	overlay.material = FeltKit.veil_material(0.48)
 	add_child(overlay)
 	var center := CenterContainer.new()
@@ -41,7 +42,7 @@ func _build_ui() -> void:
 	panel = PanelContainer.new()
 	panel.name = "PausePanel"
 	panel.custom_minimum_size = Vector2(460, 0)
-	STYLE.felt_card(panel, Color(1.0, 0.955, 0.86, 0.98), 24)
+	STYLE.felt_card(panel, STYLE.CARD, 24)
 	center.add_child(panel)
 	_scroll = ScrollContainer.new()
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -78,6 +79,7 @@ func _build_ui() -> void:
 	var warning := STYLE.label(I18n.t("pause.confirm_loss"), 19)
 	warning.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	warning.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_warning = warning
 	_confirm.add_child(warning)
 	var confirm := STYLE.button(I18n.t("menu.confirm"), true)
 	confirm.name = "ConfirmLoss"
@@ -144,6 +146,7 @@ func _request_main_menu() -> void:
 
 func _ask_loss(action: StringName) -> void:
 	_pending = action
+	_warning.text = I18n.t("pause.confirm_restart" if action == &"restart" else "pause.confirm_loss")
 	_actions.hide()
 	_confirm.show()
 	_confirm.get_child(2).grab_focus()

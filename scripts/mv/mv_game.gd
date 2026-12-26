@@ -182,6 +182,7 @@ func _connect_signals() -> void:
 	_entities.checkpoint_touched.connect(func(_pos: Vector2): _hud.show_toast(I18n.t("hud.checkpoint_saved"), 2.8))
 	_entities.letter_heard.connect(_on_letter_heard)
 	_entities.song_finished.connect(_on_song_finished)
+	_entities.song_missed.connect(func(): _hud.show_toast(I18n.t("song.missed"), 3.4))
 	_entities.gate_entered.connect(_on_gate_entered)
 	_entities.shortcut_entered.connect(_on_shortcut_entered)
 	_entities.chime_opened.connect(func(_id: String): _hud.show_toast(I18n.t("shortcut.chime_opened"), 3.4))
@@ -376,6 +377,8 @@ func _on_npc_prompt_changed(text: String) -> void:
 
 func _on_npc_interacted(dialog_key: String) -> void:
 	var line := I18n.t(dialog_key)
+	if Progress.hear_words(dialog_key):
+		_hud.show_toast(I18n.t("book.words_kept"), 3.0)
 	_dialog.open_lines([line])
 
 
@@ -473,6 +476,7 @@ func _process(delta: float) -> void:
 		Progress.play_seconds += delta
 	_update_camera(delta)
 	_update_lighting()
+	_keep_bells_clear()
 	_step_motes(delta)
 
 
@@ -523,6 +527,14 @@ func _bell_view_y(y: float, half_y: float, zoom_v: float) -> float:
 	var hud := (72.0 + ViewportPolicy.safe_insets.y) / maxf(zoom_v, 0.1)
 	var want := first.y - 170.0 - hud + half_y
 	return minf(y, maxf(want, p.y + 130.0 - half_y))
+
+
+func _keep_bells_clear() -> void:
+	var points: Array[Vector2] = []
+	var view := get_viewport().get_canvas_transform()
+	for bell: Dictionary in _entities.bells:
+		points.append(view * (bell.pos as Vector2))
+	_hud.avoid_top_right(points, 62.0 * _camera.zoom.x)
 
 
 func _update_lighting() -> void:

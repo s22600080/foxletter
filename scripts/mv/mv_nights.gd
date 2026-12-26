@@ -1511,4 +1511,11 @@ func _draw_top() -> void:
 			var a := clampf(minf(u / 0.2, (1.0 - u) / 0.25), 0.0, 1.0)
 			var on_floor: bool = s.get("floor", false)
 			var lift := 0.0 if on_floor else 24.0 * maxf(0.0, u - 0.75) * 4.0
+			# 밝은 바닥이나 물건 위에서도 읽히게 말 뒤에 어두운 띠를 깐다
+			if not on_floor and _in_house():
+				var half := STYLE.MEDIUM.get_string_size(s.text, HORIZONTAL_ALIGNMENT_LEFT, -1, s.sz).x * 0.5 + 18.0
+				var band := StyleBoxFlat.new()
+				band.bg_color = Color(0.05, 0.03, 0.09, 0.62 * a)
+				band.set_corner_radius_all(14)
+				band.draw(ci.get_canvas_item(), Rect2(s.x - half, s.y - lift - s.sz * 1.02, half * 2.0, s.sz * 1.46))
 			_text(ci, s.text, s.x - (cam if on_floor else 0.0), s.y - lift, s.sz, Color(s.col, a))

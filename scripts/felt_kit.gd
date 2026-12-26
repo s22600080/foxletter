@@ -5,14 +5,13 @@ extends RefCounted
 ## felt button faces with stuffed depth, the sliding yarn-ball selection cursor
 ## and the drifting wool-fluff ambience. Presentation only.
 
-const YARN := preload("res://assets/template/cat/yarn.webp")
 const FISH := preload("res://assets/template/cat/fish.webp")
-const INK := Color("#42291d")
-const COCOA := Color("#6b3a24")
-const CREAM := Color("#fff1d1")
+const INK := Color("#f6e7d4")
+const COCOA := Color("#f0cb7e")
+const CREAM := Color("#241a30")
 const THREAD := Color("#fff4dd")
-const STITCH := Color("#b67c51")
-const TOMATO := Color("#d85537")
+const STITCH := Color("#b08a66")
+const TOMATO := Color("#a03a46")
 const MUSTARD := Color("#e3a33b")
 const TEAL := Color("#4f9a93")
 const ROSE := Color("#d9788a")
@@ -42,7 +41,7 @@ void fragment() {
 const VEIL_SHADER := """
 shader_type canvas_item;
 uniform sampler2D screen_tex : hint_screen_texture, filter_linear;
-uniform vec4 tint : source_color = vec4(0.2, 0.1, 0.05, 1.0);
+uniform vec4 tint : source_color = vec4(0.06, 0.04, 0.10, 1.0);
 uniform float strength = 0.55;
 uniform float blur = 2.2;
 void fragment() {
@@ -176,22 +175,31 @@ static func draw_sewn_button(ci: CanvasItem, c: Vector2, r: float, base: Color, 
 	ci.draw_line(c + Vector2(-d, -d), c + Vector2(d, d), thread, maxf(1.2, r * 0.1), true)
 	ci.draw_line(c + Vector2(d, -d), c + Vector2(-d, d), thread, maxf(1.2, r * 0.1), true)
 
-## The in-game yarn ball sprite, reused as a UI motif (cursor, badges).
+## 작은 달. 메뉴 커서와 표시에 쓴다.
 static func draw_yarn(ci: CanvasItem, c: Vector2, r: float, spin: float = 0.0, alpha: float = 1.0) -> void:
 	ci.draw_circle(c + Vector2(0, r * 0.2), r * 0.92, Color(0.2, 0.08, 0.02, 0.22 * alpha))
 	ci.draw_set_transform(c, spin, Vector2.ONE)
-	ci.draw_texture_rect(YARN, Rect2(Vector2(-r, -r) * 1.08, Vector2(r, r) * 2.16), false, Color(1, 1, 1, alpha))
+	ci.draw_texture_rect(yarn_icon(48), Rect2(Vector2(-r, -r) * 1.08, Vector2(r, r) * 2.16), false, Color(1, 1, 1, alpha))
 	ci.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 ## Small yarn texture for slider grabbers (HSlider draws icons at native size).
 static func yarn_icon(size: int) -> Texture2D:
 	if _yarn_small.has(size): return _yarn_small[size]
-	var image := YARN.get_image()
-	var texture: Texture2D = YARN
-	if image != null and not image.is_empty():
-		if image.is_compressed(): image.decompress()
-		image.resize(size, size, Image.INTERPOLATE_LANCZOS)
-		texture = ImageTexture.create_from_image(image)
+	# 작은 달: 금빛 원에 초승 그늘. 종과 글자의 달 모양과 같은 말투다.
+	var image := Image.create(size, size, false, Image.FORMAT_RGBA8)
+	var c := Vector2(size, size) * 0.5
+	var r := size * 0.42
+	for y in size:
+		for x in size:
+			var p := Vector2(x + 0.5, y + 0.5)
+			var d := p.distance_to(c) - r
+			if d >= 1.0: continue
+			var col := Color("#f0cb7e").lerp(Color("#fff2d2"), clampf(0.5 - (p.y - c.y) / size, 0.0, 1.0))
+			if p.distance_to(c + Vector2(-r * 0.55, -r * 0.2)) > r * 1.12: col = col.darkened(0.32)
+			if d > -1.8: col = Color("#6b4a2c")
+			col.a = clampf(1.0 - d, 0.0, 1.0)
+			image.set_pixel(x, y, col)
+	var texture := ImageTexture.create_from_image(image)
 	_yarn_small[size] = texture
 	return texture
 
@@ -337,8 +345,8 @@ class FeltFace extends Control:
 		var face_tone := tone
 		var face_edge := edge
 		if kind == &"tab" and toggled_on:
-			face_tone = FeltKit.COCOA
-			face_edge = Color("#40200f")
+			face_tone = Color("#a03a46")
+			face_edge = Color("#5e1f2c")
 		if disabled:
 			face_tone = face_tone.lerp(Color("#d9c9ad"), 0.6)
 			face_edge = face_edge.lerp(Color("#c7b394"), 0.6)
@@ -348,7 +356,7 @@ class FeltFace extends Control:
 		if kind == &"item" or kind == &"ghost":
 			if active or pressed:
 				var patch := Rect2(Vector2(0, 2 - lift), Vector2(w, h - 4))
-				FeltKit.flat(Color(1.0, 0.98, 0.93, 0.92 if kind == &"item" else 0.25), radius).draw(get_canvas_item(), patch)
+				FeltKit.flat(Color(0.33, 0.25, 0.44, 0.96) if kind == &"item" else Color(1.0, 0.98, 0.93, 0.25), radius).draw(get_canvas_item(), patch)
 				FeltKit.draw_stitches(self, patch.grow(-5), radius - 5, Color(FeltKit.STITCH, 0.9), 1.6, 6, 4)
 			_badge(h * 0.5 - (lift if active else 0.0))
 			return

@@ -2,13 +2,15 @@ extends RefCounted
 ## Felted-wool UI kit (materials drawn by felt_kit.gd): cream felt cards with stitched borders, chunky display
 ## type for titles/headings/numbers, Nunito (+ Noto Sans SC) for body copy and buttons.
 
-const INK := Color("#42291d")
-const CREAM := Color("#fff1d1")
-const ACCENT := Color("#d85537")
-const STITCH := Color("#b67c51")
-const WOOL := Color("#f6e2bb")
-const COCOA := Color("#6b3a24")
-const MUTED := Color("#8a5a3c")
+# 타이틀·HUD·수첩과 같은 밤 숲 색. INK는 어두운 판 위의 글자색이다.
+const INK := Color("#f6e7d4")
+const CREAM := Color("#241a30")
+const ACCENT := Color("#a03a46")
+const STITCH := Color("#b08a66")
+const WOOL := Color("#382a48")
+const COCOA := Color("#f0cb7e")
+const MUTED := Color("#c9b5cc")
+const CARD := Color(0.13, 0.09, 0.18, 0.98)
 const FONT := preload("res://assets/template/fonts/ui_regular.tres")
 const MEDIUM := preload("res://assets/template/fonts/ui_medium.tres")
 const BOLD := preload("res://assets/template/fonts/ui_bold.tres")
@@ -88,7 +90,7 @@ static func trimmed(base: Font, font_size: int, top_em: float, bottom_em: float)
 	variation.spacing_bottom = -roundi(font_size * bottom_em)
 	return variation
 
-static func display(node: Label, font_size: int, fill: Color = CREAM, outline: Color = COCOA, outline_size: int = 10) -> Label:
+static func display(node: Label, font_size: int, fill: Color = INK, outline: Color = CREAM, outline_size: int = 10) -> Label:
 	node.add_theme_font_override("font", trimmed(DISPLAY, font_size, 0.34, 0.36))
 	node.add_theme_font_size_override("font_size", font_size)
 	node.add_theme_color_override("font_color", fill)
@@ -134,7 +136,7 @@ static func button(text: String, primary: bool = false) -> Button:
 	node.add_theme_font_override("font", BOLD if primary else MEDIUM)
 	node.add_theme_font_size_override("font_size", 22 if primary else 18)
 	if primary:
-		FeltKit.felt_button(node, &"primary", ACCENT, Color("#9b3520"))
+		FeltKit.felt_button(node, &"primary", ACCENT, Color("#5e1f2c"))
 	else:
 		FeltKit.felt_button(node, &"wool", WOOL, STITCH)
 	var font_color := Color("#fffaf0") if primary else INK
@@ -142,7 +144,7 @@ static func button(text: String, primary: bool = false) -> Button:
 		node.add_theme_color_override(key, font_color)
 	node.add_theme_color_override("font_disabled_color", Color(font_color, 0.5))
 	if primary:
-		node.add_theme_color_override("font_outline_color", Color("#8e2f1b"))
+		node.add_theme_color_override("font_outline_color", Color("#4c1822"))
 		node.add_theme_constant_override("outline_size", 4)
 	node.accessibility_name = text
 	return node
@@ -156,7 +158,7 @@ static func menu_item(node: Button) -> Button:
 	for key in ["font_color", "font_focus_color", "font_pressed_color"]:
 		node.add_theme_color_override(key, COCOA)
 	for key in ["font_hover_color", "font_hover_pressed_color"]:
-		node.add_theme_color_override(key, ACCENT.darkened(0.2))
+		node.add_theme_color_override(key, Color("#ffe8c2"))
 	return node
 
 ## Felt plaque: cream card stylebox + felt grain + a running stitch inside the edge.

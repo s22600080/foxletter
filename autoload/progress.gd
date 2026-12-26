@@ -23,6 +23,7 @@ var started := false
 var intro_seen := false
 var heard: Array[String] = []
 var pages: Array[String] = []
+var words: Array[String] = []  # 유령에게 들은 말(문장 키). 다시 읽는 데만 쓴다.
 var shortcuts: Array[String] = []
 var bosses: Dictionary = {}
 var visited: Dictionary = {}
@@ -48,6 +49,7 @@ func _reset_fields() -> void:
 	intro_seen = false
 	heard = []
 	pages = []
+	words = []
 	shortcuts = []
 	lullaby_sung = false
 	bosses = {"teacup_lady": false, "pendulum_knight": false, "witch": false}
@@ -122,6 +124,16 @@ func has_page(id: String) -> bool:
 
 func page_count() -> int:
 	return pages.size()
+
+
+## 유령에게 들은 말을 수첩에 남긴다. 아무것도 열지 않는다.
+func hear_words(key: String) -> bool:
+	if not key.begins_with("story.ghost_") or words.has(key):
+		return false
+	words.append(key)
+	save()
+	progress_changed.emit()
+	return true
 
 
 ## Records a discovered loop shortcut purely so the world map draws its dotted arc.
@@ -213,6 +225,7 @@ func to_dict() -> Dictionary:
 		"intro_seen": intro_seen,
 		"heard": heard.duplicate(),
 		"pages": pages.duplicate(),
+		"words": words.duplicate(),
 		"shortcuts": shortcuts.duplicate(),
 		"bosses": bosses.duplicate(true),
 		"visited": visited.duplicate(true),
@@ -242,6 +255,11 @@ func from_dict(data: Dictionary) -> void:
 		for p: Variant in data.pages:
 			if PAGE_ORDER.has(str(p)) and not pages.has(str(p)):
 				pages.append(str(p))
+	if data.get("words") is Array:
+		for w: Variant in data.words:
+			var key := str(w)
+			if key.begins_with("story.ghost_") and not words.has(key):
+				words.append(key)
 	if data.get("shortcuts") is Array:
 		for sc: Variant in data.shortcuts:
 			var sid := str(sc)

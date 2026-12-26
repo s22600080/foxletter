@@ -37,6 +37,8 @@ var _btn_candle: Button
 var _book_btn: Button
 var _map_btn: Button
 var _pause_btn: Button
+var _tr_down := 0.0
+var _tr_low := false
 
 
 func _ready() -> void:
@@ -313,6 +315,32 @@ func _process(delta: float) -> void:
 			_toast_pill.hide()
 
 
+## 종처럼 꼭 보여야 하는 것이 오른쪽 위 단추 자리에 오면 단추를 아래로 내린다.
+func avoid_top_right(points: Array[Vector2], radius: float) -> void:
+	var tr: Control = _root.get_node("TopRightButtons")
+	var sz := tr.get_combined_minimum_size()
+	var vp := get_viewport().get_visible_rect().size
+	var s := ViewportPolicy.safe_insets
+	var home := Rect2(vp.x - sz.x - 18.0 - s.z, 16.0 + s.y, sz.x, sz.y).grow(radius)
+	var covers := func(down: float) -> bool:
+		return points.any(func(p: Vector2) -> bool: return Rect2(home.position + Vector2(0, down), home.size).has_point(p))
+	# 종이 있는 방에서 한 번 내려오면, 종을 가리지 않는 한 방을 옮길 때까지 그 자리에 둔다.
+	# 누르려는 단추가 뛸 때마다 오르내리지 않게 한다.
+	if _tr_low and not points.is_empty() and not covers.call(_tr_down):
+		return
+	var down := 0.0
+	for i in points.size() + 1:
+		if not covers.call(down): break
+		for p in points:
+			if Rect2(home.position + Vector2(0, down), home.size).has_point(p): down = maxf(down, p.y + radius + 1.0 - (16.0 + s.y))
+	var low := down > 0.0
+	if low == _tr_low and absf(down - _tr_down) < 1.0:
+		return
+	_tr_low = low
+	_tr_down = down
+	_layout()
+
+
 func _layout() -> void:
 	if not is_instance_valid(_root):
 		return
@@ -325,16 +353,22 @@ func _layout() -> void:
 	var tr: Control = _root.get_node("TopRightButtons")
 	var tr_sz := tr.get_combined_minimum_size()
 	tr.size = tr_sz
-	tr.position = Vector2(vp.x - tr_sz.x - 18.0 - s.z, 16.0 + s.y)
+	tr.position = Vector2(vp.x - tr_sz.x - 18.0 - s.z, 16.0 + s.y + _tr_down)
 
 	var tsz := _toast_pill.get_combined_minimum_size()
 	_toast_pill.size = tsz
-	_toast_pill.position = Vector2((vp.x - tsz.x) * 0.5, 22.0 + s.y)
+	# 화면이 좁으면 알림이 위쪽 단추를 덮으니 단추 아래로 내린다
+	var toast_at := Rect2(Vector2((vp.x - tsz.x) * 0.5, 22.0 + s.y), tsz)
+	if toast_at.grow(8.0).intersects(Rect2(tr.position, tr_sz)):
+		toast_at.position.y = tr.position.y + tr_sz.y + 12.0
+	_toast_pill.position = toast_at.position
 
 	var psz := _prompt_pill.get_combined_minimum_size()
 	_prompt_pill.size = psz
-	_prompt_pill.position = Vector2((vp.x - psz.x) * 0.5, vp.y - 118.0 - s.w)
+	_prompt_pill.position = Vector2((vp.x - psz.x) * 0.5, vp.y - psz.y - 20.0 - s.w)
 
+	if _boss_bar_wrap.visible:
+		_prompt_pill.position.y -= 96.0
 	var bsz := _boss_bar_wrap.get_combined_minimum_size()
 	_boss_bar_wrap.size = bsz
 	_boss_bar_wrap.position = Vector2((vp.x - bsz.x) * 0.5, vp.y - bsz.y - 22.0 - s.w)

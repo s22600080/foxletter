@@ -206,6 +206,21 @@ func _run() -> void:
 	book.close_book()
 	_assert(not book.is_open and not paused, "MvBook must close and resume tree")
 
+	# 유령의 말은 수첩에 남고, 종은 위쪽 단추에 가려지지 않는다
+	_assert(progress.hear_words("story.ghost_a1") and not progress.hear_words("story.ghost_a1"), "Ghost words are kept once")
+	book.open_book()
+	book.current_index = book.words_index
+	book._refresh()
+	_assert(book._rhyme_lbl.text.contains(root.get_node("I18n").t("story.ghost_a1").replace("\n", " ")), "Notebook must show what the ghost said")
+	book.close_book()
+	game._load_room("a1", catalog.tile_to_world(31.0, 21.0))
+	game._snap_camera()
+	await _tick(4)
+	var tr: Control = game._hud._root.get_node("TopRightButtons")
+	for bell: Dictionary in entities.bells:
+		var on_screen: Vector2 = root.get_canvas_transform() * (bell.pos as Vector2)
+		_assert(not tr.get_global_rect().grow(20.0).has_point(on_screen), "HUD buttons must not cover a bell")
+
 	progress.mark_shortcut("woods_cellar")
 	progress.mark_shortcut("mirror_tower")
 	world_map.open_map("a2")
@@ -217,6 +232,7 @@ func _run() -> void:
 	progress.reset_new_game()
 	_assert(progress.page_count() == 0 and progress.shortcuts.is_empty(), "Reset clears pages and shortcuts")
 	progress.from_dict(snap)
+	_assert(progress.words.size() == 1 and progress.words.has("story.ghost_a1"), "Save roundtrip must keep ghost words")
 	_assert(progress.has_page("p1") and progress.has_shortcut("woods_cellar") and progress.has_shortcut("mirror_tower"),
 		"Save roundtrip must preserve torn pages and discovered shortcuts")
 

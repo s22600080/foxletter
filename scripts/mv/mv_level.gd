@@ -281,9 +281,48 @@ func _process(delta: float) -> void:
 		_props_draw.queue_redraw()
 
 
+## 자리마다 늘 같은 값이 나오는 0~1 난수. 다시 그려도 선이 떨리지 않는다.
+func _h(x: float, salt: float) -> float:
+	return fposmod(sin(x * 12.9898 + salt * 78.233) * 43758.5453, 1.0)
+
+
+## 자로 그은 선 대신 조금씩 흔들리는 먹선
+func _ink(a: Vector2, b: Vector2, width: float, col: Color, wobble: float = 1.6) -> void:
+	var n := maxi(1, int(a.distance_to(b) / 26.0))
+	var side := (b - a).normalized().orthogonal()
+	var pts := PackedVector2Array()
+	for i in n + 1:
+		var p := a.lerp(b, float(i) / float(n))
+		var off := 0.0 if i == 0 or i == n else (_h(p.x + p.y * 1.7, 3.0) - 0.5) * 2.0 * wobble
+		pts.append(p + side * off)
+	_terrain_draw.draw_polyline(pts, col, width, true)
+
+
+## 윗면에 덮인 이끼·먼지·칠. 아래쪽 가장자리가 울퉁불퉁하게 흘러내린다.
+func _top_cover(rect: Rect2, trim: Color, deep: float) -> void:
+	var pts := PackedVector2Array([rect.position + Vector2(0, -2), Vector2(rect.end.x, rect.position.y - 2)])
+	var x := rect.end.x
+	while x > rect.position.x:
+		pts.append(Vector2(x, rect.position.y + deep * (0.45 + _h(x, rect.position.y) * 0.9)))
+		x -= 11.0 + _h(x, 5.0) * 13.0
+	pts.append(Vector2(rect.position.x, rect.position.y + deep * 0.6))
+	_terrain_draw.draw_colored_polygon(pts, trim)
+	_ink(rect.position, Vector2(rect.end.x, rect.position.y), 3.0, trim.lightened(0.30), 1.0)
+
+
+func _grass(from_x: float, to_x: float, y: float, col: Color) -> void:
+	var x := from_x + 4.0
+	while x < to_x - 4.0:
+		var tall := 5.0 + _h(x, y) * 11.0
+		var lean := (_h(x, 9.0) - 0.5) * 9.0
+		_terrain_draw.draw_colored_polygon(PackedVector2Array([Vector2(x - 2.2, y + 2.0), Vector2(x + lean, y - tall), Vector2(x + 2.2, y + 2.0)]), col.lightened(_h(x, 2.0) * 0.22))
+		x += 7.0 + _h(x, 7.0) * 17.0
+
+
 func _draw_terrain() -> void:
 	var trim: Color = MvCatalog.ZONE_TRIM.get(zone, Color("#665577"))
 	var outline := Color(0.07, 0.04, 0.09, 0.95)
+	var moss := Color("#46543f")
 	for r: Variant in room_data.get("solid", []):
 		if not r is Array or r.size() < 4:
 			continue
@@ -292,21 +331,50 @@ func _draw_terrain() -> void:
 			_terrain_draw.draw_texture_rect(_tile_tex, rect, true)
 		else:
 			_terrain_draw.draw_rect(rect, trim.darkened(0.5))
-		# Top decorative ledge highlight & hand-inked outline
-		_terrain_draw.draw_rect(Rect2(rect.position, Vector2(rect.size.x, 7.0)), trim.lightened(0.18))
-		_terrain_draw.draw_rect(rect, outline, false, 3.0)
+		# 아래로 갈수록 어두워져 덩어리로 보인다
+		var shade := Color(0.05, 0.03, 0.08)
+		_terrain_draw.draw_polygon(PackedVector2Array([rect.position, Vector2(rect.end.x, rect.position.y), rect.end, Vector2(rect.position.x, rect.end.y)]),
+			PackedColorArray([Color(shade, 0.0), Color(shade, 0.0), Color(shade, 0.55), Color(shade, 0.55)]))
+		_ink(Vector2(rect.position.x, rect.position.y), Vector2(rect.position.x, rect.end.y), 3.0, outline)
+		_ink(Vector2(rect.end.x, rect.position.y), rect.end, 3.0, outline)
+		_ink(Vector2(rect.position.x, rect.end.y), rect.end, 3.0, outline)
+		if rect.position.y > 8.0:
+			_top_cover(rect, moss if zone == "woods" else trim.darkened(0.12), 15.0 if zone == "woods" else 9.0)
+			if zone == "woods":
+				_grass(rect.position.x, rect.end.x, rect.position.y, moss)
 
-	# One-way platforms (ornate wooden/iron storybook beams)
+	# 한쪽으로만 막힌 발판: 숲은 나뭇가지, 다른 곳은 닳은 널빤지
 	for p: Variant in room_data.get("platform", []):
 		if not p is Array or p.size() < 3:
 			continue
 		var prect := Rect2(float(p[0]) * T, float(p[1]) * T, float(p[2]) * T, 18.0)
-		_terrain_draw.draw_rect(prect, trim.darkened(0.28))
-		_terrain_draw.draw_rect(Rect2(prect.position, Vector2(prect.size.x, 5.0)), trim.lightened(0.32))
-		_terrain_draw.draw_rect(prect, outline, false, 2.5)
-		# Small decorative brackets underneath
-		_terrain_draw.draw_line(prect.position + Vector2(8, 18), prect.position + Vector2(18, 28), outline, 3.0)
-		_terrain_draw.draw_line(prect.position + Vector2(prect.size.x - 8, 18), prect.position + Vector2(prect.size.x - 18, 28), outline, 3.0)
+		var wood := Color("#4a3b3d") if zone == "woods" else trim.darkened(0.30)
+		var body := PackedVector2Array([prect.position, Vector2(prect.end.x, prect.position.y)])
+		var x := prect.end.x
+		while x > prect.position.x + 6.0:
+			var u := (x - prect.position.x) / prect.size.x
+			var thick := 13.0 + 6.0 * sin(u * PI) + (_h(x, 4.0) - 0.5) * 4.0
+			body.append(Vector2(x, prect.position.y + thick))
+			x -= 18.0 + _h(x, 6.0) * 16.0
+		body.append(Vector2(prect.position.x, prect.position.y + 11.0))
+		_terrain_draw.draw_colored_polygon(body, wood)
+		for k in 3:
+			var gx := prect.position.x + prect.size.x * (0.08 + 0.30 * k)
+			var gy := prect.position.y + 8.0 + k % 2 * 3.0
+			_ink(Vector2(gx, gy), Vector2(gx + prect.size.x * 0.22, gy + 1.5), 1.5, wood.darkened(0.35))
+		var under := body.slice(1)
+		under.append(prect.position)
+		_terrain_draw.draw_polyline(under, outline, 2.5, true)
+		_ink(prect.position, Vector2(prect.end.x, prect.position.y), 4.0, (moss if zone == "woods" else trim).lightened(0.28), 0.8)
+		if zone == "woods":
+			_grass(prect.position.x + 6.0, prect.end.x - 6.0, prect.position.y, moss)
+			for side: float in [0.16, 0.82]:
+				var tip := Vector2(prect.position.x + prect.size.x * side, prect.position.y + 16.0)
+				_terrain_draw.draw_polyline(PackedVector2Array([tip, tip + Vector2(6, 12), tip + Vector2(2, 24)]), outline, 2.0, true)
+		else:
+			for side: float in [-1.0, 1.0]:
+				var c := Vector2(prect.position.x + 14.0 if side < 0.0 else prect.end.x - 14.0, prect.position.y + 15.0)
+				_terrain_draw.draw_arc(c + Vector2(-side * 12.0, 0.0), 12.0, 0.0 if side > 0.0 else PI * 0.5, PI * 0.5 if side > 0.0 else PI, 8, outline, 3.0, true)
 
 	# Spikes (thorny crimson-iron briars)
 	for sr: Rect2 in spike_rects:

@@ -286,7 +286,12 @@ func _spawn_npc(pos: Vector2, dialog_key: String) -> void:
 	var holder := Node2D.new()
 	holder.position = pos
 	var sp := _make_sprite(TEX["ghost_npc"], 0.44, 246.0, 256.0, 0)
-	sp.modulate = Color(0.85, 0.94, 1.0, 0.82)
+	sp.modulate = Color(0.66, 0.70, 0.88, 0.66)
+	var glow := Node2D.new()
+	glow.draw.connect(func():
+		for i in 7:
+			glow.draw_circle(Vector2(0.0, -46.0), 74.0 - i * 9.0, Color(0.55, 0.68, 1.0, 0.030)))
+	holder.add_child(glow)
 	holder.add_child(sp)
 	add_child(holder)
 	npcs.append({"node": holder, "sprite": sp, "pos": pos, "dialog": dialog_key, "base_y": pos.y})

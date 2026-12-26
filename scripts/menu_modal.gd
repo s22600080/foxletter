@@ -19,7 +19,7 @@ func _ready() -> void:
 	overlay = ColorRect.new()
 	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	# Blurred, warm-vignetted veil over the scene instead of a flat dim.
-	overlay.color = Color(0.16, 0.08, 0.04, 1.0)
+	overlay.color = Color(0.06, 0.04, 0.10, 1.0)
 	overlay.material = FeltKit.veil_material(0.5)
 	overlay.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(overlay)
@@ -28,7 +28,7 @@ func _ready() -> void:
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	overlay.add_child(center)
 	panel = PanelContainer.new()
-	STYLE.felt_card(panel, Color(1.0, 0.955, 0.86, 0.98), 24)
+	STYLE.felt_card(panel, STYLE.CARD, 24)
 	center.add_child(panel)
 	chrome = VBoxContainer.new()
 	chrome.add_theme_constant_override("separation", 16)
@@ -50,7 +50,7 @@ func _layout() -> void:
 	_center.offset_bottom = -reserved
 	var available := get_viewport().get_visible_rect().size - Vector2(24, 24 + reserved)
 	var margin := 8 if available.y < 160.0 else 24
-	panel.add_theme_stylebox_override("panel", STYLE.card(Color(1.0, 0.955, 0.86, 0.98), margin))
+	panel.add_theme_stylebox_override("panel", STYLE.card(STYLE.CARD, margin))
 	# Hug the content: no tall empty plate under short lists.
 	var chrome_h := float(margin * 2 + 64)
 	var natural := content.get_combined_minimum_size().y + chrome_h

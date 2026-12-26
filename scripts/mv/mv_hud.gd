@@ -37,6 +37,8 @@ var _btn_candle: Button
 var _book_btn: Button
 var _map_btn: Button
 var _pause_btn: Button
+var _tr_down := 0.0
+var _tr_low := false
 
 
 func _ready() -> void:
@@ -313,6 +315,26 @@ func _process(delta: float) -> void:
 			_toast_pill.hide()
 
 
+## 종처럼 꼭 보여야 하는 것이 오른쪽 위 단추 자리에 오면 단추를 아래로 내린다.
+func avoid_top_right(points: Array[Vector2], radius: float) -> void:
+	var tr: Control = _root.get_node("TopRightButtons")
+	var sz := tr.get_combined_minimum_size()
+	var vp := get_viewport().get_visible_rect().size
+	var s := ViewportPolicy.safe_insets
+	var home := Rect2(vp.x - sz.x - 18.0 - s.z, 16.0 + s.y, sz.x, sz.y).grow(radius + (24.0 if _tr_low else 0.0))
+	var bottom := home.position.y - INF
+	for p in points:
+		if home.has_point(p):
+			bottom = maxf(bottom, p.y)
+	var low := bottom > -INF
+	var down := bottom + radius + 10.0 - (16.0 + s.y) if low else 0.0
+	if low == _tr_low and absf(down - _tr_down) < 6.0:
+		return
+	_tr_low = low
+	_tr_down = down
+	_layout()
+
+
 func _layout() -> void:
 	if not is_instance_valid(_root):
 		return
@@ -325,7 +347,7 @@ func _layout() -> void:
 	var tr: Control = _root.get_node("TopRightButtons")
 	var tr_sz := tr.get_combined_minimum_size()
 	tr.size = tr_sz
-	tr.position = Vector2(vp.x - tr_sz.x - 18.0 - s.z, 16.0 + s.y)
+	tr.position = Vector2(vp.x - tr_sz.x - 18.0 - s.z, 16.0 + s.y + _tr_down)
 
 	var tsz := _toast_pill.get_combined_minimum_size()
 	_toast_pill.size = tsz

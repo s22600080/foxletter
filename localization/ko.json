@@ -6,11 +6,10 @@
   "title.play": "모험 시작",
   "title.continue": "이어서 하기",
   "title.new_game": "처음부터 시작",
-  "title.controls": "이동: A / D · 점프: Space · 공격: J · 지도: M · 수첩: B · 일시정지: Esc · 그리고 K, C",
+  "title.controls": "이동: A / D · 점프: Space · 공격: J · 살펴보기: E · 지도: M · 수첩: B · 일시정지: Esc · 그리고 K, C",
   "title.controls.touch": "왼쪽 드래그로 이동 · 오른쪽 버튼으로 점프 / 공격 · 나머지 두 버튼은 직접 눌러 보기",
   "title.progress": "발견한 방 {rooms}/{total_rooms} · 들은 글자 {letters}/5",
   "ui.open_source_licenses": "오픈소스 라이선스",
-
   "menu.close": "닫기",
   "menu.confirm": "확인",
   "menu.cancel": "계속하기",
@@ -37,13 +36,11 @@
   "settings.controls.waiting": "새 키를 눌러요",
   "settings.controls.reset": "기본 조작키로 되돌리기",
   "settings.display": "화면 비율",
-
   "pause.title": "잠시 멈춤",
   "pause.resume": "이어서 탐험하기",
   "pause.restart": "체크포인트로 돌아가기",
   "pause.menu": "타이틀 화면으로",
   "pause.confirm_loss": "현재 탐험을 잠시 중단할까요? 마지막으로 켠 촛불 체크포인트까지의 진행은 저장되어 있습니다.",
-
   "hud.pause": "멈춤",
   "hud.map": "지도",
   "hud.book": "수첩",
@@ -59,7 +56,6 @@
   "hud.boss_locked": "문이 닫혔다…",
   "hud.boss_cleared": "봉인이 풀렸다!",
   "hud.hurt_respawn": "등불이 꺼졌다… 마지막 촛불에서 다시 깨어난다.",
-
   "map.title": "연결된 세계 지도",
   "map.legend": "● 현재 위치   ◆ 촛불   ★ 못 들은 글자   ◇ 찢어진 쪽   ▲ 보스   --- 숨은 길   [M / Tab / Esc 닫기]",
   "map.zone.woods": "달빛 숲",
@@ -67,8 +63,6 @@
   "map.zone.cellar": "촛불 지하실",
   "map.zone.tower": "시계탑",
   "map.stats": "탐험 {rooms}/{total} · 들은 글자 {letters}/5 · 동화책 {pages}/6",
-
-
   "letter.heard": "「{glyph}」 달 하나가 함께 떠 있다.",
   "letter.all_heard": "다섯 글자를 모두 들었다. 이어 부르면, 아는 노래가 된다.",
   "song.too_bright": "종소리가 불빛에 흩어진다…",
@@ -81,7 +75,6 @@
   "boss.rule.chandelier": "거꾸로 매달린 찻주전자가 떨어지며 저주가 깨졌다!",
   "boss.rule.knight": "기사가 꺼진 불빛의 자리로 들이받았다!",
   "boss.rule.witch_hide": "마녀가 어둠 속에서 너를 놓쳤다…",
-
   "book.title": "찢어진 동화책 수첩",
   "book.subtitle": "발견한 쪽 {pages}/6 · 들은 글자 {letters}/5   [← / → 넘기기 · B / Esc 닫기]",
   "book.empty_title": "비어 있는 쪽",
@@ -101,12 +94,10 @@
   "book.page.p5.rhyme": "다락 끝 작은 종이 어둠 속에 두 번 울리면,\n지붕 너머 탑으로 길이 열린다.",
   "book.page.p6.title": "여섯째 쪽 · 달빛 숲의 자장가",
   "book.page.p6.rhyme": "숲의 종이 다섯 번 울리는 밤,\n꺼진 등불 아래 마녀도 잠든다.",
-
   "zone.woods": "달빛 숲",
   "zone.house": "뒤바뀐 집",
   "zone.cellar": "촛불 지하실",
   "zone.tower": "시계탑",
-
   "room.a1": "달빛 숲 입구",
   "room.a2": "속삭이는 오솔길",
   "room.a3": "종이 매달린 나무",
@@ -123,26 +114,21 @@
   "room.t2": "톱니바퀴 방",
   "room.t3": "종이 울리는 방",
   "room.f1": "달빛 꼭대기 · 숨바꼭질의 방",
-
   "boss.teacup_lady": "금 간 찻잔 숙녀",
   "boss.pendulum_knight": "시계추 기사",
   "boss.witch": "숨바꼭질 마녀",
-
   "story.intro.1": "어젯밤, 언니가 부르던 자장가가 문득 끊어졌다.",
   "story.intro.2": "창밖 달빛 숲에는 찢어진 글자 조각들이 눈처럼 매달려 있었다.",
   "story.intro.3": "언니는 늘 말했지. ‘못 하는 게 아니야. 아직 모를 뿐이야.’",
   "story.intro.4": "작은 등불을 들고, 나는 언니의 목소리가 사라진 집으로 걸어 들어갔다.",
   "story.continue_hint": "[Space / Enter / 클릭으로 넘기기]",
-
   "story.ghost_a1": "“숲의 종은 낮에도 울려. 하지만 밤이 아니면 아무도 대답하지 않아.”",
   "story.ghost_h2": "“다락의 아이는 벽과 벽 사이를 오르더라. 사다리도 없는데.”",
   "story.ghost_c1": "“이 아래 기사는 너를 보는 게 아니야. 불빛을 보는 거지.”",
   "story.ghost_t3": "“마녀도 졸릴 때가 있대. 누가 자장가를 끝까지 불러 주기만 하면.”",
-
   "story.boss.teacup_lady": "“어머, 초대받지 않은 작은 여우네? 찻잔이 맞지 않는 손님은 여기 남아서 차를 마셔야 해!”",
   "story.boss.pendulum_knight": "“째깍… 째깍… 불빛이 보인다. 거기 있구나.”",
   "story.boss.witch": "“꼭꼭 숨어라, 머리카락 보일라… 네 언니는 이제 내 동화책 속 글자야!”",
-
   "ending.sister_line": "“찾았다, 언니.”",
   "ending.normal.body": "마녀의 검은 망토가 찢긴 종이처럼 흩어지자,\n달빛 아래 언니가 떨리는 손으로 내 머플러를 잡아 주었다.\n하지만 자장가는 아직 끊어진 채였다. 마녀는 한 번도 잠들지 못했다.",
   "ending.true.body": "「달님도 자요」 마지막 음이 닿자 마녀는 스르르 눈을 감았다.\n멈춰 있던 시계탑이 부드럽게 울리고, 뒤바뀐 집의 저주가 풀렸다.\n두 여우는 서로의 손을 꼭 잡은 채 달빛 숲을 걸어 집으로 돌아갔다.",
@@ -151,7 +137,6 @@
   "ending.stats": "탐험한 방 {rooms}/{total} · 들은 글자 {letters}/5 · 쓰러진 횟수 {deaths} · 소요 시간 {time}",
   "ending.keep_exploring": "남은 방 계속 탐험하기",
   "ending.return_title": "타이틀 화면으로",
-
   "title.first_night": "첫 밤",
   "title.second_night": "둘째 밤",
   "ending.second_night": "둘째 밤으로",
@@ -212,7 +197,6 @@
   "night.two": "침대가 둘. 컵이 둘.",
   "night.in_frame": "액자 속에는, 내가 그린 동생.",
   "night.end": "— 끝 —",
-
   "tuning.display.fixed": "고정 비율 (16:9)",
   "tuning.display.adaptive": "유연 비율 (1:1 ~ 16:6)",
   "tuning.unit.seconds": "초",
@@ -223,7 +207,6 @@
   "tuning.category.PLAYER": "여우 조작",
   "tuning.category.ENEMIES": "적·보스",
   "tuning.category.ENVIRONMENT": "화면·분위기",
-
   "tuning.setting.move_speed": "달리기 속도",
   "tuning.description.move_speed": "여우의 좌우 이동 속도입니다. 다음 시작 시 적용됩니다.",
   "tuning.setting.acceleration": "가속도",
@@ -275,5 +258,9 @@
   "tuning.setting.filter_intensity": "필터 세기",
   "tuning.description.filter_intensity": "달빛 색감·안개 비네팅의 강도입니다.",
   "tuning.setting.particles_density": "입자 밀도",
-  "tuning.description.particles_density": "떠다니는 먼지·촛불 불티·전투 입자의 양입니다."
+  "tuning.description.particles_density": "떠다니는 먼지·촛불 불티·전투 입자의 양입니다.",
+  "book.words_tab": "말",
+  "book.words_title": "유령에게 들은 말",
+  "book.words_empty": "아직 들은 말이 없다.",
+  "book.words_kept": "들은 말을 수첩에 적어 두었다 (B)"
 }

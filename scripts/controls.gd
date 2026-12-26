@@ -61,9 +61,9 @@ static func reset() -> void:
 
 
 static func hint() -> String:
-	return "이동: %s / %s · 점프: %s · 공격: %s · 지도: %s\n수첩: %s · 일시정지: Esc · 그리고 %s, %s" % [
-		key_name(KEY_A), key_name(KEY_D), key_name(KEY_SPACE), key_name(KEY_J), key_name(KEY_M),
-		key_name(KEY_B), key_name(KEY_K), key_name(KEY_C)]
+	return "이동: %s / %s · 점프: %s · 공격: %s · 살펴보기: %s\n지도: %s · 수첩: %s · 일시정지: Esc · 그리고 %s, %s" % [
+		key_name(KEY_A), key_name(KEY_D), key_name(KEY_SPACE), key_name(KEY_J), key_name(KEY_E),
+		key_name(KEY_M), key_name(KEY_B), key_name(KEY_K), key_name(KEY_C)]
 
 
 static func _save() -> void:

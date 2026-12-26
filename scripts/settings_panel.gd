@@ -132,7 +132,7 @@ func _input(event: InputEvent) -> void:
 ## Felt track with a tomato wool fill and the game's yarn ball as the grabber.
 func _style_slider(slider: HSlider) -> void:
 	var track := StyleBoxFlat.new()
-	track.bg_color = Color("#ead3aa")
+	track.bg_color = Color("#2c2139")
 	track.border_color = Color(STYLE.STITCH, 0.7)
 	track.set_border_width_all(2)
 	track.set_corner_radius_all(8)
@@ -144,7 +144,7 @@ func _style_slider(slider: HSlider) -> void:
 	slider.add_theme_stylebox_override("slider", track)
 	var fill := track.duplicate() as StyleBoxFlat
 	fill.bg_color = STYLE.ACCENT
-	fill.border_color = Color("#9b3520")
+	fill.border_color = Color("#5e1f2c")
 	fill.shadow_size = 0
 	slider.add_theme_stylebox_override("grabber_area", fill)
 	var fill_hover := fill.duplicate() as StyleBoxFlat
@@ -192,7 +192,7 @@ static func _switch_icon(on: bool) -> Texture2D:
 	var w := 58
 	var h := 32
 	var image := Image.create(w, h, false, Image.FORMAT_RGBA8)
-	var track := STYLE.ACCENT if on else Color("#cdb592")
+	var track := STYLE.ACCENT if on else Color("#4a3a5c")
 	var knob_c := Vector2(w - 16.0, 16.0) if on else Vector2(16.0, 16.0)
 	for y in h:
 		for x in w:

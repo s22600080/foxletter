@@ -37,6 +37,8 @@ void fragment() {
 }
 """
 
+const Controls := preload("res://scripts/controls.gd")
+var _candle_told := false
 var current_room_id := "a1"
 var current_room_data: Dictionary = {}
 
@@ -182,7 +184,7 @@ func _connect_signals() -> void:
 	_entities.checkpoint_touched.connect(func(_pos: Vector2): _hud.show_toast(I18n.t("hud.checkpoint_saved"), 2.8))
 	_entities.letter_heard.connect(_on_letter_heard)
 	_entities.song_finished.connect(_on_song_finished)
-	_entities.song_missed.connect(func(): _hud.show_toast(I18n.t("song.missed"), 3.4))
+	_entities.song_missed.connect(func(): _hud.show_toast(_missed_line(), 4.6))
 	_entities.gate_entered.connect(_on_gate_entered)
 	_entities.shortcut_entered.connect(_on_shortcut_entered)
 	_entities.chime_opened.connect(func(_id: String): _hud.show_toast(I18n.t("shortcut.chime_opened"), 3.4))
@@ -324,6 +326,10 @@ func _on_candle_toggled(lit: bool) -> void:
 	_level.set_candle_lit(lit)
 	_entities.set_candle_lit(lit)
 	_hud.refresh_progress()
+	# 처음 불을 끈 사람은 눌러 둔 건지 껐다 켜는 건지 모른다. 한 번만 알려 준다.
+	if not lit and not _candle_told:
+		_candle_told = true
+		_hud.show_toast(I18n.t("hud.candle_out", {"key": Controls.key_name(KEY_C)}), 4.0)
 
 
 func _on_letter_heard(letter_id: String, first_time: bool) -> void:
@@ -334,6 +340,12 @@ func _on_letter_heard(letter_id: String, first_time: bool) -> void:
 		_hud.show_toast(I18n.t("letter.all_heard"), 5.0)
 	else:
 		_hud.show_toast(I18n.t("letter.heard", {"glyph": Progress.glyph_for(letter_id)}), 3.2)
+
+
+## 종은 처음부터 칠 수 있지만 차례는 숲을 돌며 듣는 노래다. 아직 덜 들었으면 여기서 붙잡혀 있지 말고 가 보라고 한다.
+func _missed_line() -> String:
+	var left := Progress.LETTER_ORDER.size() - Progress.letter_count()
+	return I18n.t("song.missed") if left <= 0 else I18n.t("song.missed_early", {"left": left})
 
 
 func _on_song_finished(in_the_dark: bool) -> void:
@@ -534,6 +546,9 @@ func _keep_bells_clear() -> void:
 	var view := get_viewport().get_canvas_transform()
 	for bell: Dictionary in _entities.bells:
 		points.append(view * (bell.pos as Vector2))
+	# 파란 여우의 몸짓도 단추에 가리지 않게 한다. 돌진은 오른쪽 끝까지 보여야 한다.
+	for echo: MvEcho in _entities.echoes:
+		points.append(view * (echo.position + Vector2(130.0 if echo.kind == "dash" else 0.0, -50.0)))
 	_hud.avoid_top_right(points, 62.0 * _camera.zoom.x)
 
 

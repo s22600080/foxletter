@@ -555,6 +555,11 @@ func try_interact() -> bool:
 		"npc":
 			npc_interacted.emit(str(_active_interact.dialog))
 			return true
+		"candle":
+			GameAudio.play(&"checkpoint")
+			_add_burst((_active_interact.pos as Vector2) + Vector2(0, -68), Color("#ffcf78"), 10)
+			checkpoint_touched.emit(_active_interact.pos)
+			return true
 	return false
 
 
@@ -673,6 +678,11 @@ func step(delta: float, player: MvPlayer) -> void:
 		if next_interact.is_empty() and ppos.distance_to(npc.pos) < 92.0:
 			next_interact = {"kind": "npc", "dialog": npc.dialog}
 			next_prompt = I18n.t("hud.interact")
+	if next_interact.is_empty():
+		for cp: Dictionary in checkpoints:
+			if ppos.distance_to(cp.pos) < 62.0:
+				next_interact = {"kind": "candle", "pos": cp.pos}
+				next_prompt = I18n.t("hud.rest")
 
 	_active_interact = next_interact
 	if next_prompt != _active_prompt_text:
@@ -737,7 +747,10 @@ func _step_enemies(delta: float, player: MvPlayer) -> void:
 				en.pos.x = clampf(en.pos.x + en.dir * spd * delta, 120.0, MvCatalog.ROOM_PIXEL_W - 120.0)
 				en.sprite.flip_h = en.dir < 0
 			"imp":
-				var target: Vector2 = ppos + Vector2(0, -40) if ppos.distance_to(en.pos) < 340.0 else en.home
+				# 불꽃은 제자리 둘레만 지키고, 한 번 부딪치면 잠시 물러난다. 끝없이 쫓기면 생각할 틈이 없다.
+				en["rest"] = maxf(0.0, float(en.get("rest", 0.0)) - delta)
+				var chase: bool = float(en.rest) <= 0.0 and ppos.distance_to(en.pos) < 340.0 and ppos.distance_to(en.home) < 460.0
+				var target: Vector2 = ppos + Vector2(0, -40) if chase else en.home
 				var diff: Vector2 = target - en.pos
 				if diff.length() > 10.0:
 					en.pos += diff.normalized() * en.speed * 0.72 * delta
@@ -776,6 +789,8 @@ func _step_enemies(delta: float, player: MvPlayer) -> void:
 		var ebox := Rect2(en.pos.x - 24.0, en.pos.y - 58.0, 48.0, 54.0)
 		if pbox.intersects(ebox):
 			player.take_damage(1, en.pos.x, false)
+			if en.kind == "imp":
+				en["rest"] = 2.2
 
 
 func _step_boss(delta: float, player: MvPlayer) -> void:

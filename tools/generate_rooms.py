@@ -149,8 +149,9 @@ rooms['a3'] = {
         {'t': 'imp', 'tx': 13.0, 'ty': 14.0},
         {'t': 'crow', 'tx': 26.0, 'ty': 9.0},
         {'t': 'doll', 'tx': 35.0, 'ty': 21.0},
+        {'t': 'checkpoint', 'tx': 4.0, 'ty': 21.0},
     ],
-    'has_checkpoint': False, 'letter_id': '', 'boss_id': '',
+    'has_checkpoint': True, 'letter_id': '', 'boss_id': '',
 }
 
 # a4 (3, 1): 무너진 다리 — 넓은 가시 협곡(대시 게이트!) + 건너편 체크포인트

@@ -221,6 +221,16 @@ func _run() -> void:
 		var on_screen: Vector2 = root.get_canvas_transform() * (bell.pos as Vector2)
 		_assert(not tr.get_global_rect().grow(20.0).has_point(on_screen), "HUD buttons must not cover a bell")
 
+	# 셋째 방에도 촛불이 있고, 불꽃은 제자리에서 멀리까지 쫓아오지 않는다
+	game._load_room("a3", catalog.tile_to_world(4.0, 21.0))
+	await _tick(4)
+	_assert(progress.checkpoint_room == "a3", "Third room must save at its candle")
+	game._load_room("a2", catalog.tile_to_world(36.0, 21.0))
+	await _tick(240)
+	for en: Dictionary in entities.enemies:
+		if en.kind == "imp":
+			_assert((en.pos as Vector2).distance_to(en.home) < 200.0, "Imp must stay near its perch")
+
 	progress.mark_shortcut("woods_cellar")
 	progress.mark_shortcut("mirror_tower")
 	world_map.open_map("a2")

@@ -143,9 +143,14 @@
         5.5,
         12.0
       ]
+    },
+    {
+      "t": "checkpoint",
+      "tx": 4.0,
+      "ty": 21.0
     }
   ],
-  "has_checkpoint": false,
+  "has_checkpoint": true,
   "letter_id": "",
   "boss_id": "",
   "ghost_platform": [

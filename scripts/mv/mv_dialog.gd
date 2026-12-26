@@ -209,8 +209,9 @@ func open_ending(is_true: bool) -> void:
 	_ending_badge.text = I18n.t("ending.true.badge") if is_true else I18n.t("ending.normal.badge")
 	_ending_quote.text = I18n.t("ending.sister_line")
 	_ending_body.text = I18n.t("ending.true.body") if is_true else I18n.t("ending.normal.body")
-	var secs := int(Progress.play_seconds)
-	var time_str := "%02d:%02d" % [int(secs / 60), secs % 60]
+	var kind := "true" if is_true else "any"
+	var fresh := Progress.record_time(kind)
+	var time_str := _clock(Progress.play_seconds)
 	_ending_stats.text = I18n.t("ending.stats", {
 		"rooms": Progress.visited_count(),
 		"total": MvCatalog.total_rooms(),
@@ -218,10 +219,16 @@ func open_ending(is_true: bool) -> void:
 		"deaths": Progress.deaths,
 		"time": time_str,
 	})
+	var best: float = Progress.best_times().get(kind, Progress.play_seconds)
+	_ending_stats.text += "\n" + (I18n.t("ending.new_best") if fresh else I18n.t("ending.best", {"time": _clock(best)}))
 	_line_wrap.hide()
 	_ending_center.show()
 	_ending_night_btn.visible = is_true
 	(_ending_night_btn if is_true else _ending_keep_btn).grab_focus()
+
+
+func _clock(t: float) -> String:
+	return "%02d:%05.2f" % [int(t / 60.0), fmod(t, 60.0)]
 
 
 func _begin_modal(mode: String) -> void:

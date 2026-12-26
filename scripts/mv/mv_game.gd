@@ -491,7 +491,10 @@ func _physics_process(delta: float) -> void:
 func _process(delta: float) -> void:
 	_time += delta
 	if not get_tree().paused and not _transitioning:
+		var before := int(Progress.play_seconds / 10.0)
 		Progress.play_seconds += delta
+		if int(Progress.play_seconds / 10.0) != before:
+			Progress.save() # 껐다 켜서 시간을 되돌리지 못하게
 	_update_camera(delta)
 	_update_lighting()
 	_keep_bells_clear()

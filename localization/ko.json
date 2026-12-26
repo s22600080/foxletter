@@ -147,6 +147,8 @@
   "ending.true.badge": "진엔딩 · 끝까지 부른 자장가",
   "ending.normal.badge": "엔딩 · 다시 만난 밤 (끊어진 자장가)",
   "ending.stats": "탐험한 방 {rooms}/{total} · 들은 글자 {letters}/5 · 쓰러진 횟수 {deaths} · 소요 시간 {time}",
+  "ending.new_best": "이 기기에서 가장 빠른 기록",
+  "ending.best": "가장 빠른 기록 {time}",
   "ending.keep_exploring": "남은 방 계속 탐험하기",
   "ending.return_title": "타이틀 화면으로",
   "title.first_night": "첫 밤",

@@ -279,11 +279,48 @@ func from_dict(data: Dictionary) -> void:
 	var cp: Variant = data.get("checkpoint_pos", [180.0, 1008.0])
 	if cp is Array and cp.size() >= 2:
 		checkpoint_pos = Vector2(float(cp[0]), float(cp[1]))
+	_check_place()
 	candle_lit = bool(data.get("candle_lit", true))
-	deaths = int(data.get("deaths", 0))
-	play_seconds = float(data.get("play_seconds", 0.0))
+	deaths = maxi(0, int(data.get("deaths", 0)))
+	play_seconds = maxf(0.0, float(data.get("play_seconds", 0.0)))
 	finished = bool(data.get("finished", false))
 	true_ending = bool(data.get("true_ending", false))
+
+
+## 없는 방이나 방 밖의 자리가 적힌 저장은 처음 촛불로 되돌린다
+func _check_place() -> void:
+	var path := "res://data/rooms/%s.json" % checkpoint_room
+	var room: Variant = null
+	if checkpoint_room.is_valid_identifier() and checkpoint_room != "index" and FileAccess.file_exists(path):
+		room = JSON.parse_string(FileAccess.get_file_as_string(path))
+	if room is Dictionary and room.get("size") is Array:
+		var limit := Vector2(float(room.size[0]), float(room.size[1])) * 48.0
+		if checkpoint_pos.is_finite() and Rect2(Vector2.ZERO, limit).has_point(checkpoint_pos):
+			return
+	checkpoint_room = "a1"
+	checkpoint_pos = Vector2(180.0, 1008.0)
+
+
+const RECORD_PATH := "user://records.json"
+
+## 이 기기에서 가장 빨리 끝낸 시간. 새 기록이면 true. 처음부터 다시 시작해도 남는다.
+func record_time(kind: String) -> bool:
+	var all := best_times()
+	if all.has(kind) and float(all[kind]) <= play_seconds:
+		return false
+	all[kind] = play_seconds
+	if persistence_enabled:
+		var f := FileAccess.open(RECORD_PATH, FileAccess.WRITE)
+		if f:
+			f.store_string(JSON.stringify(all))
+	return true
+
+
+func best_times() -> Dictionary:
+	if not persistence_enabled or not FileAccess.file_exists(RECORD_PATH):
+		return {}
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(RECORD_PATH))
+	return parsed if parsed is Dictionary else {}
 
 
 func save() -> bool:

@@ -321,15 +321,20 @@ func avoid_top_right(points: Array[Vector2], radius: float) -> void:
 	var sz := tr.get_combined_minimum_size()
 	var vp := get_viewport().get_visible_rect().size
 	var s := ViewportPolicy.safe_insets
-	# 종이 있는 방에서 한 번 내려오면 방을 옮길 때까지 그 자리에 둔다. 누르려는 단추가 움직이지 않게 한다.
-	var home := Rect2(vp.x - sz.x - 18.0 - s.z, 16.0 + s.y, sz.x, sz.y).grow(radius + (24.0 if _tr_low else 0.0))
-	var bottom := home.position.y - INF
-	for p in points:
-		if home.has_point(p):
-			bottom = maxf(bottom, p.y)
-	var low := bottom > -INF or (_tr_low and not points.is_empty())
-	var down := maxf(_tr_down if low else 0.0, bottom + radius + 10.0 - (16.0 + s.y))
-	if low == _tr_low and absf(down - _tr_down) < 6.0:
+	var home := Rect2(vp.x - sz.x - 18.0 - s.z, 16.0 + s.y, sz.x, sz.y).grow(radius)
+	var covers := func(down: float) -> bool:
+		return points.any(func(p: Vector2) -> bool: return Rect2(home.position + Vector2(0, down), home.size).has_point(p))
+	# 종이 있는 방에서 한 번 내려오면, 종을 가리지 않는 한 방을 옮길 때까지 그 자리에 둔다.
+	# 누르려는 단추가 뛸 때마다 오르내리지 않게 한다.
+	if _tr_low and not points.is_empty() and not covers.call(_tr_down):
+		return
+	var down := 0.0
+	for i in points.size() + 1:
+		if not covers.call(down): break
+		for p in points:
+			if Rect2(home.position + Vector2(0, down), home.size).has_point(p): down = maxf(down, p.y + radius + 1.0 - (16.0 + s.y))
+	var low := down > 0.0
+	if low == _tr_low and absf(down - _tr_down) < 1.0:
 		return
 	_tr_low = low
 	_tr_down = down

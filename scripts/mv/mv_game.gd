@@ -68,6 +68,9 @@ var _shake := 0.0
 var _time := 0.0
 var _active_prompt := ""
 var _in_boss_fight := false
+## 처음 세 방에서만, 그때 필요한 글쇠 하나를 보여 준다. 한 번 해 보면 다시 나오지 않는다.
+var _learned := {}
+var _walked := 0.0
 
 
 func _ready() -> void:
@@ -180,6 +183,7 @@ func _connect_signals() -> void:
 	_player.died.connect(_on_player_died)
 	_player.candle_toggled.connect(_on_candle_toggled)
 	_player.attacked.connect(_entities.on_player_attack)
+	_player.attacked.connect(func(_rect: Rect2, _facing: int): _learned["attack"] = true)
 
 	_entities.checkpoint_touched.connect(func(_pos: Vector2): _hud.show_toast(I18n.t("hud.checkpoint_saved"), 2.8))
 	_entities.letter_heard.connect(_on_letter_heard)
@@ -345,6 +349,8 @@ func _on_letter_heard(letter_id: String, first_time: bool) -> void:
 ## 종은 처음부터 칠 수 있지만 차례는 숲을 돌며 듣는 노래다. 아직 덜 들었으면 여기서 붙잡혀 있지 말고 가 보라고 한다.
 func _missed_line() -> String:
 	var left := Progress.LETTER_ORDER.size() - Progress.letter_count()
+	if left <= 0 and _entities.missed_right > 0:
+		return I18n.t("song.missed_part", {"right": _entities.missed_right})
 	return I18n.t("song.missed") if left <= 0 else I18n.t("song.missed_early", {"left": left})
 
 
@@ -490,6 +496,28 @@ func _process(delta: float) -> void:
 	_update_lighting()
 	_keep_bells_clear()
 	_step_motes(delta)
+	_teach_keys(delta)
+
+
+func _teach_keys(delta: float) -> void:
+	if ViewportPolicy.touch_mode or _dialog.is_open or not current_room_id in ["a1", "a2", "a3"]:
+		return
+	if absf(_player.velocity.x) > 60.0:
+		_walked += delta
+	if _walked > 0.6:
+		_learned["move"] = true
+	if _player.velocity.y < -200.0:
+		_learned["jump"] = true
+	if not _active_prompt.is_empty():
+		return
+	var line := ""
+	if not _learned.has("move"):
+		line = "hud.key_move"
+	elif not _learned.has("jump"):
+		line = "hud.key_jump"
+	elif not _learned.has("attack") and _entities.enemies.any(func(en: Dictionary) -> bool: return en.kind != "ghost" and (en.pos as Vector2).distance_to(_player.global_position) < 260.0):
+		line = "hud.key_attack"
+	_hud.set_prompt(I18n.t(line) if line else "")
 
 
 func _snap_camera() -> void:

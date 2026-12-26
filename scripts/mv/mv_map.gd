@@ -309,7 +309,7 @@ func _draw_map() -> void:
 			elif not str(r.boss_id).is_empty() and not Progress.is_boss_defeated(str(r.boss_id)):
 				mark = "▲"
 			elif not str(r.letter_id).is_empty() and not Progress.has_letter(str(r.letter_id)):
-				mark = "★"
+				mark = "★ ◆" if bool(r.has_checkpoint) else "★"
 			elif bool(r.has_checkpoint):
 				mark = "◆"
 			if not mark.is_empty():

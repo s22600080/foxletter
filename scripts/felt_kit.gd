@@ -345,8 +345,8 @@ class FeltFace extends Control:
 		var face_tone := tone
 		var face_edge := edge
 		if kind == &"tab" and toggled_on:
-			face_tone = FeltKit.COCOA
-			face_edge = Color("#40200f")
+			face_tone = Color("#a03a46")
+			face_edge = Color("#5e1f2c")
 		if disabled:
 			face_tone = face_tone.lerp(Color("#d9c9ad"), 0.6)
 			face_edge = face_edge.lerp(Color("#c7b394"), 0.6)
@@ -356,7 +356,7 @@ class FeltFace extends Control:
 		if kind == &"item" or kind == &"ghost":
 			if active or pressed:
 				var patch := Rect2(Vector2(0, 2 - lift), Vector2(w, h - 4))
-				FeltKit.flat(Color(1.0, 0.98, 0.93, 0.92 if kind == &"item" else 0.25), radius).draw(get_canvas_item(), patch)
+				FeltKit.flat(Color(0.33, 0.25, 0.44, 0.96) if kind == &"item" else Color(1.0, 0.98, 0.93, 0.25), radius).draw(get_canvas_item(), patch)
 				FeltKit.draw_stitches(self, patch.grow(-5), radius - 5, Color(FeltKit.STITCH, 0.9), 1.6, 6, 4)
 			_badge(h * 0.5 - (lift if active else 0.0))
 			return

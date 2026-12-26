@@ -14,6 +14,7 @@ var is_open := false
 var _prior_pause := false
 var _prior_focus: WeakRef
 var _confirm: VBoxContainer
+var _warning: Label
 var _actions: VBoxContainer
 var _pending: StringName
 var _settings: CanvasLayer
@@ -78,6 +79,7 @@ func _build_ui() -> void:
 	var warning := STYLE.label(I18n.t("pause.confirm_loss"), 19)
 	warning.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	warning.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_warning = warning
 	_confirm.add_child(warning)
 	var confirm := STYLE.button(I18n.t("menu.confirm"), true)
 	confirm.name = "ConfirmLoss"
@@ -144,6 +146,7 @@ func _request_main_menu() -> void:
 
 func _ask_loss(action: StringName) -> void:
 	_pending = action
+	_warning.text = I18n.t("pause.confirm_restart" if action == &"restart" else "pause.confirm_loss")
 	_actions.hide()
 	_confirm.show()
 	_confirm.get_child(2).grab_focus()

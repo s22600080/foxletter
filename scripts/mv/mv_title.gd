@@ -3,6 +3,7 @@ extends Control
 
 const STYLE := preload("res://scripts/menu_style.gd")
 const SETTINGS_SCRIPT := preload("res://scripts/settings_panel.gd")
+const MENU_MODAL := preload("res://scripts/menu_modal.gd")
 const LICENSES := preload("res://scripts/manus/open_source_licenses.gd")
 const BG_TEX := preload("res://assets/fox/ui/title_bg.png")
 const GAME_SCENE := "res://scenes/game.tscn"
@@ -151,7 +152,7 @@ void fragment() {
 
 		var new_btn := _menu_btn(I18n.t("title.new_game"), false)
 		new_btn.name = "NewGameButton"
-		new_btn.pressed.connect(_start_new)
+		new_btn.pressed.connect(_ask_new)
 		_btn_col.add_child(new_btn)
 		_menu_btns.append({"btn": new_btn, "primary": false, "in_row": false})
 	else:
@@ -206,6 +207,29 @@ func _start_continue() -> void:
 		return
 	_starting = true
 	get_tree().change_scene_to_file(GAME_SCENE)
+
+
+## 저장된 탐험이 있으면 지우기 전에 한 번 묻는다. 처음 고른 단추는 "그대로 두기"다.
+func _ask_new() -> void:
+	if _starting:
+		return
+	var ask := MENU_MODAL.new()
+	add_child(ask)
+	ask.heading("title.new_game")
+	var text := STYLE.label(I18n.t("title.confirm_new"), 19)
+	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	ask.content.add_child(text)
+	var erase := STYLE.button(I18n.t("title.confirm_new_yes"), true)
+	erase.name = "EraseSaveButton"
+	erase.pressed.connect(func():
+		ask.close_panel()
+		_start_new())
+	ask.content.add_child(erase)
+	var keep := ask.add_close_button()
+	keep.text = I18n.t("title.confirm_new_no")
+	ask.open_panel()
+	keep.grab_focus()
 
 
 func _start_new() -> void:

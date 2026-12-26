@@ -321,13 +321,14 @@ func avoid_top_right(points: Array[Vector2], radius: float) -> void:
 	var sz := tr.get_combined_minimum_size()
 	var vp := get_viewport().get_visible_rect().size
 	var s := ViewportPolicy.safe_insets
+	# 종이 있는 방에서 한 번 내려오면 방을 옮길 때까지 그 자리에 둔다. 누르려는 단추가 움직이지 않게 한다.
 	var home := Rect2(vp.x - sz.x - 18.0 - s.z, 16.0 + s.y, sz.x, sz.y).grow(radius + (24.0 if _tr_low else 0.0))
 	var bottom := home.position.y - INF
 	for p in points:
 		if home.has_point(p):
 			bottom = maxf(bottom, p.y)
-	var low := bottom > -INF
-	var down := bottom + radius + 10.0 - (16.0 + s.y) if low else 0.0
+	var low := bottom > -INF or (_tr_low and not points.is_empty())
+	var down := maxf(_tr_down if low else 0.0, bottom + radius + 10.0 - (16.0 + s.y))
 	if low == _tr_low and absf(down - _tr_down) < 6.0:
 		return
 	_tr_low = low

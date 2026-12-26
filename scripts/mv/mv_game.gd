@@ -182,6 +182,7 @@ func _connect_signals() -> void:
 	_entities.checkpoint_touched.connect(func(_pos: Vector2): _hud.show_toast(I18n.t("hud.checkpoint_saved"), 2.8))
 	_entities.letter_heard.connect(_on_letter_heard)
 	_entities.song_finished.connect(_on_song_finished)
+	_entities.song_missed.connect(func(): _hud.show_toast(I18n.t("song.missed"), 3.4))
 	_entities.gate_entered.connect(_on_gate_entered)
 	_entities.shortcut_entered.connect(_on_shortcut_entered)
 	_entities.chime_opened.connect(func(_id: String): _hud.show_toast(I18n.t("shortcut.chime_opened"), 3.4))

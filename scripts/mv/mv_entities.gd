@@ -8,6 +8,8 @@ class_name MvEntities
 signal checkpoint_touched(pos: Vector2)
 signal letter_heard(letter_id: String, first_time: bool)
 signal song_finished(in_the_dark: bool)
+## 다섯 번을 쳤는데 노래가 되지 않았다
+signal song_missed
 signal gate_entered
 signal shortcut_entered(target_room: String, target_pos: Vector2, shortcut_id: String)
 signal chime_opened(shortcut_id: String)
@@ -76,6 +78,7 @@ var _fx_draw: Node2D
 var _active_prompt_text := ""
 var _active_interact: Dictionary = {}
 var _rung: Array[int] = []
+var _tries := 0
 var _mini_rung: Array[int] = []
 var _last_lit_pos := Vector2(960.0, 1008.0)
 var _tone: AudioStreamPlayer
@@ -100,6 +103,7 @@ func clear_all() -> void:
 	knight_pillars.clear()
 	echoes.clear()
 	_rung.clear()
+	_tries = 0
 	_mini_rung.clear()
 	checkpoints.clear()
 	npcs.clear()
@@ -482,8 +486,12 @@ func _try_ring(hit_rect: Rect2, facing: int) -> void:
 	_rung.append(int(best.phase))
 	while _rung.size() > song.size():
 		_rung.pop_front()
+	_tries += 1
+	if _rung != song and _tries % song.size() == 0 and not Progress.lullaby_sung:
+		song_missed.emit()
 	if _rung == song:
 		_rung.clear()
+		_tries = 0
 		if not _candle_lit and not Progress.lullaby_sung:
 			Progress.lullaby_sung = true
 			shake_requested.emit(6.0)
@@ -594,7 +602,7 @@ func step(delta: float, player: MvPlayer) -> void:
 
 	for b: Dictionary in bells:
 		b.swing = maxf(0.0, b.swing - delta * 0.8)
-		b.glow = maxf(0.0, b.glow - delta * 0.7)
+		b.glow = maxf(0.0, b.glow - delta * 0.4)
 	for b: Dictionary in mini_bells:
 		b.swing = maxf(0.0, b.swing - delta * 0.85)
 		b.glow = maxf(0.0, b.glow - delta * 0.75)

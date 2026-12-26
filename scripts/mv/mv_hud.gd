@@ -357,12 +357,18 @@ func _layout() -> void:
 
 	var tsz := _toast_pill.get_combined_minimum_size()
 	_toast_pill.size = tsz
-	_toast_pill.position = Vector2((vp.x - tsz.x) * 0.5, 22.0 + s.y)
+	# 화면이 좁으면 알림이 위쪽 단추를 덮으니 단추 아래로 내린다
+	var toast_at := Rect2(Vector2((vp.x - tsz.x) * 0.5, 22.0 + s.y), tsz)
+	if toast_at.grow(8.0).intersects(Rect2(tr.position, tr_sz)):
+		toast_at.position.y = tr.position.y + tr_sz.y + 12.0
+	_toast_pill.position = toast_at.position
 
 	var psz := _prompt_pill.get_combined_minimum_size()
 	_prompt_pill.size = psz
-	_prompt_pill.position = Vector2((vp.x - psz.x) * 0.5, vp.y - 118.0 - s.w)
+	_prompt_pill.position = Vector2((vp.x - psz.x) * 0.5, vp.y - psz.y - 20.0 - s.w)
 
+	if _boss_bar_wrap.visible:
+		_prompt_pill.position.y -= 96.0
 	var bsz := _boss_bar_wrap.get_combined_minimum_size()
 	_boss_bar_wrap.size = bsz
 	_boss_bar_wrap.position = Vector2((vp.x - bsz.x) * 0.5, vp.y - bsz.y - 22.0 - s.w)

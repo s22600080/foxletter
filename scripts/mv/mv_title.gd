@@ -67,10 +67,13 @@ func _build_ui() -> void:
 	sh.code = """
 shader_type canvas_item;
 void fragment() {
-	float left_fade = smoothstep(0.72, 0.0, UV.x);
-	float bot_fade = smoothstep(0.55, 1.0, UV.y);
-	float a = clamp(0.28 + left_fade * 0.56 + bot_fade * 0.34, 0.25, 0.88);
-	COLOR = vec4(0.06, 0.04, 0.10, a);
+	float left_fade = smoothstep(0.78, 0.0, UV.x);
+	float bot_fade = smoothstep(0.56, 1.0, UV.y);
+	float top_fade = smoothstep(0.26, 0.0, UV.y);
+	float candle_glow = exp(-distance(UV, vec2(0.22, 0.38)) * 4.2) * 0.14;
+	float a = clamp(0.24 + left_fade * 0.60 + bot_fade * 0.36 + top_fade * 0.16, 0.24, 0.90);
+	vec3 base_col = mix(vec3(0.045, 0.030, 0.085), vec3(0.14, 0.085, 0.12), candle_glow);
+	COLOR = vec4(base_col, a);
 }
 """
 	var mat := ShaderMaterial.new()
@@ -94,16 +97,20 @@ void fragment() {
 	_brand_pill = PanelContainer.new()
 	_brand_pill.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	var bp_sb := StyleBoxFlat.new()
-	bp_sb.bg_color = Color(0.18, 0.11, 0.24, 0.82)
-	bp_sb.border_color = Color("#d8b074")
+	bp_sb.bg_color = Color(0.11, 0.07, 0.18, 0.88)
+	bp_sb.border_color = Color("#e4be7b")
 	bp_sb.set_border_width_all(1)
+	bp_sb.border_width_bottom = 2
 	bp_sb.set_corner_radius_all(999)
 	bp_sb.content_margin_left = 14
 	bp_sb.content_margin_right = 14
 	bp_sb.content_margin_top = 4
 	bp_sb.content_margin_bottom = 4
+	bp_sb.shadow_color = Color(0.02, 0.01, 0.05, 0.42)
+	bp_sb.shadow_size = 8
+	bp_sb.shadow_offset = Vector2(0, 3)
 	_brand_pill.add_theme_stylebox_override("panel", bp_sb)
-	_brand_lbl = _lbl(I18n.t("title.brand"), 14, Color("#f2cf94"), true)
+	_brand_lbl = _lbl(I18n.t("title.brand"), 14, Color("#f5d69b"), true)
 	_brand_pill.add_child(_brand_lbl)
 	_content_box.add_child(_brand_pill)
 
@@ -112,11 +119,11 @@ void fragment() {
 	_title_lbl.text = I18n.t("title.name")
 	_title_lbl.add_theme_font_override("font", STYLE.DISPLAY)
 	_title_lbl.add_theme_font_size_override("font_size", 54)
-	_title_lbl.add_theme_color_override("font_color", Color("#fff2d6"))
-	_title_lbl.add_theme_color_override("font_outline_color", Color("#251228"))
+	_title_lbl.add_theme_color_override("font_color", Color("#fff5df"))
+	_title_lbl.add_theme_color_override("font_outline_color", Color("#1c0e24"))
 	_title_lbl.add_theme_constant_override("outline_size", 9)
-	_title_lbl.add_theme_color_override("font_shadow_color", Color(0.05, 0.02, 0.08, 0.65))
-	_title_lbl.add_theme_constant_override("shadow_offset_y", 4)
+	_title_lbl.add_theme_color_override("font_shadow_color", Color(0.03, 0.01, 0.06, 0.78))
+	_title_lbl.add_theme_constant_override("shadow_offset_y", 5)
 	_title_lbl.add_theme_constant_override("line_spacing", -2)
 	_content_box.add_child(_title_lbl)
 
@@ -420,8 +427,14 @@ func _draw_motes() -> void:
 	var count := 8 if reduced else _motes.size()
 	for i in count:
 		var m: Dictionary = _motes[i]
-		var a := 0.25 + 0.45 * (0.5 + 0.5 * sin(_time * 2.1 + m.phase))
-		_fx.draw_circle(Vector2(m.u * vp.x, m.v * vp.y), m.r, Color(1.0, 0.85, 0.52, a))
+		var pos := Vector2(m.u * vp.x, m.v * vp.y)
+		var pulse := 0.5 + 0.5 * sin(_time * 2.1 + m.phase)
+		var a := 0.22 + 0.50 * pulse
+		var is_moon := (i % 4 == 0)
+		var halo_col := Color(0.76, 0.84, 1.0, a * 0.20) if is_moon else Color(1.0, 0.78, 0.42, a * 0.22)
+		var core_col := Color(0.90, 0.94, 1.0, a * 0.85) if is_moon else Color(1.0, 0.88, 0.58, a)
+		_fx.draw_circle(pos, m.r * 2.3, halo_col)
+		_fx.draw_circle(pos, m.r * 0.85, core_col)
 
 
 func _lbl(text: String, sz: int, col: Color, bold: bool) -> Label:
@@ -441,22 +454,31 @@ func _menu_btn(text: String, primary: bool) -> Button:
 	b.add_theme_font_size_override("font_size", 20 if primary else 17)
 	for st: String in ["normal", "hover", "pressed", "focus"]:
 		var sb := StyleBoxFlat.new()
-		var base := Color("#9d3a46") if primary else Color(0.14, 0.10, 0.20, 0.86)
+		var base := Color("#b23a48") if primary else Color(0.10, 0.07, 0.16, 0.88)
 		if st == "hover":
-			base = base.lightened(0.12)
+			base = Color("#c84756") if primary else Color(0.18, 0.12, 0.28, 0.94)
 		elif st == "pressed":
-			base = base.darkened(0.10)
+			base = Color("#8f2c38") if primary else Color(0.08, 0.05, 0.13, 0.95)
+		elif st == "focus":
+			base = Color("#be4150") if primary else Color(0.16, 0.11, 0.25, 0.94)
 		sb.bg_color = base
-		sb.border_color = Color("#f3ce8a") if primary else Color(0.74, 0.62, 0.78, 0.55)
+		if primary:
+			sb.border_color = Color("#ffe3a8") if (st == "hover" or st == "focus") else Color("#f3ce86")
+		else:
+			sb.border_color = Color("#e8c37c") if (st == "hover" or st == "focus") else Color(0.78, 0.65, 0.54, 0.46)
 		sb.set_border_width_all(2 if primary else 1)
+		sb.border_width_bottom = 4 if (primary and st != "pressed") else (2 if st != "pressed" else 1)
 		sb.set_corner_radius_all(14)
 		sb.content_margin_left = 20
 		sb.content_margin_right = 20
 		sb.content_margin_top = 7
 		sb.content_margin_bottom = 7
+		sb.shadow_color = Color(0.02, 0.01, 0.05, 0.48 if primary else 0.34)
+		sb.shadow_size = 12 if primary else 8
+		sb.shadow_offset = Vector2(0, 4 if primary else 3)
 		b.add_theme_stylebox_override(st, sb)
 	for c: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
-		b.add_theme_color_override(c, Color("#fff6e4"))
+		b.add_theme_color_override(c, Color("#fff8ea"))
 	return b
 
 
@@ -468,8 +490,8 @@ func _footer_btn(text: String) -> Button:
 	b.add_theme_font_size_override("font_size", 14)
 	for st: String in ["normal", "hover", "pressed", "focus"]:
 		var sb := StyleBoxFlat.new()
-		sb.bg_color = Color(0.14, 0.10, 0.22, 0.78) if st == "normal" else Color(0.24, 0.16, 0.34, 0.90)
-		sb.border_color = Color(0.78, 0.68, 0.84, 0.42)
+		sb.bg_color = Color(0.10, 0.07, 0.16, 0.82) if st == "normal" else Color(0.19, 0.13, 0.29, 0.94)
+		sb.border_color = Color("#e2be7c") if (st == "hover" or st == "focus") else Color(0.80, 0.66, 0.50, 0.40)
 		sb.set_border_width_all(1)
 		sb.set_corner_radius_all(10)
 		sb.content_margin_left = 14
@@ -478,6 +500,6 @@ func _footer_btn(text: String) -> Button:
 		sb.content_margin_bottom = 5
 		b.add_theme_stylebox_override(st, sb)
 	for c: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
-		b.add_theme_color_override(c, Color("#eee1f2"))
+		b.add_theme_color_override(c, Color("#f2e4d0"))
 	b.accessibility_name = text
 	return b

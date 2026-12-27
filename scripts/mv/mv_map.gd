@@ -54,11 +54,15 @@ func _build_ui() -> void:
 
 	_panel = PanelContainer.new()
 	_panel_sb = StyleBoxFlat.new()
-	_panel_sb.bg_color = Color(0.13, 0.09, 0.17, 0.96)
-	_panel_sb.border_color = Color("#b8957a")
+	_panel_sb.bg_color = Color(0.09, 0.06, 0.15, 0.97)
+	_panel_sb.border_color = Color("#d8b27c")
 	_panel_sb.set_border_width_all(2)
+	_panel_sb.border_width_bottom = 4
 	_panel_sb.set_corner_radius_all(20)
 	_panel_sb.set_content_margin_all(24)
+	_panel_sb.shadow_color = Color(0.02, 0.01, 0.05, 0.58)
+	_panel_sb.shadow_size = 24
+	_panel_sb.shadow_offset = Vector2(0, 10)
 	_panel.add_theme_stylebox_override("panel", _panel_sb)
 	_overlay.add_child(_panel)
 
@@ -102,6 +106,27 @@ func _build_ui() -> void:
 	_close_btn.custom_minimum_size = Vector2(140, 40)
 	_close_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	_close_btn.add_theme_font_override("font", STYLE.MEDIUM)
+	for st: String in ["normal", "hover", "pressed", "focus"]:
+		var csb := StyleBoxFlat.new()
+		if st == "hover" or st == "focus":
+			csb.bg_color = Color(0.24, 0.17, 0.34, 0.96)
+			csb.border_color = Color("#f3ce86")
+		elif st == "pressed":
+			csb.bg_color = Color(0.11, 0.08, 0.17, 0.96)
+			csb.border_color = Color("#c89f68")
+		else:
+			csb.bg_color = Color(0.16, 0.11, 0.24, 0.94)
+			csb.border_color = Color("#cfa87e")
+		csb.set_border_width_all(1)
+		csb.border_width_bottom = 2 if st != "pressed" else 1
+		csb.set_corner_radius_all(10)
+		csb.content_margin_left = 18
+		csb.content_margin_right = 18
+		csb.content_margin_top = 6
+		csb.content_margin_bottom = 6
+		_close_btn.add_theme_stylebox_override(st, csb)
+	for ck: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+		_close_btn.add_theme_color_override(ck, Color("#fbf0dc"))
 	_close_btn.pressed.connect(close_map)
 	_vbox.add_child(_close_btn)
 
@@ -231,6 +256,10 @@ func _draw_map() -> void:
 	var off := (sz - Vector2(MAP_W, MAP_H) * k) * 0.5
 	_canvas.draw_set_transform(off, 0.0, Vector2(k, k))
 
+	# Subtle starlight chart backdrop inside the map canvas
+	_canvas.draw_rect(Rect2(Vector2(6, 4), Vector2(MAP_W - 12.0, MAP_H - 8.0)), Color(0.06, 0.04, 0.11, 0.62))
+	_canvas.draw_rect(Rect2(Vector2(6, 4), Vector2(MAP_W - 12.0, MAP_H - 8.0)), Color(0.84, 0.68, 0.48, 0.24), false, 1.5)
+
 	var by_id: Dictionary = {}
 	for r: Dictionary in rooms:
 		by_id[r.id] = r
@@ -305,6 +334,7 @@ func _draw_map() -> void:
 			var mark := ""
 			if rid == current_room:
 				var rad := 6.5 + 1.8 * sin(_pulse)
+				_canvas.draw_circle(rect.get_center(), rad + 4.5, Color(1.0, 0.88, 0.52, 0.24))
 				_canvas.draw_circle(rect.get_center(), rad, Color("#ffe38a"))
 			elif not str(r.boss_id).is_empty() and not Progress.is_boss_defeated(str(r.boss_id)):
 				mark = "▲"

@@ -54,14 +54,18 @@ func _build_ui() -> void:
 
 	_panel = PanelContainer.new()
 	_panel_sb = StyleBoxFlat.new()
-	_panel_sb.bg_color = Color(0.14, 0.10, 0.18, 0.97)
-	_panel_sb.border_color = Color("#cfa87e")
+	_panel_sb.bg_color = Color(0.10, 0.07, 0.15, 0.97)
+	_panel_sb.border_color = Color("#ddb67e")
 	_panel_sb.set_border_width_all(2)
+	_panel_sb.border_width_bottom = 4
 	_panel_sb.set_corner_radius_all(20)
 	_panel_sb.content_margin_left = 26
 	_panel_sb.content_margin_right = 26
 	_panel_sb.content_margin_top = 18
 	_panel_sb.content_margin_bottom = 18
+	_panel_sb.shadow_color = Color(0.02, 0.01, 0.05, 0.58)
+	_panel_sb.shadow_size = 24
+	_panel_sb.shadow_offset = Vector2(0, 10)
 	_panel.add_theme_stylebox_override("panel", _panel_sb)
 	_overlay.add_child(_panel)
 
@@ -87,14 +91,18 @@ func _build_ui() -> void:
 	# Parchment page card
 	_card = PanelContainer.new()
 	_card_sb = StyleBoxFlat.new()
-	_card_sb.bg_color = Color("#f4e8cd")
-	_card_sb.border_color = Color("#8f6c4e")
+	_card_sb.bg_color = Color("#f6ebd4")
+	_card_sb.border_color = Color("#9e7a52")
 	_card_sb.set_border_width_all(2)
+	_card_sb.border_width_bottom = 3
 	_card_sb.set_corner_radius_all(12)
 	_card_sb.content_margin_left = 22
 	_card_sb.content_margin_right = 22
 	_card_sb.content_margin_top = 14
 	_card_sb.content_margin_bottom = 14
+	_card_sb.shadow_color = Color(0.03, 0.01, 0.06, 0.34)
+	_card_sb.shadow_size = 10
+	_card_sb.shadow_offset = Vector2(0, 4)
 	_card.add_theme_stylebox_override("panel", _card_sb)
 	_vbox.add_child(_card)
 
@@ -319,12 +327,15 @@ func _refresh() -> void:
 		b.custom_minimum_size = Vector2(44, 32)
 		b.add_theme_font_override("font", STYLE.BOLD if sel else STYLE.MEDIUM)
 		b.add_theme_font_size_override("font_size", 15)
-		var sb := StyleBoxFlat.new()
-		sb.bg_color = Color("#d8b074") if sel else (Color(0.28, 0.21, 0.34, 0.92) if found else Color(0.16, 0.12, 0.21, 0.72))
-		sb.border_color = Color("#fff2d2") if sel else Color(0.62, 0.50, 0.68, 0.55)
-		sb.set_border_width_all(2 if sel else 1)
-		sb.set_corner_radius_all(8)
 		for st: String in ["normal", "hover", "pressed", "focus"]:
+			var sb := StyleBoxFlat.new()
+			var bg := Color("#e2ba7a") if sel else (Color(0.22, 0.16, 0.31, 0.94) if found else Color(0.13, 0.09, 0.19, 0.76))
+			if not sel and (st == "hover" or st == "focus"):
+				bg = bg.lightened(0.12)
+			sb.bg_color = bg
+			sb.border_color = Color("#fff5db") if sel else (Color("#e8c37c") if (st == "hover" or st == "focus") else Color(0.68, 0.56, 0.50, 0.52))
+			sb.set_border_width_all(2 if sel else 1)
+			sb.set_corner_radius_all(8)
 			b.add_theme_stylebox_override(st, sb)
 		var fc := Color("#23151d") if sel else (Color("#f6e7d4") if found else Color(0.60, 0.52, 0.66, 0.6))
 		for ck: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
@@ -561,13 +572,21 @@ func _btn(text: String) -> Button:
 	b.add_theme_font_size_override("font_size", 15)
 	for st: String in ["normal", "hover", "pressed", "focus"]:
 		var sb := StyleBoxFlat.new()
-		sb.bg_color = Color(0.24, 0.17, 0.30, 0.92) if st != "hover" else Color(0.34, 0.24, 0.42, 0.96)
-		sb.border_color = Color("#cfa87e")
+		if st == "hover" or st == "focus":
+			sb.bg_color = Color(0.26, 0.18, 0.36, 0.96)
+			sb.border_color = Color("#f3ce86")
+		elif st == "pressed":
+			sb.bg_color = Color(0.12, 0.08, 0.18, 0.96)
+			sb.border_color = Color("#c89f68")
+		else:
+			sb.bg_color = Color(0.17, 0.12, 0.25, 0.94)
+			sb.border_color = Color("#cfa87e")
 		sb.set_border_width_all(1)
+		sb.border_width_bottom = 2 if st != "pressed" else 1
 		sb.set_corner_radius_all(10)
 		b.add_theme_stylebox_override(st, sb)
 	for ck: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
-		b.add_theme_color_override(ck, Color("#f6e7d4"))
+		b.add_theme_color_override(ck, Color("#fbf0dc"))
 	return b
 
 

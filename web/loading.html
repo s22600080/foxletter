@@ -15,26 +15,29 @@
   </style>
   <style>
     html, body, #canvas { height: 100%; height: 100dvh; overscroll-behavior: none; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
-    html, body { margin: 0; width: 100%; height: 100%; height: 100dvh; overflow: hidden; background: #1d1522; color: #efe2cb; font-family: "Noto Sans KR", sans-serif; }
+    html, body { margin: 0; width: 100%; height: 100%; height: 100dvh; overflow: hidden; background: #120c1c; color: #fbf0dc; font-family: "Noto Sans KR", sans-serif; }
     #canvas { display: block; width: 100%; height: 100%; outline: none; }
     #loading[hidden], [hidden] { display: none !important; }
     #safe-area-probe { position: fixed; top: 0; left: 0; width: 0; height: 0; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); pointer-events: none; }
-    #loading { position: fixed; inset: 0; display: grid; place-content: center; gap: 14px; box-sizing: border-box; overflow: auto; padding: 24px max(24px, env(safe-area-inset-right)) max(40px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left)); text-align: center; background: radial-gradient(ellipse at 50% 38%, #33253a 0%, #1d1522 62%, #120c15 100%); }
-    #loading-fox { width: 96px; height: 96px; margin: 0 auto; border-radius: 22px; box-shadow: 0 0 28px rgba(242,176,94,.28), 0 6px 18px rgba(0,0,0,.5); image-rendering: auto; }
-    #game-title { margin: 0; font-size: clamp(22px, 4.6vw, 34px); font-weight: 700; letter-spacing: .18em; color: #f3e6cf; text-shadow: 0 0 18px rgba(242,176,94,.45), 0 2px 0 #000; animation: flicker 3.2s ease-in-out infinite; }
-    #loading-status { margin: 0; min-height: 1.4em; font-size: 14px; color: #b7a58f; letter-spacing: .06em; }
-    #loading-progress { width: min(280px, 72vw); height: 8px; margin: 2px auto 0; border: 0; border-radius: 6px; overflow: hidden; background: #2d2233; box-shadow: inset 0 1px 3px rgba(0,0,0,.6); }
-    #loading-progress::-webkit-progress-bar { background: #2d2233; border-radius: 6px; }
-    #loading-progress::-webkit-progress-value { background: linear-gradient(90deg, #c9853f, #f2b05e); border-radius: 6px; }
-    #loading-progress::-moz-progress-bar { background: linear-gradient(90deg, #c9853f, #f2b05e); border-radius: 6px; }
-    #loading-notice { max-width: 360px; justify-self: center; margin: 0; line-height: 1.6; font-size: 13px; color: #9d8b77; }
-    #loading-retry, #orientation-continue { min-height: 44px; padding: 8px 22px; justify-self: center; border: 1px solid #6d5a45; border-radius: 12px; background: #2a2030; color: #f3e6cf; font: inherit; font-size: 15px; cursor: pointer; }
-    #loading-retry:hover, #orientation-continue:hover { background: #382a3f; }
-    #orientation-suggestion { position: fixed; inset: 0; z-index: 10; display: grid; place-content: center; padding: 24px; background: rgba(18,12,21,.94); text-align: center; }
-    #orientation-suggestion > div { display: grid; gap: 14px; max-width: 340px; }
-    #orientation-message { margin: 0; line-height: 1.6; }
-    @keyframes flicker { 0%,100% { opacity: 1; } 46% { opacity: .92; } 52% { opacity: .78; } 58% { opacity: .95; } }
-    @media (prefers-reduced-motion: reduce) { #game-title { animation: none; } }
+    #loading { position: fixed; inset: 0; display: grid; place-content: center; gap: 16px; box-sizing: border-box; overflow: auto; padding: 28px max(24px, env(safe-area-inset-right)) max(44px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left)); text-align: center; background: radial-gradient(circle at 50% 34%, rgba(243,207,134,.14) 0%, rgba(243,207,134,0) 42%), radial-gradient(ellipse at 50% 38%, #2a1d39 0%, #161022 58%, #0c0814 100%); }
+    #loading .loader-icon { border: 1.5px solid rgba(232,195,124,.55); box-shadow: 0 0 36px rgba(243,207,134,.28), 0 12px 32px rgba(0,0,0,.58) !important; animation: float-glow 4s ease-in-out infinite; }
+    #loading-fox { width: 96px; height: 96px; margin: 0 auto; border-radius: 22px; border: 1.5px solid rgba(232,195,124,.55); box-shadow: 0 0 36px rgba(243,207,134,.28), 0 10px 26px rgba(0,0,0,.55); image-rendering: auto; }
+    #game-title { margin: 0; font-size: clamp(24px, 4.8vw, 36px); font-weight: 700; letter-spacing: .16em; color: #fff5df; text-shadow: 0 0 24px rgba(243,207,134,.42), 0 3px 0 #160c1f; animation: flicker 3.6s ease-in-out infinite; }
+    #loading-status { margin: 0; min-height: 1.4em; font-size: 14px; color: #cbb8d2; letter-spacing: .08em; }
+    #loading-progress { width: min(300px, 74vw); height: 10px; margin: 4px auto 0; border: 1px solid rgba(216,178,124,.38); border-radius: 999px; overflow: hidden; background: rgba(16,11,26,.85); box-shadow: inset 0 2px 5px rgba(0,0,0,.65), 0 0 14px rgba(243,207,134,.14); }
+    #loading-progress::-webkit-progress-bar { background: rgba(16,11,26,.85); border-radius: 999px; }
+    #loading-progress::-webkit-progress-value { background: linear-gradient(90deg, #b23a48, #d99b4e, #f6d58f); border-radius: 999px; box-shadow: 0 0 10px rgba(246,213,143,.45); }
+    #loading-progress::-moz-progress-bar { background: linear-gradient(90deg, #b23a48, #d99b4e, #f6d58f); border-radius: 999px; }
+    #loading-notice { max-width: 360px; justify-self: center; margin: 0; line-height: 1.65; font-size: 13px; color: #b5a2be; }
+    #loading-retry, #orientation-continue { min-height: 44px; padding: 10px 24px; justify-self: center; border: 1.5px solid #d8b27c; border-bottom-width: 3px; border-radius: 12px; background: linear-gradient(180deg, #251a34, #181024); color: #fff5df; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.45); transition: background .15s ease, border-color .15s ease, transform .12s ease; }
+    #loading-retry:hover, #orientation-continue:hover { background: linear-gradient(180deg, #332447, #221733); border-color: #f3ce86; transform: translateY(-1px); }
+    #loading-retry:active, #orientation-continue:active { transform: translateY(0); border-bottom-width: 1.5px; }
+    #orientation-suggestion { position: fixed; inset: 0; z-index: 10; display: grid; place-content: center; padding: 24px; background: rgba(12,8,20,.94); backdrop-filter: blur(8px); text-align: center; }
+    #orientation-suggestion > div { display: grid; gap: 16px; max-width: 340px; padding: 24px; border: 1.5px solid rgba(216,178,124,.5); border-bottom-width: 3px; border-radius: 18px; background: rgba(22,16,34,.96); box-shadow: 0 14px 36px rgba(0,0,0,.55); }
+    #orientation-message { margin: 0; line-height: 1.65; color: #f6e7d4; }
+    @keyframes flicker { 0%,100% { opacity: 1; } 46% { opacity: .94; } 52% { opacity: .82; } 58% { opacity: .97; } }
+    @keyframes float-glow { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+    @media (prefers-reduced-motion: reduce) { #game-title, #loading .loader-icon { animation: none; } }
   </style>
 </head>
 <body>

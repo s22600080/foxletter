@@ -89,7 +89,11 @@ func _build_ui() -> void:
 	_letters_box.add_theme_constant_override("separation", 5)
 	row2.add_child(_letters_box)
 
-	_room_lbl = _lbl("", 15, Color("#e8d9c8"))
+	_room_lbl = _lbl("", 15, Color("#f2e4ce"))
+	_room_lbl.add_theme_color_override("font_outline_color", Color(0.06, 0.03, 0.10, 0.92))
+	_room_lbl.add_theme_constant_override("outline_size", 4)
+	_room_lbl.add_theme_color_override("font_shadow_color", Color(0.02, 0.01, 0.05, 0.65))
+	_room_lbl.add_theme_constant_override("shadow_offset_y", 2)
 	_room_lbl.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	tl.add_child(_room_lbl)
 
@@ -115,10 +119,12 @@ func _build_ui() -> void:
 	_toast_pill = PanelContainer.new()
 	_toast_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var tstyle := _dark_pill(22, 10)
-	tstyle.border_color = Color("#e8c37c")
+	tstyle.bg_color = Color(0.09, 0.06, 0.15, 0.94)
+	tstyle.border_color = Color("#f0cc84")
 	tstyle.set_border_width_all(2)
+	tstyle.border_width_bottom = 3
 	_toast_pill.add_theme_stylebox_override("panel", tstyle)
-	_toast_lbl = _lbl("", 19, Color("#fff2d6"))
+	_toast_lbl = _lbl("", 19, Color("#fff5df"))
 	_toast_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_toast_pill.add_child(_toast_lbl)
 	_toast_pill.hide()
@@ -127,8 +133,10 @@ func _build_ui() -> void:
 	# --- Interact prompt pill ---
 	_prompt_pill = PanelContainer.new()
 	_prompt_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_prompt_pill.add_theme_stylebox_override("panel", _dark_pill(16, 7))
-	_prompt_lbl = _lbl("", 16, Color("#d4eaff"))
+	var pstyle := _dark_pill(18, 8)
+	pstyle.border_color = Color(0.74, 0.86, 0.98, 0.56)
+	_prompt_pill.add_theme_stylebox_override("panel", pstyle)
+	_prompt_lbl = _lbl("", 16, Color("#e4f2ff"))
 	_prompt_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_prompt_pill.add_child(_prompt_lbl)
 	_prompt_pill.hide()
@@ -138,21 +146,24 @@ func _build_ui() -> void:
 	_boss_bar_wrap = PanelContainer.new()
 	_boss_bar_wrap.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var bstyle := _dark_pill(18, 10)
-	bstyle.border_color = Color("#c85a5a")
+	bstyle.bg_color = Color(0.08, 0.05, 0.13, 0.94)
+	bstyle.border_color = Color("#df7878")
 	bstyle.set_border_width_all(2)
+	bstyle.border_width_bottom = 3
 	_boss_bar_wrap.add_theme_stylebox_override("panel", bstyle)
 	var bv := VBoxContainer.new()
 	bv.add_theme_constant_override("separation", 6)
 	_boss_bar_wrap.add_child(bv)
-	_boss_name_lbl = _lbl("", 18, Color("#ffe3d0"))
+	_boss_name_lbl = _lbl("", 18, Color("#ffebd8"))
+	_boss_name_lbl.add_theme_font_override("font", STYLE.BOLD)
 	_boss_name_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	bv.add_child(_boss_name_lbl)
 	var bar_bg := ColorRect.new()
-	bar_bg.color = Color(0.16, 0.08, 0.12, 0.95)
+	bar_bg.color = Color(0.15, 0.07, 0.12, 0.96)
 	bar_bg.custom_minimum_size = Vector2(440.0, 14.0)
 	bv.add_child(bar_bg)
 	_boss_fill = ColorRect.new()
-	_boss_fill.color = Color("#d84c5c")
+	_boss_fill.color = Color("#e35668")
 	_boss_fill.size = Vector2(440.0, 14.0)
 	bar_bg.add_child(_boss_fill)
 	_boss_bar_wrap.hide()
@@ -199,7 +210,9 @@ func set_hp(cur: int, max_v: int) -> void:
 		h.text = "♥"
 		h.add_theme_font_override("font", STYLE.BOLD)
 		h.add_theme_font_size_override("font_size", 24)
-		h.add_theme_color_override("font_color", Color("#e85266") if i < cur else Color(0.38, 0.28, 0.36, 0.55))
+		h.add_theme_color_override("font_color", Color("#f25a6e") if i < cur else Color(0.36, 0.26, 0.38, 0.52))
+		h.add_theme_color_override("font_outline_color", Color("#2a0e1a") if i < cur else Color(0.08, 0.05, 0.12, 0.45))
+		h.add_theme_constant_override("outline_size", 3)
 		_hearts_box.add_child(h)
 	_layout()
 
@@ -259,10 +272,11 @@ func refresh_progress() -> void:
 		var lid: String = Progress.heard[i] if got else ""
 		var slot := PanelContainer.new()
 		var sb := StyleBoxFlat.new()
-		sb.bg_color = Color(0.26, 0.19, 0.30, 0.9) if got else Color(0.12, 0.09, 0.16, 0.72)
-		sb.border_color = Color("#f0cb7e") if got else Color(0.45, 0.36, 0.52, 0.5)
+		sb.bg_color = Color(0.21, 0.15, 0.29, 0.95) if got else Color(0.09, 0.06, 0.14, 0.78)
+		sb.border_color = Color("#f4cf82") if got else Color(0.48, 0.39, 0.54, 0.48)
 		sb.set_border_width_all(1)
-		sb.set_corner_radius_all(6)
+		sb.border_width_bottom = 2 if got else 1
+		sb.set_corner_radius_all(7)
 		sb.set_content_margin_all(4)
 		slot.add_theme_stylebox_override("panel", sb)
 		var gl := _lbl(Progress.glyph_for(lid) if got else "?", 15, Color("#fff0c4") if got else Color(0.55, 0.48, 0.62, 0.65))
@@ -384,14 +398,18 @@ func _layout() -> void:
 
 func _dark_pill(h: int, v: int) -> StyleBoxFlat:
 	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.11, 0.08, 0.15, 0.80)
-	sb.border_color = Color(0.72, 0.58, 0.68, 0.42)
+	sb.bg_color = Color(0.08, 0.06, 0.13, 0.86)
+	sb.border_color = Color(0.84, 0.68, 0.48, 0.48)
 	sb.set_border_width_all(1)
+	sb.border_width_bottom = 2
 	sb.set_corner_radius_all(12)
 	sb.content_margin_left = h
 	sb.content_margin_right = h
 	sb.content_margin_top = v
 	sb.content_margin_bottom = v
+	sb.shadow_color = Color(0.02, 0.01, 0.05, 0.42)
+	sb.shadow_size = 8
+	sb.shadow_offset = Vector2(0, 3)
 	return sb
 
 
@@ -403,11 +421,15 @@ func _hud_btn(text: String) -> Button:
 	b.add_theme_font_size_override("font_size", 15)
 	for st: String in ["normal", "hover", "pressed", "focus"]:
 		var sb := _dark_pill(14, 6)
-		if st == "hover":
-			sb.bg_color = Color(0.20, 0.14, 0.26, 0.90)
+		if st == "hover" or st == "focus":
+			sb.bg_color = Color(0.17, 0.12, 0.25, 0.94)
+			sb.border_color = Color("#f0cb82")
+		elif st == "pressed":
+			sb.bg_color = Color(0.06, 0.04, 0.11, 0.95)
+			sb.border_width_bottom = 1
 		b.add_theme_stylebox_override(st, sb)
 	for c: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
-		b.add_theme_color_override(c, Color("#f6e7d4"))
+		b.add_theme_color_override(c, Color("#fbf0dc"))
 	return b
 
 
@@ -421,12 +443,15 @@ func _touch_btn(text: String, bg: Color) -> Button:
 	for st: String in ["normal", "hover", "pressed", "focus"]:
 		var sb := StyleBoxFlat.new()
 		sb.bg_color = bg if st != "pressed" else bg.lightened(0.2)
-		sb.border_color = Color(1.0, 0.93, 0.82, 0.65)
+		sb.border_color = Color("#f7dcb0") if st == "pressed" else Color(0.95, 0.84, 0.66, 0.68)
 		sb.set_border_width_all(2)
 		sb.set_corner_radius_all(37)
+		sb.shadow_color = Color(0.02, 0.01, 0.05, 0.48)
+		sb.shadow_size = 10
+		sb.shadow_offset = Vector2(0, 4)
 		b.add_theme_stylebox_override(st, sb)
 	for c: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
-		b.add_theme_color_override(c, Color("#fff6e4"))
+		b.add_theme_color_override(c, Color("#fff8ea"))
 	return b
 
 

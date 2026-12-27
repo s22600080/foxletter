@@ -3,14 +3,14 @@ extends RefCounted
 ## type for titles/headings/numbers, Nunito (+ Noto Sans SC) for body copy and buttons.
 
 # 타이틀·HUD·수첩과 같은 밤 숲 색. INK는 어두운 판 위의 글자색이다.
-const INK := Color("#f6e7d4")
-const CREAM := Color("#241a30")
-const ACCENT := Color("#a03a46")
-const STITCH := Color("#b08a66")
-const WOOL := Color("#382a48")
-const COCOA := Color("#f0cb7e")
-const MUTED := Color("#c9b5cc")
-const CARD := Color(0.13, 0.09, 0.18, 0.98)
+const INK := Color("#fbf0dc")
+const CREAM := Color("#161022")
+const ACCENT := Color("#b23a48")
+const STITCH := Color("#c89f68")
+const WOOL := Color("#281e38")
+const COCOA := Color("#f3cf86")
+const MUTED := Color("#cab9d6")
+const CARD := Color(0.09, 0.06, 0.14, 0.97)
 const FONT := preload("res://assets/template/fonts/ui_regular.tres")
 const MEDIUM := preload("res://assets/template/fonts/ui_medium.tres")
 const BOLD := preload("res://assets/template/fonts/ui_bold.tres")
@@ -36,9 +36,10 @@ static func card(color: Color = CREAM, margin: int = 24) -> StyleBoxFlat:
 	var style := plate(color, margin)
 	style.set_corner_radius_all(26)
 	style.set_border_width_all(3)
-	style.shadow_color = Color(0.26, 0.12, 0.05, 0.28)
-	style.shadow_size = 18
-	style.shadow_offset = Vector2(0, 8)
+	style.border_width_bottom = 5
+	style.shadow_color = Color(0.03, 0.01, 0.06, 0.56)
+	style.shadow_size = 24
+	style.shadow_offset = Vector2(0, 10)
 	style.anti_aliasing_size = 1.2
 	return style
 
@@ -224,9 +225,9 @@ static func quiet_button(text: String) -> Button:
 
 ## Translucent cocoa pill shared by footer items (licenses, Tweak Controls).
 static func quiet_face(alpha: float) -> StyleBoxFlat:
-	var style := pill(Color(0.22, 0.12, 0.07, alpha), 16, 6)
+	var style := pill(Color(0.11, 0.07, 0.17, clampf(alpha + 0.18, 0.0, 0.94)), 16, 6)
 	style.set_corner_radius_all(14)
-	style.border_color = Color(1.0, 0.94, 0.82, 0.28)
+	style.border_color = Color(0.86, 0.70, 0.46, 0.42)
 	style.set_border_width_all(1)
 	return style
 

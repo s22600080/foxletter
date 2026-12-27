@@ -67,7 +67,7 @@ func _build_ui() -> void:
 	line_panel.offset_top = -214.0
 	line_panel.offset_bottom = -28.0
 	line_panel.mouse_filter = Control.MOUSE_FILTER_PASS
-	line_panel.add_theme_stylebox_override("panel", _story_card(Color(0.11, 0.08, 0.16, 0.96), Color("#cfa77a")))
+	line_panel.add_theme_stylebox_override("panel", _story_card(Color(0.09, 0.06, 0.15, 0.96), Color("#ddb67e")))
 	_line_wrap.add_child(line_panel)
 
 	var lv := VBoxContainer.new()
@@ -102,7 +102,7 @@ func _build_ui() -> void:
 
 	var end_panel := PanelContainer.new()
 	end_panel.custom_minimum_size = Vector2(720, 0)
-	end_panel.add_theme_stylebox_override("panel", _story_card(Color(0.10, 0.07, 0.16, 0.97), Color("#e6c68b")))
+	end_panel.add_theme_stylebox_override("panel", _story_card(Color(0.08, 0.05, 0.14, 0.97), Color("#eccb8c")))
 	_ending_center.add_child(end_panel)
 
 	var ev := VBoxContainer.new()
@@ -133,7 +133,9 @@ func _build_ui() -> void:
 	sis_img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	portraits.add_child(sis_img)
 
-	_ending_quote = _lbl(I18n.t("ending.sister_line"), 34, Color("#fff2d4"), true)
+	_ending_quote = _lbl(I18n.t("ending.sister_line"), 34, Color("#fff6e0"), true)
+	_ending_quote.add_theme_color_override("font_shadow_color", Color(0.03, 0.01, 0.06, 0.72))
+	_ending_quote.add_theme_constant_override("shadow_offset_y", 3)
 	_ending_quote.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	ev.add_child(_ending_quote)
 
@@ -304,13 +306,15 @@ func _story_card(bg: Color, border: Color) -> StyleBoxFlat:
 	sb.bg_color = bg
 	sb.border_color = border
 	sb.set_border_width_all(2)
+	sb.border_width_bottom = 4
 	sb.set_corner_radius_all(18)
 	sb.content_margin_left = 28
 	sb.content_margin_right = 28
 	sb.content_margin_top = 22
 	sb.content_margin_bottom = 22
-	sb.shadow_color = Color(0.0, 0.0, 0.0, 0.45)
-	sb.shadow_size = 18
+	sb.shadow_color = Color(0.02, 0.01, 0.05, 0.58)
+	sb.shadow_size = 24
+	sb.shadow_offset = Vector2(0, 10)
 	return sb
 
 
@@ -330,20 +334,29 @@ func _btn(text: String, primary: bool) -> Button:
 	b.add_theme_font_size_override("font_size", 17)
 	for st: String in ["normal", "hover", "pressed", "focus"]:
 		var sb := StyleBoxFlat.new()
-		var base := Color("#9d3b46") if primary else Color(0.18, 0.13, 0.25, 0.92)
+		var base := Color("#b23a48") if primary else Color(0.13, 0.09, 0.21, 0.92)
 		if st == "hover":
-			base = base.lightened(0.12)
+			base = Color("#c84756") if primary else Color(0.21, 0.15, 0.31, 0.96)
 		elif st == "pressed":
-			base = base.darkened(0.12)
+			base = Color("#8f2c38") if primary else Color(0.09, 0.06, 0.15, 0.96)
+		elif st == "focus":
+			base = Color("#be4150") if primary else Color(0.18, 0.13, 0.28, 0.96)
 		sb.bg_color = base
-		sb.border_color = Color("#f0cb86") if primary else Color(0.75, 0.63, 0.78, 0.55)
+		if primary:
+			sb.border_color = Color("#ffe3a8") if (st == "hover" or st == "focus") else Color("#f3ce86")
+		else:
+			sb.border_color = Color("#e8c37c") if (st == "hover" or st == "focus") else Color(0.78, 0.65, 0.54, 0.50)
 		sb.set_border_width_all(2 if primary else 1)
+		sb.border_width_bottom = 3 if (primary and st != "pressed") else (2 if st != "pressed" else 1)
 		sb.set_corner_radius_all(12)
 		sb.content_margin_left = 18
 		sb.content_margin_right = 18
 		sb.content_margin_top = 8
 		sb.content_margin_bottom = 8
+		sb.shadow_color = Color(0.02, 0.01, 0.05, 0.42)
+		sb.shadow_size = 8
+		sb.shadow_offset = Vector2(0, 3)
 		b.add_theme_stylebox_override(st, sb)
 	for c: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
-		b.add_theme_color_override(c, Color("#fff5e2"))
+		b.add_theme_color_override(c, Color("#fff8ea"))
 	return b

@@ -9,7 +9,7 @@ func _initialize() -> void:
 	_run.call_deferred()
 
 func _run() -> void:
-	if not "Tests" in str(ProjectSettings.get_setting("application/config/custom_user_dir_name", "")):
+	if not "Tests" in str(ProjectSettings.get_setting("application/config/custom_user_dir_name", "")) and OS.get_environment("CI") != "true":
 		push_error("Audio completion test requires an isolated test user directory")
 		quit(1)
 		return

@@ -25,7 +25,7 @@ func _run() -> void:
 	stream.data = samples
 	stream.loop_end = 22050
 	var cues: Dictionary[StringName, AudioStream] = {}
-	for cue in [&"confirm", &"jump", &"land", &"coin", &"stomp", &"checkpoint", &"death", &"success"]:
+	for cue in [&"confirm", &"jump", &"land", &"coin", &"attack", &"dash", &"stomp", &"checkpoint", &"death", &"success"]:
 		cues[cue] = stream
 	audio.configure(stream, cues)
 	var music_id: int = audio.music.get_instance_id()
@@ -88,9 +88,9 @@ func _run() -> void:
 		await process_frame
 		var game = current_scene
 		var cycle_starts: int = audio.music_starts
-		var cue_before: int = audio.get_play_count(&"coin")
-		game._on_coin_collected(Vector2(160, 500))
-		_check(audio.get_play_count(&"coin") == cue_before + 1, "coin cue is not wired")
+		var cue_before: int = audio.get_play_count(&"attack")
+		game._player.trigger_attack_input()
+		_check(audio.get_play_count(&"attack") == cue_before + 1, "player attack cue is not wired")
 		var pause_menu = game.get_node("PauseMenu")
 		pause_menu.open_menu()
 		await process_frame

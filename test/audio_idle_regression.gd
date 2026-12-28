@@ -88,6 +88,10 @@ func _run() -> void:
 		await process_frame
 		var game = current_scene
 		var cycle_starts: int = audio.music_starts
+		# A new save opens the intro dialogue and locks movement until it is dismissed.
+		if game._dialog.is_open:
+			game._dialog.close_dialog()
+		await process_frame
 		var cue_before: int = audio.get_play_count(&"attack")
 		game._player.trigger_attack_input()
 		_check(audio.get_play_count(&"attack") == cue_before + 1, "player attack cue is not wired")

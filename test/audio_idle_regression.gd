@@ -111,7 +111,7 @@ func _run() -> void:
 		await game._on_player_died()
 		_check(audio.music_starts == cycle_starts, "respawn restarts BGM")
 		_check(audio.get_child_count() == children, "respawn allocates audio players")
-		game.return_to_main_menu()
+		game._return_to_title()
 		await process_frame
 		await process_frame
 		_check(not audio.enabled and audio.music.playing, "main menu keeps only selected music after prior gesture")

@@ -91,6 +91,7 @@ func _run() -> void:
 		# A new save opens the intro dialogue and locks movement until it is dismissed.
 		if game._dialog.is_open:
 			game._dialog.close_dialog()
+		game._player.controls_locked = false
 		await process_frame
 		var cue_before: int = audio.get_play_count(&"attack")
 		game._player.trigger_attack_input()

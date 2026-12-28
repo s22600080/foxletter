@@ -81,9 +81,13 @@ func _run() -> void:
 	for frame in 120: audio._process(1.0 / 60.0)
 	_check(is_equal_approx(audio.music.volume_db, audio.MUSIC_GAIN_DB), "short fade settles at reference level")
 	_check(audio.music_starts == starts, "fade never restarts music")
-	for cue in [&"jump", &"land", &"attack", &"coin", &"stomp", &"checkpoint", &"stage_clear", &"invalid", &"tutorial", &"death", &"success"]:
+	for cue in catalog.CUE_PATHS:
+		if String(cue).begins_with("ui_"):
+			continue
 		audio.play(cue)
 		_check(audio.get_play_count(cue) > 0, "game event semantic cue: " + str(cue))
+	audio.play(&"not_a_real_cue")
+	_check(audio.get_play_count(&"not_a_real_cue") == 0, "unknown cue is ignored safely")
 	_check(audio.get_child_count() == 1 + audio.MAX_SFX_VOICES, "all semantic cues share bounded voices")
 	for bus in [audio.SFX_BUS, audio.UI_BUS]:
 		var effect := AudioServer.get_bus_effect(AudioServer.get_bus_index(bus), 0)

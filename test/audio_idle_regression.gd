@@ -25,7 +25,7 @@ func _run() -> void:
 	stream.data = samples
 	stream.loop_end = 22050
 	var cues: Dictionary[StringName, AudioStream] = {}
-	for cue in [&"confirm", &"jump", &"land", &"coin", &"stomp", &"checkpoint", &"death", &"success"]:
+	for cue in [&"confirm", &"jump", &"land", &"coin", &"attack", &"dash", &"stomp", &"checkpoint", &"death", &"success"]:
 		cues[cue] = stream
 	audio.configure(stream, cues)
 	var music_id: int = audio.music.get_instance_id()
@@ -88,9 +88,18 @@ func _run() -> void:
 		await process_frame
 		var game = current_scene
 		var cycle_starts: int = audio.music_starts
-		var cue_before: int = audio.get_play_count(&"coin")
-		game._on_coin_collected(Vector2(160, 500))
-		_check(audio.get_play_count(&"coin") == cue_before + 1, "coin cue is not wired")
+		# A new save opens the intro dialogue and locks movement until it is dismissed.
+		if game._dialog.is_open:
+			game._dialog.close_dialog()
+		paused = false
+		audio.enabled = true
+		game._player.controls_locked = false
+		game._player._attack_cd = 0.0
+		game._player._hurt_timer = 0.0
+		await process_frame
+		var cue_before: int = audio.get_play_count(&"attack")
+		game._player.trigger_attack_input()
+		_check(audio.get_play_count(&"attack") == cue_before + 1, "player attack cue is not wired")
 		var pause_menu = game.get_node("PauseMenu")
 		pause_menu.open_menu()
 		await process_frame
@@ -102,7 +111,7 @@ func _run() -> void:
 		await game._on_player_died()
 		_check(audio.music_starts == cycle_starts, "respawn restarts BGM")
 		_check(audio.get_child_count() == children, "respawn allocates audio players")
-		game.return_to_main_menu()
+		game._return_to_title()
 		await process_frame
 		await process_frame
 		_check(not audio.enabled and audio.music.playing, "main menu keeps only selected music after prior gesture")

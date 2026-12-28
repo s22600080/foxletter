@@ -46,8 +46,17 @@ jobs:
       - name: Verify expansion rooms, shortcuts, and boss rules
         run: godot --headless --path . -s test/metroidbrainia_verify.gd
 
-      - name: Verify gameplay and UI contracts
-        run: npm run test:contract
+      - name: Verify gameplay contract
+        run: timeout 240s godot --headless --audio-driver Dummy --path . --script test/gameplay_contract.gd
+
+      - name: Verify UI contract
+        run: timeout 240s godot --headless --audio-driver Dummy --path . --script test/ui_contract.gd
+
+      - name: Verify tuning regression
+        run: timeout 240s godot --headless --audio-driver Dummy --path . --script test/tweak_regression.gd
+
+      - name: Verify visual effects regression
+        run: timeout 240s godot --headless --audio-driver Dummy --path . --script test/vfx_regression.gd
 
       - name: Verify audio assets and completion
         run: npm run test:audio && npm run test:audio-completion

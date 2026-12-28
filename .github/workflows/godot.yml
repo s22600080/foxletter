@@ -1,0 +1,53 @@
+name: Godot CI
+
+on:
+  push:
+    branches: [main, vercel]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: godot-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Godot 4.7.2
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.7.2
+          use-dotnet: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Import project resources
+        run: godot --headless --editor --path . --quit
+
+      - name: Check Node-based verification helpers
+        run: npm run test:checks
+
+      - name: Verify the main Metroidbrainia route
+        run: godot --headless --path . -s test/mv_verify.gd
+
+      - name: Verify knowledge-gated routes
+        run: godot --headless --path . -s test/knowledge_route.gd
+
+      - name: Verify expansion rooms, shortcuts, and boss rules
+        run: godot --headless --path . -s test/metroidbrainia_verify.gd
+
+      - name: Verify gameplay and UI contracts
+        run: npm run test:contract
+
+      - name: Verify audio assets and completion
+        run: npm run test:audio && npm run test:audio-completion

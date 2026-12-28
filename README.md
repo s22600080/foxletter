@@ -34,12 +34,16 @@ K와 C는 직접 눌러 보며 알아 가는 키입니다. 설정에서 바꿀 �
 
 ## 켜기와 시험
 
-Godot 4.7.2로 `project.godot`을 엽니다. 시험은 이렇게 돌립니다.
+Godot 4.7.2로 `project.godot`을 엽니다. 자동 시험은 Godot 4.7.2와 Node.js 22 환경에서 다음처럼 실행합니다.
 
+```sh
+npm run test:checks
+npm run test:contract
+npm run test:audio
+npm run test:audio-completion
 ```
-godot --headless --path . -s test/mv_verify.gd
-godot --headless --path . -s test/knowledge_route.gd
-```
+
+`test:contract`는 현재 메트로브레이니아의 방 진행, 지식 잠금, 지름길과 보스 규칙을 검증합니다.
 
 ## 웹에 올리기
 

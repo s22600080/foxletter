@@ -14,7 +14,7 @@
     "test:finish": "godot --headless --audio-driver Dummy --path . --script test/finish_regression.gd && godot --headless --audio-driver Dummy --path . --script test/player_grounding.gd",
     "test:terrain-render": "godot --audio-driver Dummy --path . --script test/terrain_render.gd && godot --audio-driver Dummy --path . --script test/finish_render.gd && godot --audio-driver Dummy --path . --script test/player_grounding_render.gd",
     "test:combat": "godot --headless --path . --script test/yarn_combat.gd",
-    "test:contract": "godot --headless --audio-driver Dummy --path . --script test/gameplay_contract.gd && godot --headless --audio-driver Dummy --path . --script test/ui_contract.gd && godot --headless --audio-driver Dummy --path . --script test/tweak_regression.gd && godot --headless --audio-driver Dummy --path . --script test/vfx_regression.gd",
+    "test:contract": "godot --headless --path . -s test/mv_verify.gd && godot --headless --path . -s test/knowledge_route.gd && godot --headless --path . -s test/metroidbrainia_verify.gd",
     "test:audio-completion": "godot --headless --audio-driver Dummy --path . --script test/audio_completion.gd",
     "dev": "node scripts/manus/runtime-command.cjs ./server.mjs",
     "build": "node scripts/manus/runtime-command.cjs ./build.mjs",

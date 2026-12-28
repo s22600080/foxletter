@@ -91,7 +91,7 @@ func _run() -> void:
 		# A new save opens the intro dialogue and locks movement until it is dismissed.
 		if game._dialog.is_open:
 			game._dialog.close_dialog()
-		get_tree().paused = false
+		paused = false
 		audio.enabled = true
 		game._player.controls_locked = false
 		game._player._attack_cd = 0.0

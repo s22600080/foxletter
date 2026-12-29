@@ -1,5 +1,5 @@
 extends SceneTree
-## Repeated title-screen sessions under distinct viewport and input profiles.
+## Repeated title-screen sessions under distinct viewport profiles.
 
 const TITLE := preload("res://scenes/mv_title.tscn")
 var failures: Array[String] = []
@@ -10,6 +10,13 @@ func _initialize() -> void:
 
 
 func _run() -> void:
+    var progress := root.get_node_or_null("/root/Progress")
+    if progress == null:
+        push_error("Progress autoload missing")
+        quit(1)
+        return
+    progress.persistence_enabled = false
+    progress.reset_new_game()
     var sizes := [
         Vector2i(320, 568), Vector2i(360, 740), Vector2i(390, 844),
         Vector2i(768, 1024), Vector2i(1280, 720)
@@ -22,20 +29,15 @@ func _run() -> void:
         root.add_child(title)
         for _frame in range(3):
             await process_frame
-        var play := title.find_child("PlayButton", true, false) as Button
-        var settings := title.find_child("SettingsButton", true, false) as Button
-        _check(play != null and play.visible, "P%02d play button missing at %s" % [i + 1, size])
-        _check(settings != null and settings.visible, "P%02d settings button missing at %s" % [i + 1, size])
-        if play != null:
-            var rect := play.get_global_rect()
+        var primary := title.get("_primary_btn") as Button
+        var buttons := title.find_children("*", "Button", true, false)
+        _check(primary != null and primary.visible, "P%02d primary action missing at %s" % [i + 1, size])
+        _check(buttons.size() >= 2, "P%02d menu controls missing at %s" % [i + 1, size])
+        for button: Button in buttons:
+            var rect := button.get_global_rect()
             _check(rect.position.x >= -1.0 and rect.position.y >= -1.0
                 and rect.end.x <= size.x + 1.0 and rect.end.y <= size.y + 1.0,
-                "P%02d play button outside viewport: %s at %s" % [i + 1, rect, size])
-        if settings != null:
-            var rect := settings.get_global_rect()
-            _check(rect.position.x >= -1.0 and rect.position.y >= -1.0
-                and rect.end.x <= size.x + 1.0 and rect.end.y <= size.y + 1.0,
-                "P%02d settings button outside viewport: %s at %s" % [i + 1, rect, size])
+                "P%02d button outside viewport: %s at %s" % [i + 1, rect, size])
         title.queue_free()
         await process_frame
         if (i + 1) % 10 == 0:

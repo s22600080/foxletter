@@ -47,8 +47,48 @@ func _run() -> void:
         await process_frame
         if (i + 1) % 10 == 0:
             print("[PERSONA] %d/50 title sessions" % (i + 1))
+    var game_scene := load("res://scenes/game.tscn") as PackedScene
+    _check(game_scene != null, "Gameplay scene failed to load")
+    if game_scene != null:
+        for i in range(50):
+            progress.reset_new_game()
+            var game := game_scene.instantiate()
+            root.add_child(game)
+            for _frame in range(3):
+                await physics_frame
+            var player := game.get_node_or_null("Player")
+            var world_map := game.get_node_or_null("WorldMap")
+            _check(player != null, "P%02d player missing in gameplay session" % [i + 1])
+            if player != null:
+                match i % 4:
+                    0:
+                        var before_y: float = player.global_position.y
+                        player.trigger_jump_input()
+                        for _frame in range(8):
+                            await physics_frame
+                        _check(player.global_position.y < before_y - 10.0, "P%02d jump input failed" % [i + 1])
+                    1:
+                        player.facing = 1
+                        player.trigger_dash_input()
+                        _check(player.velocity.x > 500.0, "P%02d dash input failed" % [i + 1])
+                    2:
+                        player.trigger_candle_input()
+                        _check(not progress.candle_lit, "P%02d candle did not extinguish" % [i + 1])
+                        player.trigger_candle_input()
+                        _check(progress.candle_lit, "P%02d candle did not relight" % [i + 1])
+                    3:
+                        _check(world_map != null, "P%02d map overlay missing" % [i + 1])
+                        if world_map != null:
+                            world_map.open_map("a1")
+                            _check(world_map.is_open and paused, "P%02d map did not pause gameplay" % [i + 1])
+                            world_map.close_map()
+                            _check(not world_map.is_open and not paused, "P%02d map did not resume gameplay" % [i + 1])
+            game.queue_free()
+            await process_frame
+            if (i + 1) % 10 == 0:
+                print("[PERSONA] %d/50 gameplay sessions" % (i + 1))
     if failures.is_empty():
-        print("[PASS] 50 isolated title-screen persona sessions across five viewport profiles")
+        print("[PASS] 50 isolated title and gameplay persona sessions across five viewport profiles")
         quit(0)
     else:
         for failure in failures:

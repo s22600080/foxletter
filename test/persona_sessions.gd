@@ -53,6 +53,7 @@ func _run() -> void:
         for i in range(50):
             paused = false
             progress.reset_new_game()
+            progress.intro_seen = true
             var game := game_scene.instantiate()
             root.add_child(game)
             for _frame in range(3):

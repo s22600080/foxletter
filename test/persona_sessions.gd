@@ -31,9 +31,7 @@ func _run() -> void:
             await process_frame
         var title_label := title.find_child("GameTitle", true, false) as Label
         var buttons: Array[Button] = []
-        for node: Node in title.find_children("*", "", true, false):
-            if node is Button:
-                buttons.append(node as Button)
+        _collect_buttons(title, buttons)
         _check(title_label != null and title_label.visible, "P%02d title label missing at %s" % [i + 1, size])
         _check(buttons.size() >= 2, "P%02d menu controls missing (%d) at %s" % [i + 1, buttons.size(), size])
         for button: Button in buttons:
@@ -52,6 +50,13 @@ func _run() -> void:
         for failure in failures:
             push_error(failure)
         quit(1)
+
+
+func _collect_buttons(node: Node, output: Array[Button]) -> void:
+    for child: Node in node.get_children():
+        if child is Button:
+            output.append(child as Button)
+        _collect_buttons(child, output)
 
 
 func _check(condition: bool, message: String) -> void:

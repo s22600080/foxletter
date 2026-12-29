@@ -51,6 +51,7 @@ func _run() -> void:
     _check(game_scene != null, "Gameplay scene failed to load")
     if game_scene != null:
         for i in range(50):
+            paused = false
             progress.reset_new_game()
             var game := game_scene.instantiate()
             root.add_child(game)
@@ -60,6 +61,9 @@ func _run() -> void:
             var world_map := game.get_node_or_null("WorldMap")
             _check(player != null, "P%02d player missing in gameplay session" % [i + 1])
             if player != null:
+                var settle_timer := create_timer(1.0)
+                while settle_timer.time_left > 0.0 and not player.is_on_floor():
+                    await physics_frame
                 match i % 4:
                     0:
                         var before_y: float = player.global_position.y
@@ -85,6 +89,7 @@ func _run() -> void:
                             _check(not world_map.is_open and not paused, "P%02d map did not resume gameplay" % [i + 1])
             game.queue_free()
             await process_frame
+            paused = false
             if (i + 1) % 10 == 0:
                 print("[PERSONA] %d/50 gameplay sessions" % (i + 1))
     if failures.is_empty():

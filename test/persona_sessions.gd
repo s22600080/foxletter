@@ -65,7 +65,7 @@ func _run() -> void:
                 var settle_timer := create_timer(1.0)
                 while settle_timer.time_left > 0.0 and not player.is_on_floor():
                     await physics_frame
-                match i % 4:
+                match i % 6:
                     0:
                         var before_y: float = player.global_position.y
                         player.trigger_jump_input()
@@ -88,6 +88,24 @@ func _run() -> void:
                             _check(world_map.is_open and paused, "P%02d map did not pause gameplay" % [i + 1])
                             world_map.close_map()
                             _check(not world_map.is_open and not paused, "P%02d map did not resume gameplay" % [i + 1])
+                    4:
+                        # Repeated-action profile: candle state must remain reversible.
+                        var initial_candle: bool = progress.candle_lit
+                        player.trigger_candle_input()
+                        _check(progress.candle_lit != initial_candle, "P%02d first candle toggle failed" % [i + 1])
+                        player.trigger_candle_input()
+                        _check(progress.candle_lit == initial_candle, "P%02d second candle toggle did not restore state" % [i + 1])
+                        player.trigger_candle_input()
+                        _check(progress.candle_lit != initial_candle, "P%02d third candle toggle failed" % [i + 1])
+                    5:
+                        # Navigation-heavy profile: open/close the map twice and verify pause recovery.
+                        _check(world_map != null, "P%02d map overlay missing" % [i + 1])
+                        if world_map != null:
+                            for _attempt in range(2):
+                                world_map.open_map("a1")
+                                _check(world_map.is_open and paused, "P%02d map did not pause on attempt %d" % [i + 1, _attempt + 1])
+                                world_map.close_map()
+                                _check(not world_map.is_open and not paused, "P%02d map did not resume on attempt %d" % [i + 1, _attempt + 1])
             game.queue_free()
             await process_frame
             paused = false

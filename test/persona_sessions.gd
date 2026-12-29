@@ -1,7 +1,6 @@
 extends SceneTree
 ## Repeated title-screen sessions under distinct viewport profiles.
 
-const TITLE := preload("res://scenes/mv_title.tscn")
 var failures: Array[String] = []
 
 
@@ -17,6 +16,11 @@ func _run() -> void:
         return
     progress.persistence_enabled = false
     progress.reset_new_game()
+    var title_scene := load("res://scenes/mv_title.tscn") as PackedScene
+    if title_scene == null:
+        push_error("Title scene failed to load")
+        quit(1)
+        return
     var sizes := [
         Vector2i(320, 568), Vector2i(360, 740), Vector2i(390, 844),
         Vector2i(768, 1024), Vector2i(1280, 720)
@@ -25,7 +29,7 @@ func _run() -> void:
         var size: Vector2i = sizes[i % sizes.size()]
         root.size = size
         await process_frame
-        var title := TITLE.instantiate()
+        var title := title_scene.instantiate()
         root.add_child(title)
         for _frame in range(3):
             await process_frame

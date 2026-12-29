@@ -29,10 +29,13 @@ func _run() -> void:
         root.add_child(title)
         for _frame in range(3):
             await process_frame
-        var primary := title.get("_primary_btn") as Button
-        var buttons := title.find_children("*", "Button", true, false)
-        _check(primary != null and primary.visible, "P%02d primary action missing at %s" % [i + 1, size])
-        _check(buttons.size() >= 2, "P%02d menu controls missing at %s" % [i + 1, size])
+        var title_label := title.find_child("GameTitle", true, false) as Label
+        var buttons: Array[Button] = []
+        for node: Node in title.find_children("*", "", true, false):
+            if node is Button:
+                buttons.append(node as Button)
+        _check(title_label != null and title_label.visible, "P%02d title label missing at %s" % [i + 1, size])
+        _check(buttons.size() >= 2, "P%02d menu controls missing (%d) at %s" % [i + 1, buttons.size(), size])
         for button: Button in buttons:
             var rect := button.get_global_rect()
             _check(rect.position.x >= -1.0 and rect.position.y >= -1.0

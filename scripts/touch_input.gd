@@ -24,6 +24,9 @@ func _ready() -> void:
 	_ring.draw.connect(_draw_joystick)
 	layer.add_child(_ring)
 func _input(event: InputEvent) -> void:
+	# 버튼 위에서 떼면 GUI가 신호를 가져가므로 여기서 먼저 본다.
+	if _active and _pointer_index == -1 and event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
+		_end()
 	if event is InputEventMouseButton and event.device == InputEvent.DEVICE_ID_EMULATION:
 		for button: Button in action_buttons:
 			if button.is_visible_in_tree() and button.get_global_rect().has_point(event.position):
@@ -75,7 +78,11 @@ func _unhandled_input(event: InputEvent) -> void:
 			if event.pressed and not _active: _begin(-1, event.position)
 			elif not event.pressed and _active and _pointer_index == -1: _end()
 	elif event is InputEventMouseMotion and event.device != InputEvent.DEVICE_ID_EMULATION and _active and _pointer_index == -1:
-		_update(event.position)
+		# 버튼 위나 창 밖에서 떼면 뗀 신호가 오지 않는다. 안 누르고 있으면 멈춘다.
+		if event.button_mask & MOUSE_BUTTON_MASK_LEFT:
+			_update(event.position)
+		else:
+			_end()
 func _begin(index: int, position: Vector2) -> void:
 	if not get_viewport().get_visible_rect().has_point(position): return
 	for control in excluded_controls:

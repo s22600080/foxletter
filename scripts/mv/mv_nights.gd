@@ -1,6 +1,7 @@
 extends Control
 ## The two nights, seen through the older sister's eyes.
-## First night: the opening chapter. Second night: the last chapter, after the true ending.
+## Opening: every new game starts here, seen by the younger sister (hide-and-seek).
+## First night: an optional chapter from the title screen. Second night: the last chapter, after the true ending.
 ## The lullaby breaks off after its ninth note; the five notes that are missing are the very
 ## ones the forest bells ask for, so a careful ear already owns the key of the main game.
 
@@ -9,6 +10,8 @@ signal finished
 const STYLE := preload("res://scripts/menu_style.gd")
 const TITLE_SCENE := "res://scenes/mv_title.tscn"
 const SIZE := Vector2(1000.0, 600.0)
+const SISTER := preload("res://assets/fox/story/sister.png")
+const HIDING := ["curtain", "table", "wardrobe"]
 const HEAD := [[392.0, 0.7], [440.0, 0.35], [392.0, 0.35], [330.0, 1.0], [349.0, 0.7], [392.0, 0.35], [349.0, 0.35], [294.0, 1.0], [330.0, 0.7]]
 const TAIL_LEN := [0.7, 0.35, 0.5, 0.9, 1.4]
 const CREAM := Color("#f6e6c8")
@@ -69,6 +72,9 @@ var _leaving := false
 var _touch_id := -1
 var _count_idle := 0.0
 var _seek_wrong := 0
+var _sister_x := -1.0  # 첫머리에 서 있는 언니(집 좌표). 음수면 없다.
+var _hid_in := ""
+var _can_come_out := false
 var _seek_time := 0.0
 var _seek_hint := 0
 var _seek_hint_t := 0.0
@@ -156,7 +162,9 @@ void fragment() {
 		_voices.append(v)
 	get_viewport().size_changed.connect(_layout)
 	_layout()
-	if chapter == "second":
+	if chapter == "opening":
+		_opening()
+	elif chapter == "second":
 		_night2()
 	else:
 		_night1()
@@ -276,6 +284,126 @@ func _show(key: String, y: float, sz: int, col: Color = CREAM) -> void:
 
 func _mark(text: String, x: float, y: float, sz: int, col: Color, dur: float, on_floor: bool = false) -> void:
 	_marks.append({"text": text, "x": x, "y": y, "sz": sz, "col": col, "t": 0.0, "dur": dur, "floor": on_floor})
+
+
+# ---------------------------------------------------------------- opening (younger sister)
+
+## 놀이가 따뜻해야 끊기는 순간이 아프다: 밝은 방 → 숨기 → 여덟에서 멈춘 목소리 → 하나뿐인 침대.
+func _opening() -> void:
+	scene = "op_talk"
+	busy = true
+	_sister_x = 330.0
+	_full()
+	radius = 1400.0
+	await _wait(0.8)
+	if not _alive():
+		return
+	for line: Array in [["opening.play", 2.6], ["opening.hide", 2.8], ["opening.promise", 3.2]]:
+		_say(line[0], 500, 110, 36, Color("#ffd9a0"), line[1])
+		_hum(392.0, 0.5, 0.2)
+		await _wait(line[1] + 0.2)
+		if not _alive():
+			return
+	scene = "op_hide"
+	busy = false
+	_say("opening.where", 500, 560, 28, CREAM, 4.5)
+	for i in range(1, 6):
+		await _wait(2.6)
+		if not _alive() or scene != "op_hide":
+			return
+		_say("night.n%d" % i, 500, 90, 30 + i * 3, GOLD, 1.8)
+		_hum(196.0 + i * 9.0, 0.4, 0.25, -0.5)
+
+
+func _hide_in(id: String) -> void:
+	scene = "op_hidden"
+	busy = true
+	_hid_in = id
+	_move = 0
+	_drag.clear()
+	_says.clear()
+	_sister_x = -1.0
+	_rustle(0.5, 0.8, 500.0)
+	target = 0.0
+	radius = 0.0
+	await _wait(1.4)
+	if not _alive():
+		return
+	_say("opening.breathe", 500, 520, 26, DIM, 2.6)
+	_lullaby(4, -0.5)
+	await _wait(3.0)
+	for i in range(6, 9):
+		if not _alive():
+			return
+		_show("night.n%d" % i, 300, 50 + i * 4, GOLD)
+		_hum(196.0 + i * 9.0, 0.4, 0.45 - (i - 6) * 0.12, -0.5)
+		await _wait(1.5)
+	if not _alive():
+		return
+	# 아홉이 오지 않는다. 아무 안내도 없이 잠깐 그대로 둔다.
+	_big.clear()
+	await _wait(4.0)
+	if not _alive():
+		return
+	_say("opening.nine", 500, 300, 34, CREAM, 3.0)
+	await _wait(3.2)
+	if not _alive():
+		return
+	_can_come_out = true
+	_show("opening.come_out", 520, 24, DIM)
+
+
+func _come_out() -> void:
+	if not _can_come_out:
+		return
+	_can_come_out = false
+	_big.clear()
+	_changed = true
+	_curtain = 1.0 if _hid_in == "curtain" else 0.0
+	_cloth = 1.0 if _hid_in == "table" else 0.0
+	_door = 1.0 if _hid_in == "wardrobe" else 0.0
+	scene = "op_out"
+	busy = false
+	light = Vector2(500, 380)
+	target = 240.0
+	_rustle(0.6, 0.8, 420.0)
+	_say("opening.sister", 500, 110, 36, CREAM, 2.8)
+	await _wait(5.0)
+	if _alive() and scene == "op_out" and cam >= 40.0:
+		_say("opening.to_room", 500, 560, 26, DIM, 4.0)
+
+
+func _empty_room() -> void:
+	scene = "op_end"
+	busy = true
+	_move = 0
+	_says.clear()
+	cam = 0.0
+	target = 260.0
+	await _glide(Vector2(200, 420), 1.4)
+	if not _alive():
+		return
+	_say("night.one_bed", 500, 100, 40)
+	await _wait(2.6)
+	if not _alive():
+		return
+	await _glide(Vector2(430, 200), 1.6)
+	if not _alive():
+		return
+	_mark("♪", 520, 170, 56, CREAM, 3.0)
+	await _lullaby(HEAD.size(), 0.5)
+	if not _alive():
+		return
+	await _wait(1.0)
+	_say("opening.cut", 500, 520, 30, CREAM, 3.4)
+	await _wait(3.8)
+	if not _alive():
+		return
+	_say("opening.my_turn", 500, 300, 44, GOLD, 3.6)
+	await _wait(4.0)
+	if not _alive():
+		return
+	_leave()
 
 
 # ---------------------------------------------------------------- first night
@@ -457,6 +585,17 @@ func _grow(prop: String, seconds: float) -> void:
 
 func _touch_thing(id: String) -> void:
 	if busy or id.is_empty():
+		return
+	if scene == "op_hide":
+		if id in HIDING:
+			_hide_in(id)
+		return
+	if scene == "op_out":
+		_rustle(0.12, 0.7, 2400.0)
+		if id == "cups":
+			_say("night.cups_one", 500, 560, 28)
+		else:
+			_say("night.no%d" % randi_range(1, 3), 500, 560, 28)
 		return
 	if id == "note" and scene == "explore":
 		_start_count()
@@ -914,7 +1053,7 @@ func _say_nine() -> void:
 # ---------------------------------------------------------------- input
 
 func _in_house() -> bool:
-	return scene in ["explore", "seek", "back", "follow"]
+	return scene in ["explore", "seek", "back", "follow", "op_talk", "op_hide", "op_out"]
 
 
 func _logical(p: Vector2) -> Vector2:
@@ -967,6 +1106,8 @@ func _press(p: Vector2) -> void:
 		_drag = {"kind": "look", "x": p.x, "id": _thing_at(p), "moved": false, "door0": _door}
 		return
 	match scene:
+		"op_hidden":
+			_come_out()
 		"match":
 			_drag = {"kind": "match", "x": p.x}
 		"count":
@@ -1053,6 +1194,17 @@ func _unhandled_input(event: InputEvent) -> void:
 		_drag.clear()
 		_strike()
 		return
+	if scene == "op_hidden" and not event.is_echo() and event.is_action_pressed("jump"):
+		_come_out()
+		return
+	# 키보드만으로도 숨을 곳을 고를 수 있다: 화면 가운데에서 가장 가까운 곳
+	if scene == "op_hide" and not event.is_echo() and (event.is_action_pressed("interact") or event.is_action_pressed("jump")):
+		for id: String in HIDING:
+			var mid: float = {"curtain": 1217.0, "table": 1532.0, "wardrobe": 2205.0}[id]
+			if absf(mid - cam - 500.0) < 260.0:
+				_touch_thing(id)
+				break
+		return
 	if event.is_action_pressed("move_left"):
 		_move = -1
 	elif event.is_action_pressed("move_right"):
@@ -1081,7 +1233,9 @@ func _process(delta: float) -> void:
 			_rustle(0.09, 0.35, 180.0)
 		if scene == "back" and cam < 40.0:
 			_one_bed()
-	if scene in ["explore", "seek", "back"]:
+		elif scene == "op_out" and cam < 40.0:
+			_empty_room()
+	if scene in ["explore", "seek", "back", "op_out"]:
 		_eye_t -= delta
 		if _eye_t < 0.0:
 			var side := Vector2(randf_range(760, 920) if light.x < 500.0 else randf_range(60, 230), randf_range(180, 370))
@@ -1181,7 +1335,7 @@ func _base(x: float = 0.0, y: float = 0.0, sx: float = 1.0, sy: float = 1.0) -> 
 
 
 func _world_scrolls() -> bool:
-	return scene in ["lit", "explore", "seek", "shoe", "back", "end", "follow", "morning", "done", "count"]
+	return scene in ["lit", "explore", "seek", "shoe", "back", "end", "follow", "morning", "done", "count", "op_talk", "op_hide", "op_out", "op_end"]
 
 
 func _sway(top: float, speed: float = 1.57) -> Transform2D:
@@ -1361,6 +1515,10 @@ func _draw_house(ci: CanvasItem) -> void:
 	MvInk.path(ci, "M2070 110h270", MvInk.NONE, 12.0)
 	if absf(ww) > 0.01:
 		ci.draw_set_transform_matrix(base)
+	if _sister_x >= 0.0 and scene in ["op_talk", "op_hide"]:
+		var bob := 0.0 if TuningStore.get_value("reduced_motion") > 0.5 else 3.0 * sin(_t * 2.0)
+		ci.draw_set_transform_matrix(base)
+		ci.draw_texture_rect(SISTER, Rect2(_sister_x, 330.0 + bob, 200, 200), false)
 	if scene == "follow":
 		ci.draw_set_transform_matrix(Transform2D.IDENTITY)
 		var hop := absf(sin(_t * 11.0)) * 18.0 if _kid_x < 1920.0 and _kid_x - cam < 640.0 else 0.0
@@ -1457,6 +1615,10 @@ func _draw_top() -> void:
 				ci.draw_circle(Vector2(he.x + edx, he.y), 9.0, Color(1.0, 0.84, 0.42, 0.18 * ea))
 				MvInk.oval(ci, he.x + edx, he.y, 5.2, hry, Color(1.0, 0.84, 0.42, 0.95 * ea), 0.0)
 	match scene:
+		"op_hidden":
+			var glow := 0.10 + 0.03 * sin(_t * 1.6)
+			ci.draw_rect(Rect2(488, 60, 24, 420), Color(1.0, 0.78, 0.45, glow * 0.6))
+			ci.draw_rect(Rect2(496, 60, 8, 420), Color(1.0, 0.86, 0.6, glow * 2.2))
 		"match":
 			# Striker strip on matchbox
 			ci.draw_rect(Rect2(354, 366, 292, 28), Color("#4c3938"))

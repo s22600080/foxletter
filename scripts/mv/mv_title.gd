@@ -244,8 +244,8 @@ func _start_new() -> void:
 		return
 	_starting = true
 	Progress.reset_new_game()
-	# 첫 밤은 시작 화면의 단추로 따로 본다. 모험은 바로 숲에서 시작한다.
-	get_tree().change_scene_to_file(GAME_SCENE)
+	# 모험은 언니와의 숨바꼭질로 시작한다(건너뛸 수 있다). 끝나면 숲으로 간다.
+	_open_night("opening", GAME_SCENE)
 
 
 func _open_night(which: String, then: String) -> void:

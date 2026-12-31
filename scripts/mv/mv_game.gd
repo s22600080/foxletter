@@ -165,15 +165,13 @@ func _ready() -> void:
 	_snap_camera()
 	_apply_filter_tuning()
 
-	# Play 4-line dark fairytale intro once on a brand new adventure
+	# Two lines only: the opening chapter already showed the story (and can be skipped) once on a brand new adventure
 	if not Progress.intro_seen:
 		Progress.intro_seen = true
 		Progress.save()
 		var intro: Array[String] = [
 			I18n.t("story.intro.1"),
-			I18n.t("story.intro.2"),
 			I18n.t("story.intro.3"),
-			I18n.t("story.intro.4"),
 			I18n.t("story.intro.goal"),
 		]
 		_dialog.open_lines(intro)

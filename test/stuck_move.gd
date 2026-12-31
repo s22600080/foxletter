@@ -23,6 +23,7 @@ func _mouse(touch: Node, x: float, held: bool, pressed: Variant = null) -> void:
 
 
 func _run() -> void:
+	root.size = Vector2i(1280, 720)
 	var touch: Node = TOUCH.new()
 	root.add_child(touch)
 	await process_frame

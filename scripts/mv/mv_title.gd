@@ -169,7 +169,7 @@ void fragment() {
 		_btn_col.add_child(_primary_btn)
 		_menu_btns.append({"btn": _primary_btn, "primary": true, "in_row": false})
 
-	if has_save:
+	if true: # 이야기는 언제든 볼 수 있다
 		var nights := HBoxContainer.new()
 		nights.add_theme_constant_override("separation", 8)
 		_btn_col.add_child(nights)
@@ -244,7 +244,8 @@ func _start_new() -> void:
 		return
 	_starting = true
 	Progress.reset_new_game()
-	_open_night("first", GAME_SCENE)
+	# 첫 밤은 시작 화면의 단추로 따로 본다. 모험은 바로 숲에서 시작한다.
+	get_tree().change_scene_to_file(GAME_SCENE)
 
 
 func _open_night(which: String, then: String) -> void:

@@ -174,6 +174,7 @@ func _ready() -> void:
 			I18n.t("story.intro.2"),
 			I18n.t("story.intro.3"),
 			I18n.t("story.intro.4"),
+			I18n.t("story.intro.goal"),
 		]
 		_dialog.open_lines(intro)
 

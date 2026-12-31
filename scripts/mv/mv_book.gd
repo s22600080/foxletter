@@ -9,6 +9,11 @@ const ART_W := 640.0
 const ART_H := 210.0
 ## 여섯 쪽 다음 자리는 유령에게 들은 말이다.
 var words_index: int = Progress.PAGE_ORDER.size()
+## 말 다음 자리는 힌트다. 누를 때마다 한 단계씩 더 알려 준다. 고르는 사람만 본다.
+var hint_index: int = words_index + 1
+var hint_shown := 1
+var _hint_stage := ""
+var _more_btn: Button
 
 var is_open := false
 var current_index := 0
@@ -126,6 +131,14 @@ func _build_ui() -> void:
 	_rhyme_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_card_vbox.add_child(_rhyme_lbl)
 
+	_more_btn = _btn(I18n.t("hint.more"))
+	_more_btn.name = "MoreHintButton"
+	_more_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_more_btn.pressed.connect(func():
+		hint_shown += 1
+		_refresh())
+	_card_vbox.add_child(_more_btn)
+
 	# Bottom heard letters & moons summary strip
 	_lrow = BoxContainer.new()
 	_lrow.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -218,7 +231,7 @@ func _layout() -> void:
 	# Page tabs sizing so all 6 tabs fit on one row even at 375px portrait width.
 	var tab_sep := 5 if narrow else 8
 	_tabs_box.add_theme_constant_override("separation", tab_sep)
-	var tab_w := clampf((inner_w - float(tab_sep) * 6.0) / 7.0, 32.0, 44.0)
+	var tab_w := clampf((inner_w - float(tab_sep) * 7.0) / 8.0, 32.0, 44.0)
 	var tab_h := 28.0 if compact or narrow else 32.0
 	for child in _tabs_box.get_children():
 		if child is Button:
@@ -304,7 +317,7 @@ func close_book() -> void:
 
 
 func _step_page(dir: int) -> void:
-	current_index = posmod(current_index + dir, words_index + 1)
+	current_index = posmod(current_index + dir, hint_index + 1)
 	GameAudio.play(&"ui_hover")
 	_refresh()
 
@@ -318,12 +331,12 @@ func _refresh() -> void:
 	for c in _tabs_box.get_children():
 		_tabs_box.remove_child(c)
 		c.queue_free()
-	for i in words_index + 1:
-		var found := Progress.has_page(Progress.PAGE_ORDER[i]) if i < words_index else not Progress.words.is_empty()
+	for i in hint_index + 1:
+		var found := Progress.has_page(Progress.PAGE_ORDER[i]) if i < words_index else (i == hint_index or not Progress.words.is_empty())
 		var sel := (i == current_index)
 		var b := Button.new()
-		b.text = I18n.t("book.words_tab") if i == words_index else (("%d" % (i + 1)) if found else "·")
-		b.accessibility_name = I18n.t("book.words_title") if i == words_index else b.text
+		b.text = I18n.t("hint.tab") if i == hint_index else (I18n.t("book.words_tab") if i == words_index else (("%d" % (i + 1)) if found else "·"))
+		b.accessibility_name = I18n.t("hint.title") if i == hint_index else (I18n.t("book.words_title") if i == words_index else b.text)
 		b.custom_minimum_size = Vector2(44, 32)
 		b.add_theme_font_override("font", STYLE.BOLD if sel else STYLE.MEDIUM)
 		b.add_theme_font_size_override("font_size", 15)
@@ -348,7 +361,10 @@ func _refresh() -> void:
 
 	_art.visible = current_index < words_index
 	var pid: String = str(Progress.PAGE_ORDER[current_index]) if current_index < words_index else ""
-	if current_index == words_index:
+	_more_btn.visible = false
+	if current_index == hint_index:
+		_refresh_hint()
+	elif current_index == words_index:
 		_page_title_lbl.text = I18n.t("book.words_title")
 		var said: Array[String] = []
 		for key: String in Progress.words:
@@ -394,6 +410,30 @@ func _refresh() -> void:
 
 	_layout()
 	_art.queue_redraw()
+
+
+## 지금 막힌 곳: 아직 못 들은 첫 글자, 다 들었으면 노래.
+func hint_stage() -> String:
+	if Progress.true_ending:
+		return "done"
+	for id: String in Progress.LETTER_ORDER:
+		if not Progress.has_letter(id):
+			return id
+	return "song"
+
+
+func _refresh_hint() -> void:
+	var stage := hint_stage()
+	if stage != _hint_stage:
+		_hint_stage = stage
+		hint_shown = 1
+	var total := 1 if stage == "done" else 3
+	var lines: Array[String] = []
+	for n in mini(hint_shown, total):
+		lines.append(I18n.t("hint.%s.%d" % [stage, n + 1]))
+	_page_title_lbl.text = I18n.t("hint.title")
+	_rhyme_lbl.text = "\n\n".join(lines)
+	_more_btn.visible = hint_shown < total
 
 
 func _process(delta: float) -> void:

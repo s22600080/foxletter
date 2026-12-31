@@ -37,6 +37,9 @@ jobs:
       - name: Check Node-based verification helpers
         run: npm run test:checks
 
+      - name: Run 50 isolated title-screen persona sessions
+        run: godot --headless --path . --script test/persona_sessions.gd
+
       - name: Verify the main Metroidbrainia route
         run: godot --headless --path . -s test/mv_verify.gd
 

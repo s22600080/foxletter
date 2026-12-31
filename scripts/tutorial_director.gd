@@ -150,8 +150,10 @@ func _process(delta: float) -> void:
 	if not active or get_tree().paused:
 		return
 	elapsed += delta
-	if elapsed >= 18.0:
-		_next() # Never wait forever on an optional action, damage, or checkpoint.
+	# Only environmental events may be absent from a short route. Required actions
+	# (move, jump, attack, pause) must not silently disappear while the player is learning.
+	if elapsed >= 18.0 and STEPS[step] in ["hazard", "checkpoint"]:
+		_next()
 
 func _sync_input_method() -> void:
 	method = ViewportPolicy.input_method

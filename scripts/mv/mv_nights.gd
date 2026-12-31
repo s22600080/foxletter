@@ -155,6 +155,7 @@ void fragment() {
 		_skip.add_theme_color_override(ck, CREAM)
 	_skip.pressed.connect(_leave)
 	add_child(_skip)
+	_skip.visible = _can_skip()
 	for i in 12:
 		var v := AudioStreamPlayer.new()
 		v.bus = &"GameSFX"
@@ -177,6 +178,11 @@ func _layout() -> void:
 	_stage.position = (vp - SIZE * k) * 0.5
 	_skip.size = _skip.get_combined_minimum_size()
 	_skip.position = Vector2(vp.x - _skip.size.x - 16.0 - ViewportPolicy.safe_insets.z, 14.0 + ViewportPolicy.safe_insets.y)
+
+
+## 첫머리는 처음 한 번은 끝까지 본다. 다시 볼 때부터 건너뛸 수 있다.
+func _can_skip() -> bool:
+	return chapter != "opening" or Progress.opening_seen
 
 
 func _leave() -> void:
@@ -298,6 +304,11 @@ func _opening() -> void:
 	await _wait(0.8)
 	if not _alive():
 		return
+	_say("opening.her_bed", 195, 300, 26, CREAM, 3.0)
+	_say("opening.my_bed", 685, 340, 26, CREAM, 3.0)
+	await _wait(3.2)
+	if not _alive():
+		return
 	for line: Array in [["opening.play", 2.6], ["opening.hide", 2.8], ["opening.promise", 3.2]]:
 		_say(line[0], 500, 110, 36, Color("#ffd9a0"), line[1])
 		_hum(392.0, 0.5, 0.2)
@@ -380,14 +391,15 @@ func _empty_room() -> void:
 	_says.clear()
 	cam = 0.0
 	target = 260.0
-	await _glide(Vector2(200, 420), 1.4)
+	target = 620.0
+	await _glide(Vector2(420, 380), 1.4)
 	if not _alive():
 		return
-	_say("night.one_bed", 500, 100, 40)
-	await _wait(2.6)
+	_say("opening.gone", 500, 100, 40)
+	await _wait(3.4)
 	if not _alive():
 		return
-	await _glide(Vector2(430, 200), 1.6)
+	await _glide(Vector2(430, 230), 1.6)
 	if not _alive():
 		return
 	_mark("♪", 520, 170, 56, CREAM, 3.0)
@@ -403,6 +415,8 @@ func _empty_room() -> void:
 	await _wait(4.0)
 	if not _alive():
 		return
+	Progress.opening_seen = true
+	Progress.save()
 	_leave()
 
 
@@ -593,7 +607,7 @@ func _touch_thing(id: String) -> void:
 	if scene == "op_out":
 		_rustle(0.12, 0.7, 2400.0)
 		if id == "cups":
-			_say("night.cups_one", 500, 560, 28)
+			_say("opening.cup", 500, 560, 28)
 		else:
 			_say("night.no%d" % randi_range(1, 3), 500, 560, 28)
 		return
@@ -1187,7 +1201,8 @@ func _release() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):
-		_leave()
+		if _can_skip():
+			_leave()
 		return
 	# 마우스 없이도 성냥을 그을 수 있다
 	if scene == "match" and not event.is_echo() and (event.is_action_pressed("jump") or event.is_action_pressed("start")):
@@ -1383,7 +1398,16 @@ func _paper_wall(ci: CanvasItem, w: float, h: float) -> void:
 				ci.draw_colored_polygon(PackedVector2Array([c + Vector2(0, -10), c + Vector2(5, 0), c + Vector2(0, 10), c + Vector2(-5, 0)]), dot)
 
 
-func _bed(ci: CanvasItem, x: float, small: bool, breathing: bool) -> void:
+## 첫머리의 액자: 흰 언니와 작은 나. 달라진 집에서는 나만 남는다.
+func _sisters_frame(ci: CanvasItem, base: Transform2D, x: float, y: float) -> void:
+	MvInk.box(ci, x, y, 104, 92, WOOD)
+	MvInk.box(ci, x + 9, y + 9, 86, 74, PAPER)
+	if not _changed:
+		MvInk.fox(ci, base, x + 36, y + 42, 0.8, Color("#c9bfd8"))
+	MvInk.fox(ci, base, x + 70, y + 50, 0.55, Color("#d9773f"))
+
+
+func _bed(ci: CanvasItem, x: float, small: bool, breathing: bool, flat: bool = false) -> void:
 	var w := 170.0 if small else 250.0
 	var y := 415.0 if small else 395.0
 	MvInk.oval(ci, x + w * 0.5, y + 105.0, w * 0.6, 14.0, Color(0, 0, 0, 0.25), 0.0)
@@ -1393,7 +1417,7 @@ func _bed(ci: CanvasItem, x: float, small: bool, breathing: bool) -> void:
 	var lump := -10.0
 	if breathing:
 		lump = -58.0 - 7.0 * sin(_t * 1.75)
-	elif small:
+	elif small and not flat:
 		lump = -62.0
 	MvInk.path(ci, "M%d %dq%d %d %d 0v54H%dZ" % [x + w * 0.36, y + 24, w * 0.32, lump, w * 0.64, x + w * 0.36], Color("#d7a24a") if small else Color("#5f7f93"))
 	MvInk.path(ci, "M%d %dv18M%d %dv18" % [x + 10, y + 82, x + w - 12, y + 82], MvInk.NONE, 10.0)
@@ -1446,15 +1470,27 @@ func _draw_house(ci: CanvasItem) -> void:
 		MvInk.fox(ci, base, 188, 190, 0.72)
 		_doll(ci, 236, 230, 62)
 	else:
-		_frame(ci, base, 130, 150, 2 if _changed else 3)
-	_bed(ci, 70, false, false)
-	if not _changed:
-		_bed(ci, 600, true, scene == "explore")
+		if chapter == "opening":
+			_sisters_frame(ci, base, 130, 150)
+		else:
+			_frame(ci, base, 130, 150, 2 if _changed else 3)
+	if chapter == "opening":
+		# 동생 시점: 남는 것은 내 작은 침대, 없어지는 것은 언니의 큰 침대다.
+		if not _changed:
+			_bed(ci, 70, false, false)
+		else:
+			ci.draw_dashed_line(Vector2(70, 496), Vector2(320, 496), Color(CREAM, 0.55), 4.0, 10.0)
+		_bed(ci, 600, true, false, true)
 	else:
-		ci.draw_dashed_line(Vector2(600, 516), Vector2(770, 516), Color(MvInk.INK, 0.3), 3.0, 8.0)
+		_bed(ci, 70, false, false)
+		if not _changed:
+			_bed(ci, 600, true, scene == "explore")
+		else:
+			ci.draw_dashed_line(Vector2(600, 516), Vector2(770, 516), Color(MvInk.INK, 0.3), 3.0, 8.0)
 	MvInk.box(ci, 420, 440, 90, 14, WOOD)
-	MvInk.box(ci, 432, 412, 26, 28, PAPER)
-	if not _changed:
+	if chapter != "opening" or not _changed:
+		MvInk.box(ci, 432, 412, 26, 28, PAPER)
+	if chapter == "opening" or not _changed:
 		MvInk.box(ci, 472, 418, 22, 22, Color("#f0bf3c"))
 	if scene in ["lit", "explore"]:
 		var nb := base * Transform2D(-0.157, Vector2(545, 548))
@@ -1466,7 +1502,10 @@ func _draw_house(ci: CanvasItem) -> void:
 		ci.draw_set_transform_matrix(base)
 	# Corridor
 	MvInk.box(ci, 880, 70, 34, 380, Color("#4f2f22"))
-	_frame(ci, base, 960, 160, 1 if _changed else 2)
+	if chapter == "opening":
+		_sisters_frame(ci, base, 960, 160)
+	else:
+		_frame(ci, base, 960, 160, 1 if _changed else 2)
 	MvInk.box(ci, 1120, 110, 190, 320, Color("#2a1a26"))
 	var calm_hint := TuningStore.get_value("reduced_motion") > 0.5
 	var wob_amp := (0.35 if calm_hint else 1.0) * _seek_wobble

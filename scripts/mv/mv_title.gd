@@ -213,6 +213,10 @@ func _start_continue() -> void:
 	if _starting:
 		return
 	_starting = true
+	# 첫머리를 보다 말고 나갔으면 숲이 아니라 첫머리부터 이어 간다.
+	if not Progress.intro_seen and not Progress.opening_seen:
+		_open_night("opening", GAME_SCENE)
+		return
 	get_tree().change_scene_to_file(GAME_SCENE)
 
 

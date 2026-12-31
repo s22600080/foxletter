@@ -37,6 +37,8 @@ func _run() -> void:
 	n.finished.connect(func(): done[0] = true)
 	script.next_scene = "res://scenes/mv_title.tscn"
 	root.add_child(n)
+	var progress: Node = root.get_node("/root/Progress")
+	_ok(not n._skip.visible, "no skip the first time")
 	await create_timer(2.0).timeout
 	await _shot("1_talk")
 	while n.scene != "op_hide":
@@ -64,5 +66,8 @@ func _run() -> void:
 		await create_timer(0.5).timeout
 		waited += 0.5
 	_ok(done[0], "chapter ends on its own")
+	_ok(progress.opening_seen, "skippable from the second time")
+	progress.reset_new_game()
+	_ok(progress.opening_seen, "a new game keeps that")
 	print("opening: ", "OK" if bad == 0 else "%d failed" % bad)
 	quit(1 if bad else 0)

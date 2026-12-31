@@ -310,5 +310,9 @@
   "opening.sister": "“…언니?”",
   "opening.to_room": "방으로 돌아가 보자 ◀",
   "opening.cut": "노래가 아홉째 음에서 끊겼다. 창밖, 숲 쪽에서.",
-  "opening.my_turn": "“이번엔 내가 찾을게.”"
+  "opening.my_turn": "“이번엔 내가 찾을게.”",
+  "opening.her_bed": "언니 침대",
+  "opening.my_bed": "내 침대",
+  "opening.gone": "언니 침대가 없다.",
+  "opening.cup": "언니 컵이 없다."
 }

@@ -21,6 +21,7 @@ const BASE_HP_BONUS := 1
 var persistence_enabled := true
 var started := false
 var intro_seen := false
+var opening_seen := false  # 새로 시작해도 남는다: 두 번째부터 첫머리를 건너뛸 수 있다.
 var heard: Array[String] = []
 var pages: Array[String] = []
 var words: Array[String] = []  # 유령에게 들은 말(문장 키). 다시 읽는 데만 쓴다.
@@ -223,6 +224,7 @@ func to_dict() -> Dictionary:
 		"version": 1,
 		"started": started,
 		"intro_seen": intro_seen,
+		"opening_seen": opening_seen,
 		"heard": heard.duplicate(),
 		"pages": pages.duplicate(),
 		"words": words.duplicate(),
@@ -243,6 +245,7 @@ func from_dict(data: Dictionary) -> void:
 	_reset_fields()
 	started = bool(data.get("started", false))
 	intro_seen = bool(data.get("intro_seen", false))
+	opening_seen = bool(data.get("opening_seen", false))
 	if data.get("heard") is Array:
 		for k: Variant in data.heard:
 			if LETTER_GLYPHS.has(str(k)) and not heard.has(str(k)):
